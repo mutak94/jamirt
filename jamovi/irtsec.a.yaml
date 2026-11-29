@@ -1,0 +1,3527 @@
+name: IRTSEC
+title: Test Security
+menuGroup: IRT
+version: 1.0.0
+jas: '1.2'
+options:
+- name: data
+  type: Data
+  title: Data
+  hidden: true
+- name: items
+  title: Items
+  type: Variables
+- name: itemtype
+  title: Model
+  type: List
+  options:
+  - title: 1-Parameter Logistic Model
+    name: Rasch
+  - title: 2-Parameter Logistic Model
+    name: 2PL
+  - title: 3-Parameter Logistic Model
+    name: 3PL
+  - title: Generalized Partial Credit Model
+    name: gpcmIRT
+  default: 2PL
+- name: altitemtype
+  title: Alternative model
+  type: List
+  options:
+  - title: None
+    name: none
+  - title: 1-Parameter Logistic Model
+    name: Rasch
+  - title: 2-Parameter Logistic Model
+    name: 2PL
+  - title: 3-Parameter Logistic Model
+    name: 3PL
+  - title: 4-Parameter Logistic Model
+    name: 4PL
+  - title: 3-Parameter Logistic Model (Upper Asymptote)
+    name: 3PLu
+  - title: Modified Graded Response Model
+    name: grsm
+  - title: Rating Scale Model
+    name: rsm
+  - title: Partial Credit Model
+    name: pcm
+  - title: Graded Unfolding Model
+    name: gum
+  - title: Hyperbolic Cosine Model
+    name: hcm
+  default: none
+  hidden: true
+- name: altasymptote
+  title: Asymptote
+  type: List
+  options:
+  - title: Lower
+    name: lower
+  - title: Upper
+    name: upper
+  default: lower
+  hidden: true
+- name: comparison
+  type: NMXList
+  title: Relative fit indices
+  options:
+  - name: aic
+    title: Akaike Information Criterion
+  - name: bic
+    title: Bayesian Information Criterion
+  - name: sabic
+    title: Sample size adjusted Bayesian Information Criterion
+  - name: hq
+    title: Hannan-Quinn Information Criterion
+  hidden: true
+- name: delta_based
+  type: List
+  title: Δ indices based on
+  options:
+  - title: G²
+    name: G2
+  - title: M₂
+    name: M2
+  - title: M₂*
+    name: M2star
+  - title: C₂
+    name: C2
+  default: G2
+  hidden: true
+- name: nn_itemtype
+  title: Alternative model
+  type: List
+  options:
+  - title: None
+    name: none
+  - title: 1-Parameter Logistic Model
+    name: Rasch
+  - title: 2-Parameter Logistic Model
+    name: 2PL
+  - title: 3-Parameter Logistic Model
+    name: 3PL
+  - title: 4-Parameter Logistic Model
+    name: 4PL
+  - title: 3-Parameter Logistic Model (Upper Asymptote)
+    name: 3PLu
+  - title: Asymmetric Logistic Model
+    name: 5PL
+  - title: Ideal Point Model
+    name: ideal
+  - title: Graded Response Model
+    name: graded
+  - title: Generalized Partial Credit Model
+    name: gpcmIRT
+  - title: Nominal Response Model
+    name: nominal
+  - title: Generalized Graded Unfolding Model
+    name: ggum
+  - title: Generalized Hyperbolic Cosine Model
+    name: ghcm
+  - title: Hyperbolic Cosine Model
+    name: hcm
+  - title: Unipolar Log-Logistic Model
+    name: ULL
+  - title: 2-Parameter Nested Logistic Model
+    name: 2PLNRM
+  - title: 3-Parameter Nested Logistic Model
+    name: 3PLNRM
+  - title: 4-Parameter Nested Logistic Model
+    name: 4PLNRM
+  - title: 3-Parameter Nested Logistic Model (Upper Asymptote)
+    name: 3PLuNRM
+  default: none
+  hidden: true
+- name: nn_asymptote
+  title: Asymptote
+  type: List
+  options:
+  - title: Lower
+    name: lower
+  - title: Upper
+    name: upper
+  default: lower
+  hidden: true
+- name: relfit
+  type: NMXList
+  title: Relative fit indices
+  options:
+  - name: aic
+    title: Akaike Information Criterion
+  - name: bic
+    title: Bayesian Information Criterion
+  - name: sabic
+    title: Sample size adjusted Bayesian Information Criterion
+  - name: hq
+    title: Hannan-Quinn Information Criterion
+  hidden: true
+- name: plot_items
+  type: Variables
+  title: Items for plots
+  hidden: true
+- name: plot_items_set
+  type: Bool
+  default: false
+  hidden: true
+- name: facet_items
+  type: Bool
+  title: Facet items
+  default: false
+  hidden: true
+- name: facet_cats
+  type: Bool
+  title: Facet categories
+  default: false
+  hidden: true
+- name: item_label
+  type: Bool
+  title: Display item name on plots
+  default: false
+  hidden: true
+- name: plot_range
+  type: List
+  title: Latent trait range
+  options:
+  - name: auto
+    title: Automatic
+  - name: fixed
+    title: From
+  default: auto
+- name: plot_theta_l
+  type: Number
+  title: From
+  default: -3
+- name: plot_theta_u
+  type: Number
+  title: to
+  default: 3
+- name: fit_items
+  type: Variables
+  title: Items for fit tests
+  hidden: true
+- name: iic
+  type: Bool
+  title: Item information curve
+  default: false
+  hidden: true
+- name: cic
+  type: Bool
+  title: Category information curves
+  default: false
+  hidden: true
+- name: icc
+  type: Bool
+  title: Item characteristic curve
+  default: true
+  hidden: true
+- name: ccc
+  type: Bool
+  title: Category characteristic curves
+  default: true
+  hidden: true
+- name: tcc
+  type: Bool
+  title: Test characteristic curve
+  default: false
+  hidden: true
+- name: occ
+  type: Bool
+  title: Operating characteristic curves
+  default: false
+  hidden: true
+- name: scc
+  type: Bool
+  title: Subjective category characteristic curves
+  default: false
+  hidden: true
+- name: scc_facet
+  type: Bool
+  title: Facet by agreement direction
+  default: false
+  hidden: true
+- name: pid
+  type: Bool
+  title: Person-item distance response functions
+  default: false
+  hidden: true
+- name: tic
+  type: Bool
+  title: Test information curve
+  default: false
+  hidden: true
+- name: tic_se
+  type: Bool
+  title: Standard error of measurement
+  default: false
+  hidden: true
+- name: rxx
+  type: Bool
+  title: Conditional reliability
+  default: false
+  hidden: true
+- name: theta_dist
+  type: Bool
+  title: Latent trait distribution plot
+  default: false
+  hidden: true
+- name: areainfo
+  type: Bool
+  title: Area under information curve
+  hidden: true
+- name: areainfo_l
+  type: Number
+  title: Latent trait range from
+  default: -6
+  hidden: true
+- name: areainfo_u
+  type: Number
+  title: to
+  default: 6
+  hidden: true
+- name: info_loss
+  type: Bool
+  title: Information loss plot
+  default: false
+  hidden: true
+- name: loss_items
+  type: Variables
+  title: Items to remove
+  hidden: true
+- name: distractor_info
+  type: Bool
+  title: Information gained from distractors
+  default: false
+  hidden: true
+- name: fit
+  type: NMXList
+  title: Global fit indices
+  options:
+  - name: G2
+    title: G²
+  - name: M2
+    title: M₂
+  - name: M2star
+    title: M₂*
+  - name: C2
+    title: C₂
+  hidden: true
+- name: rmsea_ci
+  type: Bool
+  default: false
+  title: 90% intervals for RMSEA
+  hidden: true
+- name: test_fit_curve
+  type: Bool
+  title: Test fit plot
+  default: false
+  hidden: true
+- name: test_fit_plot
+  type: Bool
+  title: Expected vs. observed test score distribution
+  hidden: true
+- name: itemfit
+  type: NMXList
+  title: Item fit indices
+  options:
+  - name: X2
+    title: χ²
+  - name: G2
+    title: G²
+  - name: S_X2
+    title: S-χ²
+  - name: Zh
+    title: z<sub>h</sub>
+  - name: PV_Q1
+    title: PV-Q<sub>1</sub>
+  - name: infit
+    title: Infit and outfit
+  - name: z_infit
+    title: Standardized infit and outfit
+  hidden: true
+- name: item_fit_plot
+  type: Bool
+  title: Item fit plot
+  hidden: true
+- name: cat_fit_plot
+  type: Bool
+  title: Category fit plot
+  default: false
+  hidden: true
+- name: catfit_facet
+  type: Bool
+  title: Facet categories
+  default: false
+  hidden: true
+- name: fit_adjust
+  type: List
+  title: p-value correction
+  options:
+  - title: None
+    name: none
+  - title: Holm
+    name: holm
+  - title: Hochberg
+    name: hochberg
+  - title: Hommel
+    name: hommel
+  - title: Bonferroni
+    name: bonferroni
+  default: none
+  hidden: true
+- name: ld_chisq
+  type: Bool
+  title: χ²
+  default: false
+  hidden: true
+- name: ld_g2
+  type: Bool
+  title: G²
+  default: false
+  hidden: true
+- name: ld_adjust
+  type: List
+  title: p-value correction
+  options:
+  - title: None
+    name: none
+  - title: Holm
+    name: holm
+  - title: Hochberg
+    name: hochberg
+  - title: Hommel
+    name: hommel
+  - title: Bonferroni
+    name: bonferroni
+  default: none
+  hidden: true
+- name: ld_corr
+  type: List
+  title: Residual correlations
+  options:
+  - title: Signed Cramér's V
+    name: cramer
+  - title: Q₃
+    name: q3
+  default: cramer
+  hidden: true
+- name: ld_hide
+  type: Bool
+  title: Hide residual correlations smaller than +/-
+  default: false
+  hidden: true
+- name: ld_hide_value
+  type: Number
+  title: Limit for the residual correlations
+  min: 0
+  default: 0.2
+  hidden: true
+- name: estimator
+  title: Estimation algorithm
+  type: List
+  options:
+  - title: Expectation-Maximization
+    name: EM
+  - title: Quasi-Monte Carlo EM
+    name: QMCEM
+  - title: Monte Carlo EM
+    name: MCEM
+  - title: Stochastic EM
+    name: SEM
+  - title: Metropolis-Hastings Robbins-Monro
+    name: MHRM
+  - title: Bock & Lieberman
+    name: BL
+  default: EM
+- name: iter
+  type: Number
+  title: Maximum number of iterations
+  default: 500
+- name: tol
+  type: Number
+  title: Convergence tolerance
+  min: 0
+  default: 0.0001
+- name: optimizer
+  title: Optimizer
+  type: List
+  options:
+  - title: Broyden-Fletcher-Goldfarb-Shanno
+    name: BFGS
+  - title: Newton-Raphson
+    name: NR
+  default: BFGS
+- name: accelerate
+  title: Acceleration
+  type: List
+  options:
+  - title: Ramsay
+    name: Ramsay
+  - title: Squared extrapolation
+    name: squarem
+  default: Ramsay
+- name: maxquad
+  type: Integer
+  title: Maximum number of quadrature points
+  min: 100
+  default: 20000
+- name: fit_bins
+  type: Integer
+  title: Number of bins for fit plots
+  min: 2
+  max: 100
+  default: 10
+- name: pf_stat
+  title: Person fit statistic
+  type: List
+  options:
+  - title: None
+    name: none
+  - title: lz
+    name: lz
+  - title: lz*
+    name: lzstar
+  - title: Guttman errors
+    name: G
+  - title: Normed Guttman errors
+    name: Gnormed
+  - title: NCI
+    name: NCI
+  - title: C
+    name: Csato
+  - title: C*
+    name: Cstar
+  - title: U3
+    name: U3
+  - title: ZU3
+    name: ZU3
+  default: none
+  hidden: true
+- name: flag_stat
+  title: Based on person fit statistic
+  type: List
+  options:
+  - title: None
+    name: none
+  - title: lz
+    name: lz
+  - title: lz*
+    name: lzstar
+  - title: Guttman errors
+    name: G
+  - title: Normed Guttman errors
+    name: Gnormed
+  - title: NCI
+    name: NCI
+  - title: C
+    name: Csato
+  - title: C*
+    name: Cstar
+  - title: U3
+    name: U3
+  - title: ZU3
+    name: ZU3
+  default: none
+  hidden: true
+- name: flag_rule
+  title: Flagging rule
+  type: List
+  options:
+  - title: Bootstrap
+    name: bootstrap
+  - title: User-specified
+    name: user
+  default: bootstrap
+  hidden: true
+- name: flag_level
+  title: Significance level (%)
+  type: Number
+  min: 0
+  max: 100
+  default: 5
+  hidden: true
+- name: flag_user
+  title: Cut-off of the user-specified flagging rule
+  type: String
+  default: ''
+  hidden: true
+- name: prf_on
+  type: Bool
+  title: Person response function
+  default: false
+  hidden: true
+- name: prf_bands
+  type: Bool
+  title: Confidence envelope for person response function
+  default: false
+  hidden: true
+- name: guess_adv
+  type: Bool
+  title: Advantage due to guessing
+  default: false
+  hidden: true
+- name: pf_plot
+  type: Bool
+  title: Plot fit statistic distribution
+  default: false
+  hidden: true
+- name: examinee_id
+  type: Variable
+  title: Examinee ID
+  permitted:
+  - numeric
+  - factor
+  - id
+  hidden: true
+- name: examinee_value
+  type: String
+  title: Examinee to plot
+  default: '1'
+  hidden: true
+- name: guess_mode
+  type: List
+  title: Advantage due to guessing
+  options:
+  - title: Plot for examinee number
+    name: plot
+  - title: Save advantage score
+    name: save
+  default: plot
+  hidden: true
+- name: guess_scores
+  type: Output
+  title: Save advantage score
+  hidden: true
+- name: plot_timer
+  type: Number
+  title: Timer
+  min: 1
+  max: 3600
+  default: 60
+- name: coef_ci
+  type: Bool
+  title: Parameter confidence intervals
+  default: false
+- name: coef_se
+  type: Bool
+  title: Parameter standard errors
+  default: false
+- name: ci_level
+  type: Number
+  title: Confidence level
+  min: 0
+  max: 100
+  default: 95
+- name: seed
+  type: Integer
+  title: Random seed
+  default: 172
+- name: se_type
+  title: Standard error type
+  type: List
+  options:
+  - title: Oakes
+    name: Oakes
+  - title: Richardson
+    name: Richardson
+  - title: Forward difference
+    name: forward
+  - title: Central difference
+    name: central
+  - title: Fisher scores crossproducts
+    name: crossprod
+  - title: Sandwich
+    name: sandwich
+  - title: Fisher information
+    name: Fisher
+  - title: Supplemented EM
+    name: SEM
+  - title: Metropolis-Hastings Robbins-Monro
+    name: MHRM
+  - title: Numerical optimization
+    name: numerical
+  default: Oakes
+- name: dentype
+  title: Latent distribution density
+  type: List
+  options:
+  - title: Gaussian
+    name: Gaussian
+  - title: Empirical histograms
+    name: EH
+  - title: Woods' empirical histograms
+    name: EHW
+  - title: Davidian-
+    name: Davidian
+  default: Gaussian
+- name: davidian
+  title: Davidian curve parameter
+  type: Integer
+  min: 2
+  max: 10
+  default: 6
+- name: parameterization
+  title: Parameterization
+  type: List
+  options:
+  - title: Slope-intercept
+    name: slopeint
+  - title: Discrimination-difficulty
+    name: discdiff
+  default: discdiff
+- name: restrict_grsm
+  title: Modified Graded Response Model
+  type: Bool
+  default: false
+- name: restrict_rsm
+  title: Rating Scale Model
+  type: Bool
+  default: false
+- name: restrict_pcm
+  title: Partial Credit Model
+  type: Bool
+  default: false
+- name: restrict_gum
+  title: Graded Unfolding Model
+  type: Bool
+  default: false
+- name: restrict_hcm
+  title: Hyperbolic Cosine Model
+  type: Bool
+  default: false
+- name: show_ak
+  title: Scoring key weights
+  type: Bool
+  default: false
+  hidden: true
+- name: use_theta
+  title: Use fixed ability estimates
+  type: Bool
+  default: false
+  hidden: true
+- name: known_theta
+  title: Fixed ability estimates
+  type: Variable
+  hidden: true
+- name: use_fixed
+  title: Use fixed item parameters
+  type: Bool
+  default: false
+- name: fixed_mode
+  title: 'Use as:'
+  type: List
+  options:
+  - title: Fixed parameters for estimation
+    name: precal
+  - title: Values for parameter testing
+    name: test
+  - title: Calibrated item parameters
+    name: calibrated
+  default: precal
+- name: use_nested
+  title: Use nested logistic model
+  type: Bool
+  default: false
+- name: key_table
+  title: Scoring key
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: key
+      type: String
+- name: latent_pars
+  title: Latent means and variances
+  type: List
+  options:
+  - name: free
+    title: Estimated freely
+  - name: fixed
+    title: 'Fixed to:'
+  default: fixed
+- name: latent_mean
+  title: Mean
+  type: String
+  default: '0'
+- name: latent_var
+  title: Variance
+  type: String
+  default: '1'
+- name: pars_ncat
+  title: Response categories
+  type: List
+  options:
+  - name: '2'
+    title: '2'
+  - name: '3'
+    title: '3'
+  - name: '4'
+    title: '4'
+  - name: '5'
+    title: '5'
+  - name: '6'
+    title: '6'
+  - name: '7'
+    title: '7'
+  - name: '8'
+    title: '8'
+  - name: '9'
+    title: '9'
+  - name: '10'
+    title: '10'
+  default: '2'
+  hidden: true
+- name: pars_Rasch
+  title: Pre-calibrated parameters, 1-parameter logistic model
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: b
+      type: String
+  hidden: true
+- name: pars_2PL
+  title: Pre-calibrated parameters, 2-parameter logistic model
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+  hidden: true
+- name: pars_3PL
+  title: Pre-calibrated parameters, 3-parameter logistic model
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: c
+      type: String
+  hidden: true
+- name: pars_3PLu
+  title: Pre-calibrated parameters, 3-parameter logistic model with an upper asymptote
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: d
+      type: String
+  hidden: true
+- name: pars_4PL
+  title: Pre-calibrated parameters, 4-parameter logistic model
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: c
+      type: String
+    - name: d
+      type: String
+  hidden: true
+- name: pars_5PL
+  title: Pre-calibrated parameters, asymmetric logistic model
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: c
+      type: String
+    - name: d
+      type: String
+    - name: e
+      type: String
+  hidden: true
+- name: pars_ideal
+  title: Pre-calibrated parameters, ideal point model
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: alpha
+      type: String
+    - name: d
+      type: String
+  hidden: true
+- name: pars_graded_2
+  title: Pre-calibrated parameters, graded response model, 2 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+  hidden: true
+- name: pars_graded_3
+  title: Pre-calibrated parameters, graded response model, 3 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+  hidden: true
+- name: pars_graded_4
+  title: Pre-calibrated parameters, graded response model, 4 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+  hidden: true
+- name: pars_graded_5
+  title: Pre-calibrated parameters, graded response model, 5 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+  hidden: true
+- name: pars_graded_6
+  title: Pre-calibrated parameters, graded response model, 6 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+  hidden: true
+- name: pars_graded_7
+  title: Pre-calibrated parameters, graded response model, 7 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+    - name: b6
+      type: String
+  hidden: true
+- name: pars_graded_8
+  title: Pre-calibrated parameters, graded response model, 8 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+    - name: b6
+      type: String
+    - name: b7
+      type: String
+  hidden: true
+- name: pars_graded_9
+  title: Pre-calibrated parameters, graded response model, 9 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+    - name: b6
+      type: String
+    - name: b7
+      type: String
+    - name: b8
+      type: String
+  hidden: true
+- name: pars_graded_10
+  title: Pre-calibrated parameters, graded response model, 10 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+    - name: b6
+      type: String
+    - name: b7
+      type: String
+    - name: b8
+      type: String
+    - name: b9
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_2
+  title: Pre-calibrated parameters, generalized partial credit model, 2 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_3
+  title: Pre-calibrated parameters, generalized partial credit model, 3 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_4
+  title: Pre-calibrated parameters, generalized partial credit model, 4 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_5
+  title: Pre-calibrated parameters, generalized partial credit model, 5 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_6
+  title: Pre-calibrated parameters, generalized partial credit model, 6 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_7
+  title: Pre-calibrated parameters, generalized partial credit model, 7 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+    - name: b6
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_8
+  title: Pre-calibrated parameters, generalized partial credit model, 8 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+    - name: b6
+      type: String
+    - name: b7
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_9
+  title: Pre-calibrated parameters, generalized partial credit model, 9 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+    - name: b6
+      type: String
+    - name: b7
+      type: String
+    - name: b8
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_10
+  title: Pre-calibrated parameters, generalized partial credit model, 10 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+    - name: b6
+      type: String
+    - name: b7
+      type: String
+    - name: b8
+      type: String
+    - name: b9
+      type: String
+  hidden: true
+- name: pars_nominal_2
+  title: Pre-calibrated parameters, nominal response model, 2 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a1
+      type: String
+    - name: a2
+      type: String
+    - name: c1
+      type: String
+    - name: c2
+      type: String
+  hidden: true
+- name: pars_nominal_3
+  title: Pre-calibrated parameters, nominal response model, 3 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a1
+      type: String
+    - name: a2
+      type: String
+    - name: a3
+      type: String
+    - name: c1
+      type: String
+    - name: c2
+      type: String
+    - name: c3
+      type: String
+  hidden: true
+- name: pars_nominal_4
+  title: Pre-calibrated parameters, nominal response model, 4 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a1
+      type: String
+    - name: a2
+      type: String
+    - name: a3
+      type: String
+    - name: a4
+      type: String
+    - name: c1
+      type: String
+    - name: c2
+      type: String
+    - name: c3
+      type: String
+    - name: c4
+      type: String
+  hidden: true
+- name: pars_nominal_5
+  title: Pre-calibrated parameters, nominal response model, 5 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a1
+      type: String
+    - name: a2
+      type: String
+    - name: a3
+      type: String
+    - name: a4
+      type: String
+    - name: a5
+      type: String
+    - name: c1
+      type: String
+    - name: c2
+      type: String
+    - name: c3
+      type: String
+    - name: c4
+      type: String
+    - name: c5
+      type: String
+  hidden: true
+- name: pars_nominal_6
+  title: Pre-calibrated parameters, nominal response model, 6 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a1
+      type: String
+    - name: a2
+      type: String
+    - name: a3
+      type: String
+    - name: a4
+      type: String
+    - name: a5
+      type: String
+    - name: a6
+      type: String
+    - name: c1
+      type: String
+    - name: c2
+      type: String
+    - name: c3
+      type: String
+    - name: c4
+      type: String
+    - name: c5
+      type: String
+    - name: c6
+      type: String
+  hidden: true
+- name: pars_nominal_7
+  title: Pre-calibrated parameters, nominal response model, 7 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a1
+      type: String
+    - name: a2
+      type: String
+    - name: a3
+      type: String
+    - name: a4
+      type: String
+    - name: a5
+      type: String
+    - name: a6
+      type: String
+    - name: a7
+      type: String
+    - name: c1
+      type: String
+    - name: c2
+      type: String
+    - name: c3
+      type: String
+    - name: c4
+      type: String
+    - name: c5
+      type: String
+    - name: c6
+      type: String
+    - name: c7
+      type: String
+  hidden: true
+- name: pars_nominal_8
+  title: Pre-calibrated parameters, nominal response model, 8 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a1
+      type: String
+    - name: a2
+      type: String
+    - name: a3
+      type: String
+    - name: a4
+      type: String
+    - name: a5
+      type: String
+    - name: a6
+      type: String
+    - name: a7
+      type: String
+    - name: a8
+      type: String
+    - name: c1
+      type: String
+    - name: c2
+      type: String
+    - name: c3
+      type: String
+    - name: c4
+      type: String
+    - name: c5
+      type: String
+    - name: c6
+      type: String
+    - name: c7
+      type: String
+    - name: c8
+      type: String
+  hidden: true
+- name: pars_nominal_9
+  title: Pre-calibrated parameters, nominal response model, 9 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a1
+      type: String
+    - name: a2
+      type: String
+    - name: a3
+      type: String
+    - name: a4
+      type: String
+    - name: a5
+      type: String
+    - name: a6
+      type: String
+    - name: a7
+      type: String
+    - name: a8
+      type: String
+    - name: a9
+      type: String
+    - name: c1
+      type: String
+    - name: c2
+      type: String
+    - name: c3
+      type: String
+    - name: c4
+      type: String
+    - name: c5
+      type: String
+    - name: c6
+      type: String
+    - name: c7
+      type: String
+    - name: c8
+      type: String
+    - name: c9
+      type: String
+  hidden: true
+- name: pars_nominal_10
+  title: Pre-calibrated parameters, nominal response model, 10 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a1
+      type: String
+    - name: a2
+      type: String
+    - name: a3
+      type: String
+    - name: a4
+      type: String
+    - name: a5
+      type: String
+    - name: a6
+      type: String
+    - name: a7
+      type: String
+    - name: a8
+      type: String
+    - name: a9
+      type: String
+    - name: a10
+      type: String
+    - name: c1
+      type: String
+    - name: c2
+      type: String
+    - name: c3
+      type: String
+    - name: c4
+      type: String
+    - name: c5
+      type: String
+    - name: c6
+      type: String
+    - name: c7
+      type: String
+    - name: c8
+      type: String
+    - name: c9
+      type: String
+    - name: c10
+      type: String
+  hidden: true
+- name: pars_ggum_2
+  title: Pre-calibrated parameters, generalized graded unfolding model, 2 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: alpha
+      type: String
+    - name: delta
+      type: String
+    - name: t1
+      type: String
+  hidden: true
+- name: pars_ggum_3
+  title: Pre-calibrated parameters, generalized graded unfolding model, 3 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: alpha
+      type: String
+    - name: delta
+      type: String
+    - name: t1
+      type: String
+    - name: t2
+      type: String
+  hidden: true
+- name: pars_ggum_4
+  title: Pre-calibrated parameters, generalized graded unfolding model, 4 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: alpha
+      type: String
+    - name: delta
+      type: String
+    - name: t1
+      type: String
+    - name: t2
+      type: String
+    - name: t3
+      type: String
+  hidden: true
+- name: pars_ggum_5
+  title: Pre-calibrated parameters, generalized graded unfolding model, 5 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: alpha
+      type: String
+    - name: delta
+      type: String
+    - name: t1
+      type: String
+    - name: t2
+      type: String
+    - name: t3
+      type: String
+    - name: t4
+      type: String
+  hidden: true
+- name: pars_ggum_6
+  title: Pre-calibrated parameters, generalized graded unfolding model, 6 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: alpha
+      type: String
+    - name: delta
+      type: String
+    - name: t1
+      type: String
+    - name: t2
+      type: String
+    - name: t3
+      type: String
+    - name: t4
+      type: String
+    - name: t5
+      type: String
+  hidden: true
+- name: pars_ggum_7
+  title: Pre-calibrated parameters, generalized graded unfolding model, 7 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: alpha
+      type: String
+    - name: delta
+      type: String
+    - name: t1
+      type: String
+    - name: t2
+      type: String
+    - name: t3
+      type: String
+    - name: t4
+      type: String
+    - name: t5
+      type: String
+    - name: t6
+      type: String
+  hidden: true
+- name: pars_ggum_8
+  title: Pre-calibrated parameters, generalized graded unfolding model, 8 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: alpha
+      type: String
+    - name: delta
+      type: String
+    - name: t1
+      type: String
+    - name: t2
+      type: String
+    - name: t3
+      type: String
+    - name: t4
+      type: String
+    - name: t5
+      type: String
+    - name: t6
+      type: String
+    - name: t7
+      type: String
+  hidden: true
+- name: pars_ggum_9
+  title: Pre-calibrated parameters, generalized graded unfolding model, 9 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: alpha
+      type: String
+    - name: delta
+      type: String
+    - name: t1
+      type: String
+    - name: t2
+      type: String
+    - name: t3
+      type: String
+    - name: t4
+      type: String
+    - name: t5
+      type: String
+    - name: t6
+      type: String
+    - name: t7
+      type: String
+    - name: t8
+      type: String
+  hidden: true
+- name: pars_ggum_10
+  title: Pre-calibrated parameters, generalized graded unfolding model, 10 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: alpha
+      type: String
+    - name: delta
+      type: String
+    - name: t1
+      type: String
+    - name: t2
+      type: String
+    - name: t3
+      type: String
+    - name: t4
+      type: String
+    - name: t5
+      type: String
+    - name: t6
+      type: String
+    - name: t7
+      type: String
+    - name: t8
+      type: String
+    - name: t9
+      type: String
+  hidden: true
+- name: pars_ghcm_2
+  title: Pre-calibrated parameters, generalized hyperbolic cosine model, 2 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: rho1
+      type: String
+  hidden: true
+- name: pars_ghcm_3
+  title: Pre-calibrated parameters, generalized hyperbolic cosine model, 3 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: rho1
+      type: String
+    - name: rho2
+      type: String
+  hidden: true
+- name: pars_ghcm_4
+  title: Pre-calibrated parameters, generalized hyperbolic cosine model, 4 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: rho1
+      type: String
+    - name: rho2
+      type: String
+    - name: rho3
+      type: String
+  hidden: true
+- name: pars_ghcm_5
+  title: Pre-calibrated parameters, generalized hyperbolic cosine model, 5 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: rho1
+      type: String
+    - name: rho2
+      type: String
+    - name: rho3
+      type: String
+    - name: rho4
+      type: String
+  hidden: true
+- name: pars_ghcm_6
+  title: Pre-calibrated parameters, generalized hyperbolic cosine model, 6 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: rho1
+      type: String
+    - name: rho2
+      type: String
+    - name: rho3
+      type: String
+    - name: rho4
+      type: String
+    - name: rho5
+      type: String
+  hidden: true
+- name: pars_ghcm_7
+  title: Pre-calibrated parameters, generalized hyperbolic cosine model, 7 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: rho1
+      type: String
+    - name: rho2
+      type: String
+    - name: rho3
+      type: String
+    - name: rho4
+      type: String
+    - name: rho5
+      type: String
+    - name: rho6
+      type: String
+  hidden: true
+- name: pars_ghcm_8
+  title: Pre-calibrated parameters, generalized hyperbolic cosine model, 8 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: rho1
+      type: String
+    - name: rho2
+      type: String
+    - name: rho3
+      type: String
+    - name: rho4
+      type: String
+    - name: rho5
+      type: String
+    - name: rho6
+      type: String
+    - name: rho7
+      type: String
+  hidden: true
+- name: pars_ghcm_9
+  title: Pre-calibrated parameters, generalized hyperbolic cosine model, 9 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: rho1
+      type: String
+    - name: rho2
+      type: String
+    - name: rho3
+      type: String
+    - name: rho4
+      type: String
+    - name: rho5
+      type: String
+    - name: rho6
+      type: String
+    - name: rho7
+      type: String
+    - name: rho8
+      type: String
+  hidden: true
+- name: pars_ghcm_10
+  title: Pre-calibrated parameters, generalized hyperbolic cosine model, 10 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b
+      type: String
+    - name: rho1
+      type: String
+    - name: rho2
+      type: String
+    - name: rho3
+      type: String
+    - name: rho4
+      type: String
+    - name: rho5
+      type: String
+    - name: rho6
+      type: String
+    - name: rho7
+      type: String
+    - name: rho8
+      type: String
+    - name: rho9
+      type: String
+  hidden: true
+- name: pars_ULL_2
+  title: Pre-calibrated parameters, unipolar log-logistic model, 2 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+  hidden: true
+- name: pars_ULL_3
+  title: Pre-calibrated parameters, unipolar log-logistic model, 3 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+  hidden: true
+- name: pars_ULL_4
+  title: Pre-calibrated parameters, unipolar log-logistic model, 4 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+  hidden: true
+- name: pars_ULL_5
+  title: Pre-calibrated parameters, unipolar log-logistic model, 5 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+  hidden: true
+- name: pars_ULL_6
+  title: Pre-calibrated parameters, unipolar log-logistic model, 6 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+  hidden: true
+- name: pars_ULL_7
+  title: Pre-calibrated parameters, unipolar log-logistic model, 7 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+    - name: b6
+      type: String
+  hidden: true
+- name: pars_ULL_8
+  title: Pre-calibrated parameters, unipolar log-logistic model, 8 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+    - name: b6
+      type: String
+    - name: b7
+      type: String
+  hidden: true
+- name: pars_ULL_9
+  title: Pre-calibrated parameters, unipolar log-logistic model, 9 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+    - name: b6
+      type: String
+    - name: b7
+      type: String
+    - name: b8
+      type: String
+  hidden: true
+- name: pars_ULL_10
+  title: Pre-calibrated parameters, unipolar log-logistic model, 10 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: b1
+      type: String
+    - name: b2
+      type: String
+    - name: b3
+      type: String
+    - name: b4
+      type: String
+    - name: b5
+      type: String
+    - name: b6
+      type: String
+    - name: b7
+      type: String
+    - name: b8
+      type: String
+    - name: b9
+      type: String
+  hidden: true
+- name: pars_Rasch_si
+  title: Pre-calibrated parameters, 1-parameter logistic model, slope-intercept
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: d
+      type: String
+  hidden: true
+- name: pars_2PL_si
+  title: Pre-calibrated parameters, 2-parameter logistic model, slope-intercept
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d
+      type: String
+  hidden: true
+- name: pars_3PL_si
+  title: Pre-calibrated parameters, 3-parameter logistic model, slope-intercept
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d
+      type: String
+    - name: g
+      type: String
+  hidden: true
+- name: pars_3PLu_si
+  title: Pre-calibrated parameters, 3-parameter logistic model with an upper asymptote, slope-intercept
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d
+      type: String
+    - name: u
+      type: String
+  hidden: true
+- name: pars_4PL_si
+  title: Pre-calibrated parameters, 4-parameter logistic model, slope-intercept
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d
+      type: String
+    - name: g
+      type: String
+    - name: u
+      type: String
+  hidden: true
+- name: pars_5PL_si
+  title: Pre-calibrated parameters, asymmetric logistic model, slope-intercept
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d
+      type: String
+    - name: g
+      type: String
+    - name: u
+      type: String
+    - name: logS
+      type: String
+  hidden: true
+- name: pars_graded_si_2
+  title: Pre-calibrated parameters, graded response model, slope-intercept, 2 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+  hidden: true
+- name: pars_graded_si_3
+  title: Pre-calibrated parameters, graded response model, slope-intercept, 3 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+  hidden: true
+- name: pars_graded_si_4
+  title: Pre-calibrated parameters, graded response model, slope-intercept, 4 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+  hidden: true
+- name: pars_graded_si_5
+  title: Pre-calibrated parameters, graded response model, slope-intercept, 5 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+  hidden: true
+- name: pars_graded_si_6
+  title: Pre-calibrated parameters, graded response model, slope-intercept, 6 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+  hidden: true
+- name: pars_graded_si_7
+  title: Pre-calibrated parameters, graded response model, slope-intercept, 7 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+    - name: d6
+      type: String
+  hidden: true
+- name: pars_graded_si_8
+  title: Pre-calibrated parameters, graded response model, slope-intercept, 8 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+    - name: d6
+      type: String
+    - name: d7
+      type: String
+  hidden: true
+- name: pars_graded_si_9
+  title: Pre-calibrated parameters, graded response model, slope-intercept, 9 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+    - name: d6
+      type: String
+    - name: d7
+      type: String
+    - name: d8
+      type: String
+  hidden: true
+- name: pars_graded_si_10
+  title: Pre-calibrated parameters, graded response model, slope-intercept, 10 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+    - name: d6
+      type: String
+    - name: d7
+      type: String
+    - name: d8
+      type: String
+    - name: d9
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_si_2
+  title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 2 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_si_3
+  title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 3 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_si_4
+  title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 4 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_si_5
+  title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 5 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_si_6
+  title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 6 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_si_7
+  title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 7 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+    - name: d6
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_si_8
+  title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 8 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+    - name: d6
+      type: String
+    - name: d7
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_si_9
+  title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 9 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+    - name: d6
+      type: String
+    - name: d7
+      type: String
+    - name: d8
+      type: String
+  hidden: true
+- name: pars_gpcmIRT_si_10
+  title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 10 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+    - name: d6
+      type: String
+    - name: d7
+      type: String
+    - name: d8
+      type: String
+    - name: d9
+      type: String
+  hidden: true
+- name: pars_nominal_si_2
+  title: Pre-calibrated parameters, nominal response model, slope-intercept, 2 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: d1
+      type: String
+  hidden: true
+- name: pars_nominal_si_3
+  title: Pre-calibrated parameters, nominal response model, slope-intercept, 3 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: ak1
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+  hidden: true
+- name: pars_nominal_si_4
+  title: Pre-calibrated parameters, nominal response model, slope-intercept, 4 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: ak1
+      type: String
+    - name: ak2
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+  hidden: true
+- name: pars_nominal_si_5
+  title: Pre-calibrated parameters, nominal response model, slope-intercept, 5 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: ak1
+      type: String
+    - name: ak2
+      type: String
+    - name: ak3
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+  hidden: true
+- name: pars_nominal_si_6
+  title: Pre-calibrated parameters, nominal response model, slope-intercept, 6 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: ak1
+      type: String
+    - name: ak2
+      type: String
+    - name: ak3
+      type: String
+    - name: ak4
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+  hidden: true
+- name: pars_nominal_si_7
+  title: Pre-calibrated parameters, nominal response model, slope-intercept, 7 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: ak1
+      type: String
+    - name: ak2
+      type: String
+    - name: ak3
+      type: String
+    - name: ak4
+      type: String
+    - name: ak5
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+    - name: d6
+      type: String
+  hidden: true
+- name: pars_nominal_si_8
+  title: Pre-calibrated parameters, nominal response model, slope-intercept, 8 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: ak1
+      type: String
+    - name: ak2
+      type: String
+    - name: ak3
+      type: String
+    - name: ak4
+      type: String
+    - name: ak5
+      type: String
+    - name: ak6
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+    - name: d6
+      type: String
+    - name: d7
+      type: String
+  hidden: true
+- name: pars_nominal_si_9
+  title: Pre-calibrated parameters, nominal response model, slope-intercept, 9 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: ak1
+      type: String
+    - name: ak2
+      type: String
+    - name: ak3
+      type: String
+    - name: ak4
+      type: String
+    - name: ak5
+      type: String
+    - name: ak6
+      type: String
+    - name: ak7
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+    - name: d6
+      type: String
+    - name: d7
+      type: String
+    - name: d8
+      type: String
+  hidden: true
+- name: pars_nominal_si_10
+  title: Pre-calibrated parameters, nominal response model, slope-intercept, 10 categories
+  type: Array
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: item
+      type: String
+    - name: a
+      type: String
+    - name: ak1
+      type: String
+    - name: ak2
+      type: String
+    - name: ak3
+      type: String
+    - name: ak4
+      type: String
+    - name: ak5
+      type: String
+    - name: ak6
+      type: String
+    - name: ak7
+      type: String
+    - name: ak8
+      type: String
+    - name: d1
+      type: String
+    - name: d2
+      type: String
+    - name: d3
+      type: String
+    - name: d4
+      type: String
+    - name: d5
+      type: String
+    - name: d6
+      type: String
+    - name: d7
+      type: String
+    - name: d8
+      type: String
+    - name: d9
+      type: String
+  hidden: true
+- name: std_loadings
+  type: Bool
+  title: Standardized loadings
+  default: false
+  hidden: true
+- name: emp_range
+  type: Bool
+  title: Highlight empirical range of data
+  default: false
+- name: emp_method
+  type: List
+  title: Empirical range based on
+  options:
+  - title: Total score extrapolation
+    name: total
+  - title: EAP scores
+    name: eap
+  default: eap
+- name: emp_clip
+  type: Number
+  title: Clipping of the extreme total scores
+  min: 0
+  max: 0.99
+  default: 0.3
+- name: thr_equi
+  type: Bool
+  title: Threshold equidistance test
+  default: false
+  hidden: true
+- name: thr_items
+  type: Variables
+  title: Items to test
+  hidden: true
+- name: gen_difficulty
+  type: Bool
+  title: Generalized difficulties
+  default: false
+  hidden: true
+- name: ideal_location
+  type: Bool
+  title: Ideal point location
+  default: false
+  hidden: true
+- name: nested_compact
+  type: Bool
+  title: Compact correct answer coefficients
+  default: false
+  hidden: true
+- name: ab_scatter
+  type: Bool
+  title: Discrimination-difficulty plot
+  default: false
+  hidden: true
+- name: wright_map
+  type: Bool
+  title: Item-person map
+  default: false
+  hidden: true
+- name: guttman
+  type: Bool
+  title: Guttman scalogram
+  default: false
+  hidden: true
+- name: guttman_palette
+  title: Color palette
+  type: List
+  options:
+  - title: Yellow-green-blue
+    name: ylgnbu
+  - title: Orange-red
+    name: ylorrd
+  - title: Turbo
+    name: turbo
+  - title: Rainbow
+    name: rainbow
+  - title: Jet
+    name: jet
+  - title: Spectral
+    name: spectral
+  - title: Red-yellow-green
+    name: rdylgn
+  - title: Cool-warm
+    name: coolwarm
+  - title: Teal-yellow-red
+    name: tealyellowred
+  - title: Sunset
+    name: sunset
+  - title: Blues
+    name: blues
+  - title: Greens
+    name: greens
+  - title: Greys
+    name: greys
+  - title: Viridis
+    name: viridis
+  - title: Plasma
+    name: plasma
+  - title: Magma
+    name: magma
+  - title: Inferno
+    name: inferno
+  - title: Cividis
+    name: cividis
+  - title: Rocket
+    name: rocket
+  - title: Mako
+    name: mako
+  default: ylgnbu
+  hidden: true
+- name: modal_plot
+  type: Bool
+  title: Modal categories plot
+  default: false
+  hidden: true
+- name: asymptote
+  title: Asymptote
+  type: List
+  options:
+  - title: Lower
+    name: lower
+  - title: Upper
+    name: upper
+  default: lower
+- name: factor_scores
+  type: Output
+  title: Save factor scores
+  hidden: true
+- name: save_fscores_method
+  type: List
+  title: Factor score method
+  options:
+  - title: None
+    name: none
+  - title: Expected a posteriori
+    name: EAP
+  - title: Maximum a posteriori
+    name: MAP
+  - title: Maximum likelihood
+    name: ML
+  - title: Weighted maximum likelihood
+    name: WML
+  default: none
+  hidden: true
+- name: fscores_method
+  type: List
+  title: Factor score method
+  options:
+  - title: Expected a posteriori
+    name: EAP
+  - title: Maximum a posteriori
+    name: MAP
+  - title: Maximum likelihood
+    name: ML
+  - title: Weighted maximum likelihood
+    name: WML
+  - title: Expected a posteriori for sum scores
+    name: EAPsum
+  default: EAP
+  hidden: true
+- name: expected_test
+  type: Output
+  title: Save expected test scores
+  hidden: true
+- name: expected_item
+  type: Output
+  title: Save expected item scores
+  hidden: true
+- name: exp_items
+  type: Variables
+  title: Items for expected scores
+  hidden: true
+- name: aberrant_flag
+  type: Output
+  title: Save aberrant response flag
+  hidden: true
+- name: bl_cutoff
+  type: String
+  title: 'Cutoff score:'
+  default: ''
+  hidden: true
+- name: borderline_flag
+  type: Output
+  title: Save borderline examinee flag
+  hidden: true
+- name: person_fit
+  type: Output
+  title: Save person fit statistic
+  hidden: true
+- name: sec_id
+  type: Variable
+  title: Examinee ID
+  permitted:
+  - id
+  - factor
+- name: sec_group
+  type: Variable
+  title: Group
+  permitted:
+  - factor
+- name: sec_copy
+  type: Array
+  title: 'Answer copying: pairs (source, copier)'
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: source
+      type: String
+    - name: copier
+      type: String
+- name: sec_sim
+  type: Array
+  title: 'Answer similarity: pairs'
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: person1
+      type: String
+    - name: person2
+      type: String
+- name: sec_pk
+  type: Array
+  title: 'Item preknowledge: examinees'
+  default: []
+  template:
+    type: String
+- name: sec_ci
+  type: Variables
+  title: Suspected compromised items
+- name: sec_plot_sim
+  type: Bool
+  title: Heat map
+  default: false
+- name: sec_plot_hist
+  type: Bool
+  title: Distribution of the evidence
+  default: false
+- name: sec_plot_null
+  type: Bool
+  title: Observed and expected agreement
+  default: false
+- name: sec_plot_copy
+  type: Bool
+  title: Heat map
+  default: false
+- name: sec_plot_perf
+  type: Bool
+  title: Secure and suspected items
+  default: false
+- name: sec_plot_pk
+  type: Bool
+  title: Preknowledge evidence
+  default: false
+- name: sec_palette_sim
+  type: List
+  title: Color palette
+  options:
+  - title: Yellow-green-blue
+    name: ylgnbu
+  - title: Orange-red
+    name: ylorrd
+  - title: Turbo
+    name: turbo
+  - title: Rainbow
+    name: rainbow
+  - title: Jet
+    name: jet
+  - title: Spectral
+    name: spectral
+  - title: Red-yellow-green
+    name: rdylgn
+  - title: Cool-warm
+    name: coolwarm
+  - title: Teal-yellow-red
+    name: tealyellowred
+  - title: Sunset
+    name: sunset
+  - title: Blues
+    name: blues
+  - title: Greens
+    name: greens
+  - title: Greys
+    name: greys
+  - title: Viridis
+    name: viridis
+  - title: Plasma
+    name: plasma
+  - title: Magma
+    name: magma
+  - title: Inferno
+    name: inferno
+  - title: Cividis
+    name: cividis
+  - title: Rocket
+    name: rocket
+  - title: Mako
+    name: mako
+  default: ylgnbu
+- name: sec_palette_copy
+  type: List
+  title: Color palette
+  options:
+  - title: Yellow-green-blue
+    name: ylgnbu
+  - title: Orange-red
+    name: ylorrd
+  - title: Turbo
+    name: turbo
+  - title: Rainbow
+    name: rainbow
+  - title: Jet
+    name: jet
+  - title: Spectral
+    name: spectral
+  - title: Red-yellow-green
+    name: rdylgn
+  - title: Cool-warm
+    name: coolwarm
+  - title: Teal-yellow-red
+    name: tealyellowred
+  - title: Sunset
+    name: sunset
+  - title: Blues
+    name: blues
+  - title: Greens
+    name: greens
+  - title: Greys
+    name: greys
+  - title: Viridis
+    name: viridis
+  - title: Plasma
+    name: plasma
+  - title: Magma
+    name: magma
+  - title: Inferno
+    name: inferno
+  - title: Cividis
+    name: cividis
+  - title: Rocket
+    name: rocket
+  - title: Mako
+    name: mako
+  default: ylgnbu
+- name: sec_sim_omega
+  type: Bool
+  title: Wollack's ω
+  default: false
+- name: sec_sim_womega
+  type: Bool
+  title: Weighted Wollack's ω
+  default: false
+- name: sec_sim_gbt
+  type: Bool
+  title: Generalized binomial test
+  default: false
+- name: sec_sim_m4
+  type: Bool
+  title: M4
+  default: false
+- name: sec_sim_mode
+  type: List
+  title: Report
+  options:
+  - title: Top
+    name: top
+  - title: With p-value below
+    name: below
+  default: top
+- name: sec_sim_n
+  type: Integer
+  title: Number to report
+  default: 0
+  min: 0
+- name: sec_sim_value
+  type: String
+  title: p-value to report below
+  default: '0.05'
+- name: sec_sim_by
+  type: List
+  title: Criterion
+  options:
+  - title: Wollack's ω
+    name: OMG_S
+  - title: Weighted Wollack's ω
+    name: WOMG_S
+  - title: Generalized binomial test
+    name: GBT_S
+  - title: M4
+    name: M4_S
+  default: OMG_S
+- name: sec_sim_excl
+  type: String
+  title: Examinees left out of the report
+  default: ''
+- name: sec_flag_sim
+  type: Output
+  title: Flag (similarity)
+- name: sec_flag_sim_by
+  type: List
+  title: Criterion of the flag
+  options:
+  - title: Wollack's ω
+    name: OMG_S
+  - title: Weighted Wollack's ω
+    name: WOMG_S
+  - title: Generalized binomial test
+    name: GBT_S
+  - title: M4
+    name: M4_S
+  default: OMG_S
+- name: sec_flag_sim_k
+  type: Integer
+  title: Flag at least
+  default: 1
+  min: 1
+- name: sec_copy_omega
+  type: Bool
+  title: Wollack's ω
+  default: false
+- name: sec_copy_gbt
+  type: Bool
+  title: Generalized binomial test
+  default: false
+- name: sec_copy_mode
+  type: List
+  title: Report
+  options:
+  - title: Top
+    name: top
+  - title: With p-value below
+    name: below
+  default: top
+- name: sec_copy_n
+  type: Integer
+  title: Number to report
+  default: 0
+  min: 0
+- name: sec_copy_value
+  type: String
+  title: p-value to report below
+  default: '0.05'
+- name: sec_copy_by
+  type: List
+  title: Criterion
+  options:
+  - title: Wollack's ω
+    name: OMG_S
+  - title: Generalized binomial test
+    name: GBT_S
+  default: OMG_S
+- name: sec_copy_excl
+  type: String
+  title: Examinees left out of the report
+  default: ''
+- name: sec_flag_copy
+  type: Output
+  title: Flag (copying)
+- name: sec_flag_copy_by
+  type: List
+  title: Criterion of the flag
+  options:
+  - title: Wollack's ω
+    name: OMG_S
+  - title: Generalized binomial test
+    name: GBT_S
+  default: OMG_S
+- name: sec_flag_copy_k
+  type: Integer
+  title: Flag at least
+  default: 1
+  min: 1
+- name: sec_pk_L
+  type: Bool
+  title: Likelihood-ratio test
+  default: false
+- name: sec_pk_ML
+  type: Bool
+  title: Modified likelihood-ratio test
+  default: false
+- name: sec_pk_LR
+  type: Bool
+  title: Lugannani-Rice LRT
+  default: false
+- name: sec_pk_S
+  type: Bool
+  title: Rao's score
+  default: false
+- name: sec_pk_W
+  type: Bool
+  title: Wald test
+  default: false
+- name: sec_pk_mode
+  type: List
+  title: Report
+  options:
+  - title: Top
+    name: top
+  - title: With p-value below
+    name: below
+  default: top
+- name: sec_pk_n
+  type: Integer
+  title: Number to report
+  default: 0
+  min: 0
+- name: sec_pk_value
+  type: String
+  title: p-value to report below
+  default: '0.05'
+- name: sec_pk_by
+  type: List
+  title: Criterion
+  options:
+  - title: Likelihood-ratio test
+    name: L_S
+  - title: Modified likelihood-ratio test
+    name: ML_S
+  - title: Lugannani-Rice LRT
+    name: LR_S
+  - title: Rao's score
+    name: S_S
+  - title: Wald test
+    name: W_S
+  default: L_S
+- name: sec_pk_excl
+  type: String
+  title: Examinees left out of the report
+  default: ''
+- name: sec_flag_pk
+  type: Output
+  title: Flag (preknowledge)
+- name: sec_flag_pk_by
+  type: List
+  title: Criterion of the flag
+  options:
+  - title: Likelihood-ratio test
+    name: L_S
+  - title: Modified likelihood-ratio test
+    name: ML_S
+  - title: Lugannani-Rice LRT
+    name: LR_S
+  - title: Rao's score
+    name: S_S
+  - title: Wald test
+    name: W_S
+  default: L_S

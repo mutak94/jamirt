@@ -1,0 +1,12 @@
+Package: jamirt
+Type: Package
+Title: Item Response Theory Modeling
+Version: 1.3.5
+Author: Augustin Mutak
+Maintainer: Augustin Mutak <amutak1@m.ffzg.hr>
+Description: Fit Item Response Theory Models, Check Their Fit, Information Functions, Model Comparison and More.
+License: GPL (>= 3)
+Encoding: UTF-8
+LazyData: true
+Imports: jmvcore (>= 0.8.5), R6, mirt, lattice, latticeExtra, PerFit, ggplot2, nonnest2, ggrepel, patchwork, plink, equateIRT, Rglpk, aberrance, ggarrow, ggpattern, dplyr, tidyr, stringr, purrr, magrittr, polyclip, isoband, systemfonts, htmlwidgets, lifecycle, labeling, scales, rlang
+Remotes: matthewkling/ggcube@v0.3.0

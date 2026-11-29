@@ -1,0 +1,67 @@
+---
+refs:
+    mirt:
+        type: 'software'
+        author: Chalmers, P.
+        year: 2025
+        title: 'mirt: Multidimensional Item Response Theory'
+        publisher: '[R package]. Retrieved from https://cran.r-project.org/web/packages/mirt/index.html'
+        url: https://cran.r-project.org/web/packages/mirt/index.html
+    PerFit:
+        type: 'software'
+        author: Tendeiro, J. N.
+        year: 2025
+        title: 'PerFit: Person Fit'
+        publisher: '[R package]. Retrieved from https://cran.r-project.org/web/packages/PerFit/index.html'
+        url: https://cran.r-project.org/web/packages/PerFit/index.html
+    nonnest2:
+        type: 'software'
+        author: Merkle, E., & You, D.
+        year: 2026
+        title: 'nonnest2: Tests of Non-Nested Models'
+        publisher: '[R package]. Retrieved from https://cran.r-project.org/web/packages/nonnest2/index.html'
+        url: https://cran.r-project.org/web/packages/nonnest2/index.html
+    agrestiCaffo2002:
+        type: 'article'
+        author: Agresti, A., & Caffo, B.
+        year: 2002
+        title: 'Measures of relative model fit'
+        publisher: 'Computational Statistics & Data Analysis'
+        volume: 39
+        pages: 127-136
+        url: https://doi.org/10.1016/S0167-9473(01)00054-8
+    plink:
+        type: 'article'
+        author: Weeks, J. P.
+        year: 2010
+        title: 'plink: An R package for linking mixed-format tests using IRT-based methods'
+        publisher: 'Journal of Statistical Software'
+        volume: 35
+        issue: 12
+        pages: 1-33
+        url: https://doi.org/10.18637/jss.v035.i12
+    equateIRT:
+        type: 'article'
+        author: Battauz, M.
+        year: 2015
+        title: 'equateIRT: An R package for IRT test equating'
+        publisher: 'Journal of Statistical Software'
+        volume: 68
+        issue: 7
+        pages: 1-22
+        url: https://doi.org/10.18637/jss.v068.i07
+    Rglpk:
+        type: 'software'
+        author: Theussl, S., & Hornik, K.
+        year: 2024
+        title: 'Rglpk: R/GNU Linear Programming Kit Interface'
+        publisher: '[R package]. Retrieved from https://cran.r-project.org/web/packages/Rglpk/index.html'
+        url: https://cran.r-project.org/web/packages/Rglpk/index.html
+    aberrance:
+        type: 'software'
+        author: Gorney, K., & Deng, J.
+        year: 2025
+        title: 'aberrance: Detect Aberrant Behavior in Test Data'
+        publisher: '[R package]. Retrieved from https://cran.r-project.org/web/packages/aberrance/index.html'
+        url: https://cran.r-project.org/web/packages/aberrance/index.html
+...

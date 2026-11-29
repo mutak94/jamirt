@@ -1,0 +1,788 @@
+title: Test Security
+name: IRTSEC
+jus: '3.0'
+stage: 0
+compilerMode: tame
+events:
+  updated: ./irtsec.events::onUpdate_view
+  remoteDataChanged: ./irtsec.events::onRemoteDataChanged
+children:
+  - type: VariableSupplier
+    persistentItems: false
+    stretchFactor: 1
+    label: Data
+    children:
+      - type: TargetLayoutBox
+        label: Items
+        children:
+          - type: VariablesListBox
+            name: items
+            isTarget: true
+            events:
+              change: ./irtsec.events::onChange_items
+            permitted:
+              - numeric
+              - factor
+      - type: TargetLayoutBox
+        label: Examinee ID
+        children:
+          - type: VariablesListBox
+            name: sec_id
+            isTarget: true
+            maxItemCount: 1
+            permitted:
+              - id
+      - type: TargetLayoutBox
+        label: Group
+        children:
+          - type: VariablesListBox
+            name: sec_group
+            isTarget: true
+            maxItemCount: 1
+    permitted:
+      - numeric
+      - factor
+      - id
+  - type: LayoutBox
+    children:
+      - type: ComboBox
+        name: itemtype
+        events:
+          change: ./irtsec.events::onChange_itemtype
+  - type: CollapseBox
+    label: Model options
+    collapsed: true
+    margin: large
+    children:
+      - type: Label
+        label: ''
+        stretchFactor: 1
+        margin: none
+        children:
+          - type: CollapseBox
+            label: Restrictive Model Versions
+            collapsed: true
+            name: restrict_box
+            children:
+              - type: CheckBox
+                name: restrict_grsm
+                events:
+                  change: ./irtsec.events::onChange_restrict_grsm
+              - type: CheckBox
+                name: restrict_rsm
+                events:
+                  change: ./irtsec.events::onChange_restrict_rsm
+              - type: CheckBox
+                name: restrict_pcm
+                events:
+                  change: ./irtsec.events::onChange_restrict_pcm
+              - type: CheckBox
+                name: restrict_gum
+                events:
+                  change: ./irtsec.events::onChange_restrict_gum
+              - type: CheckBox
+                name: restrict_hcm
+                events:
+                  change: ./irtsec.events::onChange_restrict_hcm
+          - type: CollapseBox
+            label: Latent Trait Distribution
+            collapsed: true
+            name: latent_box
+            children:
+              - type: Label
+                label: Latent means and variances
+              - type: Label
+                label: ''
+                margin: none
+                children:
+                  - type: RadioButton
+                    name: latent_pars_free
+                    optionName: latent_pars
+                    optionPart: free
+                    label: Estimated freely
+                    enable: >-
+                      (!use_theta && !itemtype:ULL && ((use_fixed &&
+                      fixed_mode_precal) || itemtype:Rasch || (itemtype:gpcmIRT
+                      && (restrict_rsm || restrict_pcm)) || (itemtype:ggum &&
+                      restrict_gum) || (itemtype:ghcm && restrict_hcm)))
+                  - type: RadioButton
+                    name: latent_pars_fixed
+                    optionName: latent_pars
+                    optionPart: fixed
+                    label: 'Fixed to:'
+                    enable: (!use_theta && !itemtype:ULL)
+                    children:
+                      - type: LayoutBox
+                        style: inline
+                        margin: none
+                        children:
+                          - type: TextBox
+                            name: latent_mean
+                            format: string
+                            width: normal
+                            enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
+                          - type: TextBox
+                            name: latent_var
+                            format: string
+                            width: normal
+                            enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
+              - type: Label
+                label: Latent distribution density
+              - type: Label
+                label: ''
+                margin: none
+                children:
+                  - type: RadioButton
+                    name: dentype_Gaussian
+                    optionName: dentype
+                    optionPart: Gaussian
+                    enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+                    label: Gaussian
+                  - type: RadioButton
+                    name: dentype_EH
+                    optionName: dentype
+                    optionPart: EH
+                    enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+                    label: Empirical histograms
+                  - type: RadioButton
+                    name: dentype_EHW
+                    optionName: dentype
+                    optionPart: EHW
+                    enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+                    label: Woods' empirical histograms
+                  - type: RadioButton
+                    name: dentype_Davidian
+                    optionName: dentype
+                    optionPart: Davidian
+                    enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+                    label: Davidian-
+                    style: inline
+                    verticalAlignment: center
+                    children:
+                      - type: TextBox
+                        name: davidian
+                        label: ''
+                        format: number
+                        width: small
+                        enable: >-
+                          ((dentype_Davidian && !itemtype:ULL) && !(use_fixed &&
+                          fixed_mode_calibrated))
+              - type: Label
+                label: 'Latent trait range:'
+              - type: Label
+                label: ''
+                margin: none
+                children:
+                  - type: RadioButton
+                    name: plot_range_auto
+                    optionName: plot_range
+                    optionPart: auto
+                    label: Automatic
+                  - type: RadioButton
+                    name: plot_range_fixed
+                    optionName: plot_range
+                    optionPart: fixed
+                    label: From
+                    style: inline
+                    verticalAlignment: center
+                    children:
+                      - type: LayoutBox
+                        style: inline
+                        margin: none
+                        children:
+                          - type: TextBox
+                            name: plot_theta_l
+                            format: number
+                            width: small
+                            enable: (plot_range:fixed)
+                            label: ''
+                          - type: TextBox
+                            name: plot_theta_u
+                            format: number
+                            width: small
+                            enable: (plot_range:fixed)
+                            label: to
+              - type: CheckBox
+                name: emp_range
+                enable: (!(use_fixed && fixed_mode_calibrated))
+                children:
+                  - type: RadioButton
+                    name: emp_method_total
+                    optionName: emp_method
+                    optionPart: total
+                    label: Based on total score extrapolation with clipping of
+                    style: inline
+                    verticalAlignment: center
+                    enable: >-
+                      (emp_range && (!itemtype:nominal && !itemtype:ideal &&
+                      !itemtype:ggum && !itemtype:ghcm) && !(use_fixed &&
+                      fixed_mode_calibrated))
+                    children:
+                      - type: TextBox
+                        name: emp_clip
+                        label: ''
+                        format: number
+                        width: normal
+                        enable: >-
+                          (emp_range && emp_method_total && (!itemtype:nominal
+                          && !itemtype:ideal && !itemtype:ggum &&
+                          !itemtype:ghcm) && !(use_fixed &&
+                          fixed_mode_calibrated))
+                  - type: RadioButton
+                    name: emp_method_eap
+                    optionName: emp_method
+                    optionPart: eap
+                    label: Based on EAP scores
+                    enable: (emp_range && !(use_fixed && fixed_mode_calibrated))
+          - type: CollapseBox
+            label: Item Parameters
+            collapsed: true
+            name: pars_box
+            children:
+              - type: Label
+                label: Parameterization
+              - type: Label
+                label: ''
+                margin: none
+                children:
+                  - type: RadioButton
+                    name: parameterization_slopeint
+                    optionName: parameterization
+                    optionPart: slopeint
+                    enable: >-
+                      (!itemtype:ideal && !itemtype:ggum && !itemtype:ULL &&
+                      !(itemtype:graded && restrict_grsm) && !(itemtype:gpcmIRT
+                      && restrict_rsm))
+                    events:
+                      change: ./irtsec.events::onChange_parameterization
+                    label: Slope-intercept
+                  - type: RadioButton
+                    name: parameterization_discdiff
+                    optionName: parameterization
+                    optionPart: discdiff
+                    enable: >-
+                      (!itemtype:ideal && !itemtype:ggum && !itemtype:ULL &&
+                      !(itemtype:graded && restrict_grsm) && !(itemtype:gpcmIRT
+                      && restrict_rsm))
+                    events:
+                      change: ./irtsec.events::onChange_parameterization
+                    label: Discrimination-difficulty
+              - type: CheckBox
+                name: coef_ci
+                enable: (!(use_fixed && fixed_mode_calibrated))
+                events:
+                  change: ./irtsec.events::onChange_coef_ci
+              - type: CheckBox
+                name: coef_se
+                enable: (!(use_fixed && fixed_mode_calibrated))
+                events:
+                  change: ./irtsec.events::onChange_coef_se
+              - type: ComboBox
+                name: se_type
+                enable: >-
+                  (((coef_ci || coef_se) && !(use_fixed &&
+                  fixed_mode_calibrated)) || (use_fixed && fixed_mode_test))
+              - type: TextBox
+                name: ci_level
+                label: ''
+                suffix: '% confidence interval'
+                format: number
+                width: small
+              - type: Label
+                label: Asymptote
+              - type: Label
+                label: ''
+                margin: none
+                children:
+                  - type: RadioButton
+                    name: asymptote_lower
+                    optionName: asymptote
+                    optionPart: lower
+                    label: Lower
+                    enable: (itemtype:3PL)
+                    events:
+                      change: ./irtsec.events::onChange_asymptote
+                  - type: RadioButton
+                    name: asymptote_upper
+                    optionName: asymptote
+                    optionPart: upper
+                    label: Upper
+                    enable: (itemtype:3PL)
+                    events:
+                      change: ./irtsec.events::onChange_asymptote
+              - type: CheckBox
+                name: use_fixed
+                enable: >-
+                  (!((itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT &&
+                  (restrict_rsm || restrict_pcm)) || (itemtype:ggum &&
+                  restrict_gum) || (itemtype:ghcm && restrict_hcm)))
+                stretchFactor: 1
+                events:
+                  change: ./irtsec.events::onChange_use_fixed
+              - type: Label
+                label: 'Use as:'
+              - type: Label
+                label: ''
+                margin: none
+                children:
+                  - type: RadioButton
+                    name: fixed_mode_precal
+                    optionName: fixed_mode
+                    optionPart: precal
+                    label: Fixed parameters for estimation
+                    enable: (use_fixed)
+                    events:
+                      change: ./irtsec.events::onChange_fixed_mode
+                  - type: RadioButton
+                    name: fixed_mode_test
+                    optionName: fixed_mode
+                    optionPart: test
+                    label: Values for parameter testing
+                    enable: (use_fixed)
+                    events:
+                      change: ./irtsec.events::onChange_fixed_mode
+                  - type: RadioButton
+                    name: fixed_mode_calibrated
+                    optionName: fixed_mode
+                    optionPart: calibrated
+                    label: Calibrated item parameters
+                    enable: (use_fixed)
+                    events:
+                      change: ./irtsec.events::onChange_fixed_mode
+          - type: CollapseBox
+            label: Scoring
+            collapsed: true
+            name: key_box
+            children:
+              - type: CheckBox
+                name: use_nested
+                enable: (itemtype:2PL || itemtype:3PL || itemtype:4PL)
+                stretchFactor: 1
+                events:
+                  change: ./irtsec.events::onChange_use_nested
+              - type: ListBox
+                name: key_table
+                showColumnHeaders: true
+                fullRowSelect: true
+                height: auto
+                stretchFactor: 1
+                columns:
+                  - name: item
+                    label: Item
+                    selectable: false
+                    stretchFactor: 1
+                    template:
+                      type: Label
+                    headerAlign: left
+                  - name: key
+                    label: Correct answer
+                    selectable: false
+                    headerAlign: center
+                    stretchFactor: 1
+                    minWidth: 48
+                    maxWidth: 64
+                    template:
+                      type: TextBox
+                      format: string
+                      width: normal
+                      horizontalAlignment: center
+          - type: CollapseBox
+            label: Technical Specifications
+            collapsed: true
+            name: tech_box
+            children:
+              - type: ComboBox
+                name: estimator
+                enable: (!(use_fixed && fixed_mode_calibrated))
+              - type: TextBox
+                name: iter
+                enable: (!(use_fixed && fixed_mode_calibrated))
+                format: number
+              - type: TextBox
+                name: tol
+                format: number
+              - type: ComboBox
+                name: optimizer
+                enable: >-
+                  (estimator:EM || estimator:QMCEM || estimator:MCEM ||
+                  estimator:SEM || estimator:BL)
+              - type: ComboBox
+                name: accelerate
+              - type: TextBox
+                name: fit_bins
+                format: number
+                width: normal
+              - type: TextBox
+                name: seed
+                format: number
+              - type: TextBox
+                name: plot_timer
+                format: number
+                suffix: seconds
+                width: small
+              - type: TextBox
+                name: maxquad
+                format: number
+                width: normal
+  - type: CollapseBox
+    label: Answer Similarity
+    collapsed: false
+    margin: large
+    children:
+      - type: ListBox
+        name: sec_sim
+        showColumnHeaders: true
+        fullRowSelect: true
+        height: auto
+        stretchFactor: 1
+        maxWidth: 280
+        addButton: Add pair
+        columns:
+          - name: person1
+            label: Examinee 1
+            stretchFactor: 1
+            minWidth: 70
+            maxWidth: 110
+            template:
+              type: TextBox
+              format: string
+              width: small
+          - name: person2
+            label: Examinee 2
+            stretchFactor: 1
+            minWidth: 70
+            maxWidth: 110
+            template:
+              type: TextBox
+              format: string
+              width: small
+      - type: LayoutBox
+        style: inline
+        verticalAlignment: top
+        children:
+          - type: Label
+            label: Statistics
+            children:
+              - type: CheckBox
+                name: sec_sim_omega
+              - type: CheckBox
+                name: sec_sim_womega
+              - type: CheckBox
+                name: sec_sim_gbt
+              - type: CheckBox
+                name: sec_sim_m4
+          - type: Label
+            label: Report
+            name: sec_sim_report
+            children:
+              - type: LayoutBox
+                style: inline
+                children:
+                  - type: RadioButton
+                    name: sec_sim_mode_top
+                    optionName: sec_sim_mode
+                    optionPart: top
+                    label: Top
+                  - type: TextBox
+                    name: sec_sim_n
+                    format: number
+                    label: ''
+                    suffix: pairs
+                    enable: (sec_sim_mode:top)
+                    width: small
+              - type: LayoutBox
+                style: inline
+                children:
+                  - type: RadioButton
+                    name: sec_sim_mode_below
+                    optionName: sec_sim_mode
+                    optionPart: below
+                    label: With p-value below
+                  - type: TextBox
+                    name: sec_sim_value
+                    label: ''
+                    enable: (sec_sim_mode:below)
+                    width: normal
+                    format: string
+              - type: ComboBox
+                name: sec_sim_by
+                label: 'Criterion:'
+      - type: LayoutBox
+        style: inline
+        verticalAlignment: top
+        children:
+          - type: Label
+            label: Plots
+            children:
+              - type: CheckBox
+                name: sec_plot_sim
+              - type: CheckBox
+                name: sec_plot_hist
+              - type: CheckBox
+                name: sec_plot_null
+              - type: ComboBox
+                name: sec_palette_sim
+                label: Color palette
+          - type: Label
+            label: Save
+            children:
+              - type: Output
+                name: sec_flag_sim
+                label: Save answer similarity flag
+              - type: Label
+                label: 'Flag based on:'
+              - type: ComboBox
+                name: sec_flag_sim_by
+                label: ''
+                enable: (sec_flag_sim)
+              - type: Label
+                label: Flag when similar to at least
+              - type: TextBox
+                name: sec_flag_sim_k
+                format: number
+                label: ''
+                suffix: examinee(s)
+                width: small
+                enable: (sec_flag_sim)
+  - type: CollapseBox
+    label: Answer Copying
+    collapsed: false
+    margin: large
+    children:
+      - type: ListBox
+        name: sec_copy
+        showColumnHeaders: true
+        fullRowSelect: true
+        height: auto
+        stretchFactor: 1
+        maxWidth: 280
+        addButton: Add pair
+        columns:
+          - name: source
+            label: Source
+            stretchFactor: 1
+            minWidth: 70
+            maxWidth: 110
+            template:
+              type: TextBox
+              format: string
+              width: small
+          - name: copier
+            label: Copier
+            stretchFactor: 1
+            minWidth: 70
+            maxWidth: 110
+            template:
+              type: TextBox
+              format: string
+              width: small
+      - type: LayoutBox
+        style: inline
+        verticalAlignment: top
+        children:
+          - type: Label
+            label: Statistics
+            children:
+              - type: CheckBox
+                name: sec_copy_omega
+              - type: CheckBox
+                name: sec_copy_gbt
+          - type: Label
+            label: Report
+            name: sec_copy_report
+            children:
+              - type: LayoutBox
+                style: inline
+                children:
+                  - type: RadioButton
+                    name: sec_copy_mode_top
+                    optionName: sec_copy_mode
+                    optionPart: top
+                    label: Top
+                  - type: TextBox
+                    name: sec_copy_n
+                    format: number
+                    label: ''
+                    suffix: pairs
+                    enable: (sec_copy_mode:top)
+                    width: small
+              - type: LayoutBox
+                style: inline
+                children:
+                  - type: RadioButton
+                    name: sec_copy_mode_below
+                    optionName: sec_copy_mode
+                    optionPart: below
+                    label: With p-value below
+                  - type: TextBox
+                    name: sec_copy_value
+                    label: ''
+                    enable: (sec_copy_mode:below)
+                    width: normal
+                    format: string
+              - type: ComboBox
+                name: sec_copy_by
+                label: 'Criterion:'
+      - type: LayoutBox
+        style: inline
+        verticalAlignment: top
+        children:
+          - type: Label
+            label: Plots
+            children:
+              - type: CheckBox
+                name: sec_plot_copy
+              - type: ComboBox
+                name: sec_palette_copy
+                label: Color palette
+          - type: Label
+            label: Save
+            children:
+              - type: Output
+                name: sec_flag_copy
+                label: Save suspected copying flag
+              - type: Label
+                label: 'Flag based on:'
+              - type: ComboBox
+                name: sec_flag_copy_by
+                label: ''
+                enable: (sec_flag_copy)
+              - type: Label
+                label: Flag when copying from at least
+              - type: TextBox
+                name: sec_flag_copy_k
+                format: number
+                label: ''
+                suffix: examinee(s)
+                width: small
+                enable: (sec_flag_copy)
+  - type: CollapseBox
+    label: Item Preknowledge
+    collapsed: false
+    margin: large
+    children:
+      - type: Supplier
+        name: secItemSupplier
+        label: Items
+        format: variable
+        persistentItems: true
+        stretchFactor: 1
+        events:
+          change: ./irtsec.events::onChange_secItemSupplier
+          update: ./irtsec.events::onUpdate_secItemSupplier
+        children:
+          - type: TargetLayoutBox
+            label: Suspected compromised items
+            children:
+              - type: VariablesListBox
+                name: sec_ci
+                isTarget: true
+                height: auto
+                events:
+                  change: ./irtsec.events::onChange_sec_ci
+      - type: ListBox
+        name: sec_pk
+        showColumnHeaders: true
+        fullRowSelect: true
+        height: auto
+        stretchFactor: 1
+        maxWidth: 170
+        addButton: Add examinee
+        columns:
+          - name: person
+            label: Examinee
+            stretchFactor: 1
+            minWidth: 70
+            maxWidth: 110
+            template:
+              type: TextBox
+              format: string
+              width: small
+      - type: LayoutBox
+        style: inline
+        verticalAlignment: top
+        children:
+          - type: Label
+            label: Statistics
+            children:
+              - type: CheckBox
+                name: sec_pk_L
+              - type: CheckBox
+                name: sec_pk_ML
+              - type: CheckBox
+                name: sec_pk_LR
+              - type: CheckBox
+                name: sec_pk_S
+              - type: CheckBox
+                name: sec_pk_W
+          - type: Label
+            label: Report
+            name: sec_pk_report
+            children:
+              - type: LayoutBox
+                style: inline
+                children:
+                  - type: RadioButton
+                    name: sec_pk_mode_top
+                    optionName: sec_pk_mode
+                    optionPart: top
+                    label: Top
+                  - type: TextBox
+                    name: sec_pk_n
+                    format: number
+                    label: ''
+                    suffix: examinees
+                    enable: (sec_pk_mode:top)
+                    width: small
+              - type: LayoutBox
+                style: inline
+                children:
+                  - type: RadioButton
+                    name: sec_pk_mode_below
+                    optionName: sec_pk_mode
+                    optionPart: below
+                    label: With p-value below
+                  - type: TextBox
+                    name: sec_pk_value
+                    label: ''
+                    enable: (sec_pk_mode:below)
+                    width: normal
+                    format: string
+              - type: ComboBox
+                name: sec_pk_by
+                label: 'Criterion:'
+      - type: LayoutBox
+        style: inline
+        verticalAlignment: top
+        children:
+          - type: Label
+            label: Plots
+            children:
+              - type: CheckBox
+                name: sec_plot_perf
+              - type: CheckBox
+                name: sec_plot_pk
+          - type: Label
+            label: Save
+            children:
+              - type: Output
+                name: sec_flag_pk
+                label: Save item preknowledge flag
+              - type: Label
+                label: 'Flag based on:'
+              - type: ComboBox
+                name: sec_flag_pk_by
+                label: ''
+                enable: (sec_flag_pk)
+  - type: LayoutBox
+    contentLink: (itemtype:never_shown)
+    children:
+      - type: TextBox
+        name: sec_sim_excl
+        format: string
+      - type: TextBox
+        name: sec_copy_excl
+        format: string
+      - type: TextBox
+        name: sec_pk_excl
+        format: string

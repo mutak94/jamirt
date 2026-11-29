@@ -1,0 +1,841 @@
+title: Item Design Features
+name: IRTDES
+jus: '3.0'
+stage: 0
+compilerMode: tame
+events:
+  updated: ./irtdes.events::onUpdate_view
+  remoteDataChanged: ./irtdes.events::onRemoteDataChanged
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  label: Data
+  children:
+  - type: TargetLayoutBox
+    label: Items
+    children:
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+      events:
+        change: ./irtdes.events::onChange_items
+      height: large
+- type: LayoutBox
+  children:
+  - type: ComboBox
+    name: itemtype
+    events:
+      change: ./irtdes.events::onChange_itemtype
+- type: CollapseBox
+  label: Model options
+  collapsed: true
+  margin: large
+  children:
+  - type: Label
+    label: ''
+    stretchFactor: 1
+    margin: none
+    children:
+    - type: CollapseBox
+      label: Groups
+      collapsed: true
+      name: group_box
+      children:
+      - type: LevelSelector
+        name: focal_group
+    - type: CollapseBox
+      label: Item Parameters
+      collapsed: true
+      name: pars_box
+      children:
+      - type: CheckBox
+        name: coef_ci
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        events:
+          change: ./irtdes.events::onChange_coef_ci
+      - type: TextBox
+        name: ci_level
+        label: ''
+        suffix: '% confidence interval'
+        format: number
+        width: small
+    - type: CollapseBox
+      label: Scoring
+      collapsed: true
+      name: key_box
+      children:
+      - type: Label
+        label: Scoring key
+      - type: CheckBox
+        name: key_per_group
+        events:
+          change: ./irtdes.events::onChange_key_per_group
+      - type: ListBox
+        name: key_table
+        showColumnHeaders: true
+        fullRowSelect: true
+        height: auto
+        stretchFactor: 1
+        columns:
+        - name: item
+          label: Item
+          selectable: false
+          stretchFactor: 1
+          template:
+            type: Label
+          headerAlign: left
+        - name: key
+          label: Group 1
+          selectable: false
+          headerAlign: center
+          stretchFactor: 1
+          minWidth: 64
+          maxWidth: 110
+          template:
+            type: TextBox
+            format: string
+            width: normal
+            horizontalAlignment: center
+        - name: key2
+          label: Group 2
+          selectable: false
+          headerAlign: center
+          stretchFactor: 1
+          minWidth: 64
+          maxWidth: 110
+          template:
+            type: TextBox
+            format: string
+            width: normal
+            horizontalAlignment: center
+        - name: key3
+          label: Group 3
+          selectable: false
+          headerAlign: center
+          stretchFactor: 1
+          minWidth: 64
+          maxWidth: 110
+          template:
+            type: TextBox
+            format: string
+            width: normal
+            horizontalAlignment: center
+        - name: key4
+          label: Group 4
+          selectable: false
+          headerAlign: center
+          stretchFactor: 1
+          minWidth: 64
+          maxWidth: 110
+          template:
+            type: TextBox
+            format: string
+            width: normal
+            horizontalAlignment: center
+        - name: key5
+          label: Group 5
+          selectable: false
+          headerAlign: center
+          stretchFactor: 1
+          minWidth: 64
+          maxWidth: 110
+          template:
+            type: TextBox
+            format: string
+            width: normal
+            horizontalAlignment: center
+        - name: key6
+          label: Group 6
+          selectable: false
+          headerAlign: center
+          stretchFactor: 1
+          minWidth: 64
+          maxWidth: 110
+          template:
+            type: TextBox
+            format: string
+            width: normal
+            horizontalAlignment: center
+        - name: key7
+          label: Group 7
+          selectable: false
+          headerAlign: center
+          stretchFactor: 1
+          minWidth: 64
+          maxWidth: 110
+          template:
+            type: TextBox
+            format: string
+            width: normal
+            horizontalAlignment: center
+        - name: key8
+          label: Group 8
+          selectable: false
+          headerAlign: center
+          stretchFactor: 1
+          minWidth: 64
+          maxWidth: 110
+          template:
+            type: TextBox
+            format: string
+            width: normal
+            horizontalAlignment: center
+    - type: CollapseBox
+      label: Technical Specifications
+      collapsed: true
+      name: tech_box
+      children:
+      - type: ComboBox
+        name: estimator
+        enable: (!des_mixed)
+      - type: TextBox
+        name: iter
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        format: number
+      - type: TextBox
+        name: tol
+        format: number
+        enable: (!des_mixed)
+      - type: TextBox
+        name: seed
+        format: number
+- type: CollapseBox
+  label: Model Fit
+  collapsed: true
+  margin: large
+  children:
+  - type: Label
+    label: ''
+    stretchFactor: 1
+    margin: none
+    children:
+    - type: CollapseBox
+      label: Global Fit
+      collapsed: true
+      name: global_fit_box
+      children:
+      - type: Label
+        label: Absolute Fit Indices
+        children:
+        - type: LayoutBox
+          style: inline
+          children:
+          - type: Label
+            label: Indices
+            children:
+            - type: LayoutBox
+              style: inline
+              children:
+              - name: fit_G2
+                enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+                type: CheckBox
+                optionName: fit
+                optionPart: G2
+              - name: fit_M2
+                enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+                type: CheckBox
+                optionName: fit
+                optionPart: M2
+            - type: LayoutBox
+              style: inline
+              children:
+              - name: fit_M2star
+                enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+                type: CheckBox
+                optionName: fit
+                optionPart: M2star
+              - name: fit_C2
+                enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+                type: CheckBox
+                optionName: fit
+                optionPart: C2
+            - type: CheckBox
+              name: rmsea_ci
+              enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+            name: fit
+            style: list
+          - type: Label
+            label: Plots
+            children:
+            - type: CheckBox
+              name: test_fit_curve
+              enable: ((!itemtype:nominal) && !(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+            - type: CheckBox
+              name: test_fit_plot
+              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed
+                && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+      - type: Label
+        label: Relative Fit Indices
+        children:
+        - name: rel_aic
+          enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+          type: CheckBox
+          optionName: relfit
+          optionPart: aic
+        - name: rel_bic
+          enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+          type: CheckBox
+          optionName: relfit
+          optionPart: bic
+        - name: rel_sabic
+          enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+          type: CheckBox
+          optionName: relfit
+          optionPart: sabic
+        - name: rel_hq
+          enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+          type: CheckBox
+          optionName: relfit
+          optionPart: hq
+        name: relfit
+        style: list
+    - type: CollapseBox
+      label: Item Fit
+      collapsed: true
+      name: item_fit_box
+      children:
+      - type: LayoutBox
+        style: inline
+        children:
+        - type: Label
+          label: Indices
+          children:
+          - type: LayoutBox
+            style: inline
+            children:
+            - name: itemfit_X2
+              enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+              type: CheckBox
+              optionName: itemfit
+              optionPart: X2
+            - name: itemfit_G2
+              enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+              type: CheckBox
+              optionName: itemfit
+              optionPart: G2
+            - name: itemfit_S_X2
+              type: CheckBox
+              optionName: itemfit
+              optionPart: S_X2
+              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed
+                && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+            - name: itemfit_Zh
+              enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+              type: CheckBox
+              optionName: itemfit
+              optionPart: Zh
+          - type: LayoutBox
+            children:
+            - name: itemfit_PV_Q1
+              enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+              type: CheckBox
+              optionName: itemfit
+              optionPart: PV_Q1
+            - name: itemfit_infit
+              type: CheckBox
+              optionName: itemfit
+              optionPart: infit
+              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed
+                && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+            - name: itemfit_z_infit
+              type: CheckBox
+              optionName: itemfit
+              optionPart: z_infit
+              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed
+                && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+          name: itemfit
+          style: list
+        - type: Label
+          label: Plots
+          children:
+          - type: CheckBox
+            name: item_fit_plot
+            enable: (!(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+          - type: CheckBox
+            name: cat_fit_plot
+            enable: (((itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !use_nested) && !(use_fixed && fixed_mode_calibrated) && !des_mixed &&
+              !(des_grouped && des_per_group))
+            children:
+            - type: CheckBox
+              name: catfit_facet
+              enable: (cat_fit_plot && !des_mixed && !(des_grouped && des_per_group))
+      - type: ComboBox
+        name: fit_adjust
+        enable: ((itemfit_X2 || itemfit_G2 || itemfit_S_X2 || itemfit_PV_Q1) && !(use_fixed && fixed_mode_calibrated) && !des_mixed && !(des_grouped && des_per_group))
+      - type: LayoutBox
+        stretchFactor: 1
+        children:
+        - type: Supplier
+          name: fitItemSupplier
+          label: Selected items
+          format: variable
+          persistentItems: false
+          stretchFactor: 1
+          events:
+            change: ./irtdes.events::onChange_fitItemSupplier
+            update: ./irtdes.events::onUpdate_fitItemSupplier
+          children:
+          - type: TargetLayoutBox
+            label: Items for fit tests
+            children:
+            - type: VariablesListBox
+              name: fit_items
+              isTarget: true
+              enable: (!des_mixed && !(des_grouped && des_per_group))
+- type: CollapseBox
+  label: Item Design Properties
+  collapsed: false
+  margin: large
+  children:
+  - type: CheckBox
+    name: des_per_group
+    enable: (des_grouped)
+    events:
+      change: ./irtdes.events::onChange_des_per_group
+  - type: ListBox
+    name: des_table
+    showColumnHeaders: true
+    fullRowSelect: true
+    height: auto
+    stretchFactor: 1
+    columns:
+    - name: item
+      label: Item
+      selectable: false
+      stretchFactor: 1
+      headerAlign: left
+      template:
+        type: Label
+    - name: v1_1
+      label: ''
+      selectable: false
+      headerAlign: center
+      stretchFactor: 1
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v1_2
+      label: Group 2
+      selectable: false
+      headerAlign: center
+      stretchFactor: 1
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v1_3
+      label: Group 3
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v1_4
+      label: Group 4
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v1_5
+      label: Group 5
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v1_6
+      label: Group 6
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v1_7
+      label: Group 7
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v1_8
+      label: Group 8
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v2_1
+      label: ''
+      selectable: false
+      headerAlign: center
+      stretchFactor: 1
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v2_2
+      label: Group 2
+      selectable: false
+      headerAlign: center
+      stretchFactor: 1
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v2_3
+      label: Group 3
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v2_4
+      label: Group 4
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v2_5
+      label: Group 5
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v2_6
+      label: Group 6
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v2_7
+      label: Group 7
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v2_8
+      label: Group 8
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v3_1
+      label: ''
+      selectable: false
+      headerAlign: center
+      stretchFactor: 1
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v3_2
+      label: Group 2
+      selectable: false
+      headerAlign: center
+      stretchFactor: 1
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v3_3
+      label: Group 3
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v3_4
+      label: Group 4
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v3_5
+      label: Group 5
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v3_6
+      label: Group 6
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v3_7
+      label: Group 7
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+    - name: v3_8
+      label: Group 8
+      selectable: false
+      headerAlign: center
+      stretchFactor: 0
+      minWidth: 56
+      maxWidth: 84
+      template:
+        type: TextBox
+        format: string
+        horizontalAlignment: center
+        width: small
+- type: CollapseBox
+  label: Model
+  collapsed: false
+  margin: large
+  children:
+  - type: Label
+    label: ''
+    stretchFactor: 1
+    margin: none
+    children:
+    - type: CollapseBox
+      label: Item-level model
+      collapsed: false
+      name: item_model
+      children:
+      - type: Supplier
+        name: desSupplier
+        label: Components
+        format: term
+        persistentItems: true
+        stretchFactor: 1
+        events:
+          update: ./irtdes.events::onUpdate_desSupplier
+        children:
+        - type: TargetLayoutBox
+          label: Fixed effects
+          transferAction: interactions
+          children:
+          - type: ListBox
+            name: des_terms
+            valueFilter: unique
+            isTarget: true
+            itemDropBehaviour: emptyspace
+            height: normal
+            template:
+              type: TermLabel
+            events:
+              change: ./irtdes.events::onChange_des_terms
+        - type: TargetLayoutBox
+          label: Random slopes across items
+          children:
+          - type: ListBox
+            name: des_slopes
+            valueFilter: unique
+            isTarget: true
+            itemDropBehaviour: emptyspace
+            height: normal
+            template:
+              type: TermLabel
+            events:
+              change: ./irtdes.events::onChange_des_slopes
+      - type: CheckBox
+        name: des_rint
+        events:
+          change: ./irtdes.events::onChange_des_rint
+    - type: CollapseBox
+      label: Person-level model
+      collapsed: false
+      name: person_model
+      children:
+      - type: VariableSupplier
+        name: groupSupplier
+        persistentItems: true
+        stretchFactor: 1
+        label: Data
+        children:
+        - type: TargetLayoutBox
+          label: Group
+          children:
+          - type: VariablesListBox
+            name: group
+            isTarget: true
+            maxItemCount: 1
+            events:
+              change: ./irtdes.events::onChange_group
+        - type: TargetLayoutBox
+          label: Fixed effects
+          transferAction: interactions
+          children:
+          - type: ListBox
+            name: des_pterms
+            valueFilter: unique
+            isTarget: true
+            itemDropBehaviour: emptyspace
+            height: normal
+            template:
+              type: TermLabel
+            events:
+              change: ./irtdes.events::onChange_des_pterms
+        - type: TargetLayoutBox
+          label: Random slopes across items
+          children:
+          - type: ListBox
+            name: des_prand
+            valueFilter: unique
+            isTarget: true
+            itemDropBehaviour: emptyspace
+            height: normal
+            template:
+              type: TermLabel
+            events:
+              change: ./irtdes.events::onChange_des_prand
+- type: LayoutBox
+  contentLink: (itemtype:never_shown)
+  children:
+  - type: TextBox
+    name: des_name1
+    format: string
+    events:
+      change: ./irtdes.events::onChange_desModel
+  - type: TextBox
+    name: des_name2
+    format: string
+    events:
+      change: ./irtdes.events::onChange_desModel
+  - type: TextBox
+    name: des_name3
+    format: string
+    events:
+      change: ./irtdes.events::onChange_desModel
+  - type: TextBox
+    name: des_type1
+    format: string
+    events:
+      change: ./irtdes.events::onChange_desModel
+  - type: TextBox
+    name: des_type2
+    format: string
+    events:
+      change: ./irtdes.events::onChange_desModel
+  - type: TextBox
+    name: des_type3
+    format: string
+    events:
+      change: ./irtdes.events::onChange_desModel
+  - type: TextBox
+    name: des_nvars
+    format: number
+    events:
+      change: ./irtdes.events::onChange_desModel
+  - type: CheckBox
+    name: des_grouped
+  - type: CheckBox
+    name: des_mixed

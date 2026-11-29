@@ -1,0 +1,596 @@
+title: Test Form Equating
+name: IRTEQ
+jus: '3.0'
+stage: 0
+compilerMode: tame
+events:
+  updated: ./irteq.events::onUpdate_view
+  remoteDataChanged: ./irteq.events::onRemoteDataChanged
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  label: Data
+  children:
+  - type: TargetLayoutBox
+    label: Items
+    children:
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+      events:
+        change: ./irteq.events::onChange_items
+- type: LayoutBox
+  children:
+  - type: ComboBox
+    name: itemtype
+    events:
+      change: ./irteq.events::onChange_itemtype
+- type: CollapseBox
+  label: Model options
+  collapsed: true
+  margin: large
+  children:
+  - type: Label
+    label: ''
+    stretchFactor: 1
+    margin: none
+    children:
+    - type: CollapseBox
+      label: Restrictive Model Versions
+      collapsed: true
+      name: restrict_box
+      children:
+      - type: CheckBox
+        name: restrict_grsm
+        events:
+          change: ./irteq.events::onChange_restrict_grsm
+      - type: CheckBox
+        name: restrict_rsm
+        events:
+          change: ./irteq.events::onChange_restrict_rsm
+      - type: CheckBox
+        name: restrict_pcm
+        events:
+          change: ./irteq.events::onChange_restrict_pcm
+      - type: CheckBox
+        name: restrict_gum
+        events:
+          change: ./irteq.events::onChange_restrict_gum
+      - type: CheckBox
+        name: restrict_hcm
+        events:
+          change: ./irteq.events::onChange_restrict_hcm
+    - type: CollapseBox
+      label: Latent Trait Distribution
+      collapsed: true
+      name: latent_box
+      children:
+      - type: Label
+        label: Latent means and variances
+      - type: Label
+        label: ''
+        margin: none
+        children:
+        - type: RadioButton
+          name: latent_pars_free
+          optionName: latent_pars
+          optionPart: free
+          label: Estimated freely
+          enable: (!use_theta && !itemtype:ULL && ((use_fixed && fixed_mode_precal) || itemtype:Rasch || (itemtype:gpcmIRT && (restrict_rsm || restrict_pcm)) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm
+            && restrict_hcm)))
+        - type: RadioButton
+          name: latent_pars_fixed
+          optionName: latent_pars
+          optionPart: fixed
+          label: 'Fixed to:'
+          enable: (!use_theta && !itemtype:ULL)
+          children:
+          - type: LayoutBox
+            style: inline
+            margin: none
+            children:
+            - type: TextBox
+              name: latent_mean
+              format: string
+              width: normal
+              enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
+            - type: TextBox
+              name: latent_var
+              format: string
+              width: normal
+              enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
+      - type: Label
+        label: Latent distribution density
+      - type: Label
+        label: ''
+        margin: none
+        children:
+        - type: RadioButton
+          name: dentype_Gaussian
+          optionName: dentype
+          optionPart: Gaussian
+          enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+          label: Gaussian
+        - type: RadioButton
+          name: dentype_EH
+          optionName: dentype
+          optionPart: EH
+          enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+          label: Empirical histograms
+        - type: RadioButton
+          name: dentype_EHW
+          optionName: dentype
+          optionPart: EHW
+          enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+          label: Woods' empirical histograms
+        - type: RadioButton
+          name: dentype_Davidian
+          optionName: dentype
+          optionPart: Davidian
+          enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+          label: Davidian-
+          style: inline
+          verticalAlignment: center
+          children:
+          - type: TextBox
+            name: davidian
+            label: ''
+            format: number
+            width: small
+            enable: ((dentype_Davidian && !itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+      - type: Label
+        label: 'Latent trait range:'
+      - type: Label
+        label: ''
+        margin: none
+        children:
+        - type: RadioButton
+          name: plot_range_auto
+          optionName: plot_range
+          optionPart: auto
+          label: Automatic
+        - type: RadioButton
+          name: plot_range_fixed
+          optionName: plot_range
+          optionPart: fixed
+          label: From
+          style: inline
+          verticalAlignment: center
+          children:
+          - type: LayoutBox
+            style: inline
+            margin: none
+            children:
+            - type: TextBox
+              name: plot_theta_l
+              format: number
+              width: small
+              enable: (plot_range:fixed)
+              label: ''
+            - type: TextBox
+              name: plot_theta_u
+              format: number
+              width: small
+              enable: (plot_range:fixed)
+              label: to
+      - type: CheckBox
+        name: emp_range
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        children:
+        - type: RadioButton
+          name: emp_method_total
+          optionName: emp_method
+          optionPart: total
+          label: Based on total score extrapolation with clipping of
+          style: inline
+          verticalAlignment: center
+          enable: (emp_range && (!itemtype:nominal && !itemtype:ideal && !itemtype:ggum && !itemtype:ghcm) && !(use_fixed && fixed_mode_calibrated))
+          children:
+          - type: TextBox
+            name: emp_clip
+            label: ''
+            format: number
+            width: normal
+            enable: (emp_range && emp_method_total && (!itemtype:nominal && !itemtype:ideal && !itemtype:ggum && !itemtype:ghcm) && !(use_fixed && fixed_mode_calibrated))
+        - type: RadioButton
+          name: emp_method_eap
+          optionName: emp_method
+          optionPart: eap
+          label: Based on EAP scores
+          enable: (emp_range && !(use_fixed && fixed_mode_calibrated))
+    - type: CollapseBox
+      label: Item and Linking Parameters
+      collapsed: true
+      name: pars_box
+      children:
+      - type: Label
+        label: Parameterization
+      - type: Label
+        label: ''
+        margin: none
+        children:
+        - type: RadioButton
+          name: parameterization_slopeint
+          optionName: parameterization
+          optionPart: slopeint
+          enable: (!itemtype:ideal && !itemtype:ggum && !itemtype:ULL && !(itemtype:graded && restrict_grsm) && !(itemtype:gpcmIRT && restrict_rsm))
+          events:
+            change: ./irteq.events::onChange_parameterization
+          label: Slope-intercept
+        - type: RadioButton
+          name: parameterization_discdiff
+          optionName: parameterization
+          optionPart: discdiff
+          enable: (!itemtype:ideal && !itemtype:ggum && !itemtype:ULL && !(itemtype:graded && restrict_grsm) && !(itemtype:gpcmIRT && restrict_rsm))
+          events:
+            change: ./irteq.events::onChange_parameterization
+          label: Discrimination-difficulty
+      - type: CheckBox
+        name: coef_ci
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        events:
+          change: ./irteq.events::onChange_coef_ci
+      - type: CheckBox
+        name: coef_se
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        events:
+          change: ./irteq.events::onChange_coef_se
+      - type: ComboBox
+        name: se_type
+        enable: (((coef_ci || coef_se) && !(use_fixed && fixed_mode_calibrated)) || (use_fixed && fixed_mode_test))
+      - type: TextBox
+        name: ci_level
+        label: ''
+        suffix: '% confidence interval'
+        format: number
+        width: small
+      - type: Label
+        label: Asymptote
+      - type: Label
+        label: ''
+        margin: none
+        children:
+        - type: RadioButton
+          name: asymptote_lower
+          optionName: asymptote
+          optionPart: lower
+          label: Lower
+          enable: (itemtype:3PL)
+          events:
+            change: ./irteq.events::onChange_asymptote
+        - type: RadioButton
+          name: asymptote_upper
+          optionName: asymptote
+          optionPart: upper
+          label: Upper
+          enable: (itemtype:3PL)
+          events:
+            change: ./irteq.events::onChange_asymptote
+    - type: CollapseBox
+      label: Scoring
+      collapsed: true
+      name: key_box
+      children:
+      - type: CheckBox
+        name: use_nested
+        enable: (itemtype:2PL || itemtype:3PL || itemtype:4PL)
+        stretchFactor: 1
+        events:
+          change: ./irteq.events::onChange_use_nested
+      - type: ListBox
+        name: key_table
+        showColumnHeaders: true
+        fullRowSelect: true
+        height: auto
+        stretchFactor: 1
+        columns:
+        - name: item
+          label: Item
+          selectable: false
+          stretchFactor: 1
+          template:
+            type: Label
+          headerAlign: left
+        - name: key
+          label: Correct answer
+          selectable: false
+          headerAlign: center
+          stretchFactor: 1
+          minWidth: 48
+          maxWidth: 64
+          template:
+            type: TextBox
+            format: string
+            width: normal
+            horizontalAlignment: center
+    - type: CollapseBox
+      label: Technical Specifications
+      collapsed: true
+      name: tech_box
+      children:
+      - type: ComboBox
+        name: estimator
+        enable: (!(use_fixed && fixed_mode_calibrated))
+      - type: TextBox
+        name: iter
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        format: number
+      - type: TextBox
+        name: tol
+        format: number
+      - type: ComboBox
+        name: optimizer
+        enable: (estimator:EM || estimator:QMCEM || estimator:MCEM || estimator:SEM || estimator:BL)
+      - type: ComboBox
+        name: accelerate
+      - type: TextBox
+        name: fit_bins
+        format: number
+        width: normal
+      - type: TextBox
+        name: seed
+        format: number
+      - type: TextBox
+        name: plot_timer
+        format: number
+        suffix: seconds
+        width: small
+      - type: TextBox
+        name: maxquad
+        format: number
+        width: normal
+  - type: LayoutBox
+    contentLink: (itemtype:never_shown)
+    children:
+    - type: CheckBox
+      name: use_fixed
+      enable: (!((itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && (restrict_rsm || restrict_pcm)) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm && restrict_hcm)))
+      stretchFactor: 1
+      events:
+        change: ./irteq.events::onChange_use_fixed
+    - type: CheckBox
+      name: use_theta
+      enable: (!((itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && restrict_rsm) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm && restrict_hcm)))
+      events:
+        change: ./irteq.events::onChange_use_theta
+    - type: RadioButton
+      name: fixed_mode_precal
+      optionName: fixed_mode
+      optionPart: precal
+      label: Use as fixed parameters for estimation
+      enable: (use_fixed)
+      events:
+        change: ./irteq.events::onChange_fixed_mode
+    - type: RadioButton
+      name: fixed_mode_test
+      optionName: fixed_mode
+      optionPart: test
+      label: Use for parameter value testing
+      enable: (use_fixed)
+      events:
+        change: ./irteq.events::onChange_fixed_mode
+    - type: RadioButton
+      name: fixed_mode_calibrated
+      optionName: fixed_mode
+      optionPart: calibrated
+      label: Use as calibrated item parameters
+      enable: (use_fixed)
+      events:
+        change: ./irteq.events::onChange_fixed_mode
+- type: CollapseBox
+  label: Equating
+  collapsed: false
+  margin: large
+  children:
+  - type: LayoutBox
+    style: inline
+    verticalAlignment: top
+    children:
+    - type: LayoutBox
+      stretchFactor: 1
+      children:
+      - type: LayoutBox
+        style: inline
+        verticalAlignment: center
+        margin: none
+        children:
+        - type: Label
+          label: Equate
+        - type: ComboBox
+          name: eq_direction
+          label: ''
+      - type: Label
+        label: Form Names
+        children:
+        - type: TextBox
+          name: eq_name1
+          label: Form 1
+          width: large
+          format: string
+        - type: TextBox
+          name: eq_name2
+          label: Form 2
+          width: large
+          format: string
+    - type: LayoutBox
+      stretchFactor: 1
+      children:
+      - type: Label
+        label: Anchor items
+        children:
+        - type: RadioButton
+          name: eq_anchor_mode_common
+          optionName: eq_anchor_mode
+          optionPart: common
+          label: Common items across forms
+        - type: RadioButton
+          name: eq_anchor_mode_custom
+          optionName: eq_anchor_mode
+          optionPart: custom
+          label: Custom anchor items
+  - type: LayoutBox
+    contentLink: (eq_anchor_mode:custom)
+    children:
+    - type: Supplier
+      name: eqItemSupplier
+      label: Selected items
+      format: variable
+      persistentItems: true
+      stretchFactor: 1
+      events:
+        change: ./irteq.events::onChange_eqItemSupplier
+        update: ./irteq.events::onUpdate_eqItemSupplier
+      children:
+      - type: TargetLayoutBox
+        label: Custom anchor items
+        children:
+        - type: VariablesListBox
+          name: eq_anchors
+          isTarget: true
+          events:
+            change: ./irteq.events::onChange_eq_anchors
+  - type: Label
+    label: Linking Methods
+    children:
+    - type: LayoutBox
+      style: inline
+      verticalAlignment: top
+      children:
+      - type: LayoutBox
+        stretchFactor: 1
+        children:
+        - type: CheckBox
+          name: eq_m_sl
+          children:
+          - type: CheckBox
+            name: eq_sym_sl
+            enable: (eq_m_sl)
+      - type: LayoutBox
+        stretchFactor: 1
+        children:
+        - type: CheckBox
+          name: eq_m_hb
+          children:
+          - type: CheckBox
+            name: eq_sym_hb
+            enable: (eq_m_hb)
+      - type: LayoutBox
+        stretchFactor: 1
+        children:
+        - type: CheckBox
+          name: eq_m_mm
+    - type: LayoutBox
+      style: inline
+      verticalAlignment: top
+      children:
+      - type: LayoutBox
+        stretchFactor: 1
+        children:
+        - type: CheckBox
+          name: eq_m_ms
+      - type: LayoutBox
+        stretchFactor: 1
+        children:
+        - type: CheckBox
+          name: eq_m_mg
+      - type: LayoutBox
+        stretchFactor: 1
+        children: []
+  - type: CheckBox
+    name: eq_anchor_tab
+  - type: Label
+    label: Scoring Tables
+    children:
+    - type: CheckBox
+      name: eq_tse
+    - type: CheckBox
+      name: eq_ose
+  - type: Label
+    label: Plots
+    children:
+    - type: CheckBox
+      name: eq_plot_drift
+    - type: CheckBox
+      name: eq_plot_info
+    - type: LayoutBox
+      style: inline
+      verticalAlignment: center
+      margin: none
+      children:
+      - type: Label
+        label: Information of
+      - type: ComboBox
+        name: eq_info_items
+        label: ''
+        enable: (eq_plot_info)
+  - type: Label
+    label: Save
+    children:
+    - type: Output
+      name: eq_theta
+    - type: Output
+      name: eq_score
+    - type: Output
+      name: eq_true
+- type: CollapseBox
+  label: Characteristic Curves
+  collapsed: true
+  margin: large
+  children:
+  - type: LayoutBox
+    margin: large
+    children:
+    - type: CheckBox
+      name: icc
+      enable: (!itemtype:nominal)
+    - type: CheckBox
+      name: ccc
+      enable: (itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL || (use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)))
+    - type: CheckBox
+      name: tcc
+      enable: (!itemtype:nominal)
+  - type: LayoutBox
+    stretchFactor: 1
+    children:
+    - type: Supplier
+      name: plotItemSupplier
+      label: Selected items
+      format: variable
+      persistentItems: false
+      stretchFactor: 1
+      events:
+        change: ./irteq.events::onChange_plotItemSupplier
+        update: ./irteq.events::onUpdate_plotItemSupplier
+      children:
+      - type: TargetLayoutBox
+        label: Items for plots
+        children:
+        - type: VariablesListBox
+          name: plot_items
+          isTarget: true
+          events:
+            change: ./irteq.events::onChange_plot_items
+  - type: LayoutBox
+    style: inline
+    margin: normal
+    children:
+    - type: LayoutBox
+      name: facetLeft
+      stretchFactor: 1
+      children:
+      - type: CheckBox
+        name: facet_items
+        events:
+          change: ./irteq.events::onChange_facet_items
+    - type: LayoutBox
+      name: facetRight
+      stretchFactor: 1
+      children:
+      - type: CheckBox
+        name: item_label
+  - type: CheckBox
+    name: facet_cats
+  - type: CheckBox
+    name: plot_items_set
+    contentLink: (plot_items_set && !plot_items_set)
