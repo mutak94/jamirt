@@ -49,6 +49,7 @@ children:
         stretchFactor: 0
         template:
           type: CheckBox
+          label: ''
       - name: level
         selectable: false
         stretchFactor: 1
