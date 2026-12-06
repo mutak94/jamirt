@@ -2,10 +2,6 @@ name: IRTDES
 title: Item Design Features
 jrs: '1.1'
 items:
-- name: message
-  title: ''
-  type: Html
-  visible: false
 - name: desItems
   title: Item Parameters
   type: Table
@@ -133,7 +129,7 @@ items:
   - group
   - focal_group
   - key_per_group
-  - des_table
+  - des_vars
   - des_per_group
   - des_terms
   - des_slopes
@@ -142,12 +138,7 @@ items:
   - des_rint
   - seed
   - des_nvars
-  - des_name1
-  - des_name2
-  - des_name3
-  - des_type1
-  - des_type2
-  - des_type3
+  - des_vars
   - ci_level
   - coef_ci
   columns:
@@ -380,7 +371,7 @@ items:
   - group
   - focal_group
   - key_per_group
-  - des_table
+  - des_vars
   - des_per_group
   - des_terms
   - des_slopes
@@ -389,16 +380,11 @@ items:
   - des_rint
   - seed
   - des_nvars
-  - des_name1
-  - des_name2
-  - des_name3
-  - des_type1
-  - des_type2
-  - des_type3
+  - des_vars
   - ci_level
   - coef_ci
 - name: desState
-  title: Fitted model
+  title: Fitted Model
   type: Table
   columns: []
   visible: false
@@ -526,7 +512,7 @@ items:
   - group
   - focal_group
   - key_per_group
-  - des_table
+  - des_vars
   - des_per_group
   - des_terms
   - des_slopes
@@ -535,12 +521,7 @@ items:
   - des_rint
   - seed
   - des_nvars
-  - des_name1
-  - des_name2
-  - des_name3
-  - des_type1
-  - des_type2
-  - des_type3
+  - des_vars
 - name: ModelFit
   title: Absolute Fit Indices
   type: Table
@@ -669,7 +650,7 @@ items:
   - group
   - focal_group
   - key_per_group
-  - des_table
+  - des_vars
   - des_per_group
   - des_terms
   - des_slopes
@@ -677,12 +658,7 @@ items:
   - des_prand
   - des_rint
   - des_nvars
-  - des_name1
-  - des_name2
-  - des_name3
-  - des_type1
-  - des_type2
-  - des_type3
+  - des_vars
   columns:
   - name: Index
     title: Fit index
@@ -844,7 +820,7 @@ items:
   - group
   - focal_group
   - key_per_group
-  - des_table
+  - des_vars
   - des_per_group
   - des_terms
   - des_slopes
@@ -852,12 +828,7 @@ items:
   - des_prand
   - des_rint
   - des_nvars
-  - des_name1
-  - des_name2
-  - des_name3
-  - des_type1
-  - des_type2
-  - des_type3
+  - des_vars
   columns:
   - name: Index
     title: Index
@@ -995,7 +966,7 @@ items:
   - group
   - focal_group
   - key_per_group
-  - des_table
+  - des_vars
   - des_per_group
   - des_terms
   - des_slopes
@@ -1003,12 +974,7 @@ items:
   - des_prand
   - des_rint
   - des_nvars
-  - des_name1
-  - des_name2
-  - des_name3
-  - des_type1
-  - des_type2
-  - des_type3
+  - des_vars
   columns: &id002
   - name: item
     title: Item
@@ -1161,7 +1127,7 @@ items:
   - group
   - focal_group
   - key_per_group
-  - des_table
+  - des_vars
   - des_per_group
   - des_terms
   - des_slopes
@@ -1169,12 +1135,7 @@ items:
   - des_prand
   - des_rint
   - des_nvars
-  - des_name1
-  - des_name2
-  - des_name3
-  - des_type1
-  - des_type2
-  - des_type3
+  - des_vars
   template:
     columns: *id002
     type: Table
@@ -1306,7 +1267,7 @@ items:
     - group
     - focal_group
     - key_per_group
-    - des_table
+    - des_vars
     - des_per_group
     - des_terms
     - des_slopes
@@ -1314,12 +1275,7 @@ items:
     - des_prand
     - des_rint
     - des_nvars
-    - des_name1
-    - des_name2
-    - des_name3
-    - des_type1
-    - des_type2
-    - des_type3
+    - des_vars
 - name: modelState
   type: Table
   visible: false

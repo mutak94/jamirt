@@ -57,6 +57,7 @@ options:
     name: hcm
   default: none
 - name: altasymptote
+  hidden: true
   title: Asymptote
   type: List
   options:
@@ -67,6 +68,7 @@ options:
   default: lower
 - name: comparison
   type: NMXList
+  default: []
   title: Relative fit indices
   options:
   - name: aic
@@ -138,6 +140,7 @@ options:
     name: PCgraded
   default: none
 - name: nn_asymptote
+  hidden: true
   title: Asymptote
   type: List
   options:
@@ -148,6 +151,7 @@ options:
   default: lower
 - name: relfit
   type: NMXList
+  default: []
   title: Relative fit indices
   options:
   - name: aic
@@ -160,8 +164,10 @@ options:
     title: Hannan-Quinn Information Criterion
 - name: plot_items
   type: Variables
+  default: []
   title: Items for plots
 - name: plot_items_set
+  hidden: true
   type: Bool
   default: false
 - name: facet_items
@@ -174,7 +180,7 @@ options:
   default: false
 - name: item_label
   type: Bool
-  title: Display item name on plots
+  title: Item names on plots
   default: false
 - name: plot_range
   type: List
@@ -195,12 +201,14 @@ options:
   default: 3
 - name: fit_items
   type: Variables
+  default: []
   title: Items for fit tests
 - name: iic
   type: Bool
   title: Item information surface
   default: false
 - name: cic
+  hidden: true
   type: Bool
   title: Category information surfaces
   default: false
@@ -221,14 +229,17 @@ options:
   title: Operating characteristic surfaces
   default: false
 - name: scc
+  hidden: true
   type: Bool
   title: Subjective category characteristic surfaces
   default: false
 - name: scc_facet
+  hidden: true
   type: Bool
   title: Facet by agreement direction
   default: false
 - name: pid
+  hidden: true
   type: Bool
   title: Person-item distance response functions
   default: false
@@ -237,10 +248,12 @@ options:
   title: Test information surface
   default: false
 - name: tic_se
+  hidden: true
   type: Bool
   title: Standard error of measurement
   default: false
 - name: rxx
+  hidden: true
   type: Bool
   title: Conditional reliability
   default: false
@@ -250,6 +263,7 @@ options:
   default: false
 - name: areainfo
   type: Bool
+  default: false
   title: Area under information surface
   hidden: true
 - name: areainfo_l
@@ -268,13 +282,16 @@ options:
   default: false
 - name: loss_items
   type: Variables
+  default: []
   title: Items to remove
 - name: distractor_info
+  hidden: true
   type: Bool
   title: Information gained from distractors
   default: false
 - name: fit
   type: NMXList
+  default: []
   title: Global fit indices
   options:
   - name: G2
@@ -290,14 +307,17 @@ options:
   default: false
   title: 90% intervals for RMSEA
 - name: test_fit_curve
+  hidden: true
   type: Bool
   title: Test fit plot
   default: false
 - name: test_fit_plot
   type: Bool
+  default: false
   title: Expected vs. observed test score distribution
 - name: itemfit
   type: NMXList
+  default: []
   title: Item fit indices
   options:
   - name: X2
@@ -315,13 +335,17 @@ options:
   - name: z_infit
     title: Standardized infit and outfit
 - name: item_fit_plot
+  hidden: true
   type: Bool
+  default: false
   title: Item fit plot
 - name: cat_fit_plot
+  hidden: true
   type: Bool
   title: Category fit plot
   default: false
 - name: catfit_facet
+  hidden: true
   type: Bool
   title: Facet categories
   default: false
@@ -437,6 +461,7 @@ options:
   max: 100
   default: 10
 - name: pf_stat
+  hidden: true
   title: Person fit statistic
   type: List
   options:
@@ -462,6 +487,7 @@ options:
     name: ZU3
   default: none
 - name: flag_stat
+  hidden: true
   title: Based on person fit statistic
   type: List
   options:
@@ -487,6 +513,7 @@ options:
     name: ZU3
   default: none
 - name: flag_rule
+  hidden: true
   title: Flagging rule
   type: List
   options:
@@ -496,43 +523,53 @@ options:
     name: user
   default: bootstrap
 - name: flag_level
+  hidden: true
   title: Significance level (%)
   type: Number
   min: 0
   max: 100
   default: 5
 - name: flag_user
+  hidden: true
   title: Cut-off of the user-specified flagging rule
   type: String
   default: ''
 - name: prf_on
+  hidden: true
   type: Bool
   title: Person response function
   default: false
 - name: prf_bands
+  hidden: true
   type: Bool
   title: Confidence envelope for person response function
   default: false
 - name: guess_adv
+  hidden: true
   type: Bool
   title: Advantage due to guessing
   default: false
 - name: pf_plot
+  hidden: true
   type: Bool
   title: Plot fit statistic distribution
   default: false
 - name: examinee_id
+  hidden: true
   type: Variable
+  default: null
   title: Examinee ID
   permitted:
   - numeric
   - factor
   - id
 - name: examinee_value
+  hidden: true
   type: String
   title: Examinee to plot
   default: '1'
 - name: guess_mode
+  hidden: true
   type: List
   title: Advantage due to guessing
   options:
@@ -542,11 +579,12 @@ options:
     name: save
   default: plot
 - name: guess_scores
+  hidden: true
   type: Output
   title: Save advantage score
 - name: plot_timer
   type: Number
-  title: Timer
+  title: Plot time limit (seconds)
   min: 1
   max: 3600
   default: 60
@@ -594,6 +632,7 @@ options:
     name: numerical
   default: Oakes
 - name: dentype
+  hidden: true
   title: Latent distribution density
   type: List
   options:
@@ -603,16 +642,18 @@ options:
     name: EH
   - title: Woods' empirical histograms
     name: EHW
-  - title: Davidian-
+  - title: Davidian curve
     name: Davidian
   default: Gaussian
 - name: davidian
-  title: Davidian surface parameter
+  hidden: true
+  title: Davidian curve parameter
   type: Integer
   min: 2
   max: 10
   default: 6
 - name: parameterization
+  hidden: true
   title: Parameterization
   type: List
   options:
@@ -622,10 +663,12 @@ options:
     name: discdiff
   default: slopeint
 - name: restrict_grsm
+  hidden: true
   title: Modified Graded Response Model
   type: Bool
   default: false
 - name: restrict_rsm
+  hidden: true
   title: Rating Scale Model
   type: Bool
   default: false
@@ -634,6 +677,7 @@ options:
   type: Bool
   default: false
 - name: restrict_gum
+  hidden: true
   title: Graded Unfolding Model
   type: Bool
   default: false
@@ -646,18 +690,23 @@ options:
   type: Bool
   default: false
 - name: use_theta
+  hidden: true
   title: Use fixed ability estimates
   type: Bool
   default: false
 - name: known_theta
+  hidden: true
   title: Fixed ability estimates
   type: Variable
+  default: null
 - name: use_fixed
+  hidden: true
   title: Use fixed item parameters
   type: Bool
   default: false
 - name: fixed_mode
-  title: 'Use as:'
+  hidden: true
+  title: 'Use as'
   type: List
   options:
   - title: Fixed parameters for estimation
@@ -668,10 +717,12 @@ options:
     name: calibrated
   default: precal
 - name: use_nested
+  hidden: true
   title: Use nested logistic model
   type: Bool
   default: false
 - name: key_table
+  hidden: true
   title: Scoring key
   type: Array
   default: []
@@ -689,17 +740,19 @@ options:
   - name: free
     title: Estimated freely
   - name: fixed
-    title: 'Fixed to:'
+    title: 'Fixed to'
   default: fixed
 - name: latent_mean
   title: Mean
-  type: String
-  default: '0'
+  type: Number
+  default: 0
 - name: latent_var
   title: Variance
-  type: String
-  default: '1'
+  type: Number
+  default: 1
+  min: 0.0001
 - name: pars_ncat
+  hidden: true
   title: Response categories
   type: List
   options:
@@ -723,6 +776,7 @@ options:
     title: '10'
   default: '2'
 - name: pars_Rasch
+  hidden: true
   title: Pre-calibrated parameters, 1-parameter logistic model
   type: Array
   default: []
@@ -734,6 +788,7 @@ options:
     - name: b
       type: String
 - name: pars_2PL
+  hidden: true
   title: Pre-calibrated parameters, 2-parameter logistic model
   type: Array
   default: []
@@ -747,6 +802,7 @@ options:
     - name: b
       type: String
 - name: pars_3PL
+  hidden: true
   title: Pre-calibrated parameters, 3-parameter logistic model
   type: Array
   default: []
@@ -762,6 +818,7 @@ options:
     - name: c
       type: String
 - name: pars_3PLu
+  hidden: true
   title: Pre-calibrated parameters, 3-parameter logistic model with an upper asymptote
   type: Array
   default: []
@@ -777,6 +834,7 @@ options:
     - name: d
       type: String
 - name: pars_4PL
+  hidden: true
   title: Pre-calibrated parameters, 4-parameter logistic model
   type: Array
   default: []
@@ -794,6 +852,7 @@ options:
     - name: d
       type: String
 - name: pars_5PL
+  hidden: true
   title: Pre-calibrated parameters, asymmetric logistic model
   type: Array
   default: []
@@ -813,6 +872,7 @@ options:
     - name: e
       type: String
 - name: pars_ideal
+  hidden: true
   title: Pre-calibrated parameters, ideal point model
   type: Array
   default: []
@@ -826,6 +886,7 @@ options:
     - name: d
       type: String
 - name: pars_graded_2
+  hidden: true
   title: Pre-calibrated parameters, graded response model, 2 categories
   type: Array
   default: []
@@ -839,6 +900,7 @@ options:
     - name: b1
       type: String
 - name: pars_graded_3
+  hidden: true
   title: Pre-calibrated parameters, graded response model, 3 categories
   type: Array
   default: []
@@ -854,6 +916,7 @@ options:
     - name: b2
       type: String
 - name: pars_graded_4
+  hidden: true
   title: Pre-calibrated parameters, graded response model, 4 categories
   type: Array
   default: []
@@ -871,6 +934,7 @@ options:
     - name: b3
       type: String
 - name: pars_graded_5
+  hidden: true
   title: Pre-calibrated parameters, graded response model, 5 categories
   type: Array
   default: []
@@ -890,6 +954,7 @@ options:
     - name: b4
       type: String
 - name: pars_graded_6
+  hidden: true
   title: Pre-calibrated parameters, graded response model, 6 categories
   type: Array
   default: []
@@ -911,6 +976,7 @@ options:
     - name: b5
       type: String
 - name: pars_graded_7
+  hidden: true
   title: Pre-calibrated parameters, graded response model, 7 categories
   type: Array
   default: []
@@ -934,6 +1000,7 @@ options:
     - name: b6
       type: String
 - name: pars_graded_8
+  hidden: true
   title: Pre-calibrated parameters, graded response model, 8 categories
   type: Array
   default: []
@@ -959,6 +1026,7 @@ options:
     - name: b7
       type: String
 - name: pars_graded_9
+  hidden: true
   title: Pre-calibrated parameters, graded response model, 9 categories
   type: Array
   default: []
@@ -986,6 +1054,7 @@ options:
     - name: b8
       type: String
 - name: pars_graded_10
+  hidden: true
   title: Pre-calibrated parameters, graded response model, 10 categories
   type: Array
   default: []
@@ -1015,6 +1084,7 @@ options:
     - name: b9
       type: String
 - name: pars_gpcmIRT_2
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, 2 categories
   type: Array
   default: []
@@ -1028,6 +1098,7 @@ options:
     - name: b1
       type: String
 - name: pars_gpcmIRT_3
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, 3 categories
   type: Array
   default: []
@@ -1043,6 +1114,7 @@ options:
     - name: b2
       type: String
 - name: pars_gpcmIRT_4
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, 4 categories
   type: Array
   default: []
@@ -1060,6 +1132,7 @@ options:
     - name: b3
       type: String
 - name: pars_gpcmIRT_5
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, 5 categories
   type: Array
   default: []
@@ -1079,6 +1152,7 @@ options:
     - name: b4
       type: String
 - name: pars_gpcmIRT_6
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, 6 categories
   type: Array
   default: []
@@ -1100,6 +1174,7 @@ options:
     - name: b5
       type: String
 - name: pars_gpcmIRT_7
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, 7 categories
   type: Array
   default: []
@@ -1123,6 +1198,7 @@ options:
     - name: b6
       type: String
 - name: pars_gpcmIRT_8
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, 8 categories
   type: Array
   default: []
@@ -1148,6 +1224,7 @@ options:
     - name: b7
       type: String
 - name: pars_gpcmIRT_9
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, 9 categories
   type: Array
   default: []
@@ -1175,6 +1252,7 @@ options:
     - name: b8
       type: String
 - name: pars_gpcmIRT_10
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, 10 categories
   type: Array
   default: []
@@ -1204,6 +1282,7 @@ options:
     - name: b9
       type: String
 - name: pars_nominal_2
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, 2 categories
   type: Array
   default: []
@@ -1221,6 +1300,7 @@ options:
     - name: c2
       type: String
 - name: pars_nominal_3
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, 3 categories
   type: Array
   default: []
@@ -1242,6 +1322,7 @@ options:
     - name: c3
       type: String
 - name: pars_nominal_4
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, 4 categories
   type: Array
   default: []
@@ -1267,6 +1348,7 @@ options:
     - name: c4
       type: String
 - name: pars_nominal_5
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, 5 categories
   type: Array
   default: []
@@ -1296,6 +1378,7 @@ options:
     - name: c5
       type: String
 - name: pars_nominal_6
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, 6 categories
   type: Array
   default: []
@@ -1329,6 +1412,7 @@ options:
     - name: c6
       type: String
 - name: pars_nominal_7
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, 7 categories
   type: Array
   default: []
@@ -1366,6 +1450,7 @@ options:
     - name: c7
       type: String
 - name: pars_nominal_8
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, 8 categories
   type: Array
   default: []
@@ -1407,6 +1492,7 @@ options:
     - name: c8
       type: String
 - name: pars_nominal_9
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, 9 categories
   type: Array
   default: []
@@ -1452,6 +1538,7 @@ options:
     - name: c9
       type: String
 - name: pars_nominal_10
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, 10 categories
   type: Array
   default: []
@@ -1501,6 +1588,7 @@ options:
     - name: c10
       type: String
 - name: pars_ggum_2
+  hidden: true
   title: Pre-calibrated parameters, generalized graded unfolding model, 2 categories
   type: Array
   default: []
@@ -1516,6 +1604,7 @@ options:
     - name: t1
       type: String
 - name: pars_ggum_3
+  hidden: true
   title: Pre-calibrated parameters, generalized graded unfolding model, 3 categories
   type: Array
   default: []
@@ -1533,6 +1622,7 @@ options:
     - name: t2
       type: String
 - name: pars_ggum_4
+  hidden: true
   title: Pre-calibrated parameters, generalized graded unfolding model, 4 categories
   type: Array
   default: []
@@ -1552,6 +1642,7 @@ options:
     - name: t3
       type: String
 - name: pars_ggum_5
+  hidden: true
   title: Pre-calibrated parameters, generalized graded unfolding model, 5 categories
   type: Array
   default: []
@@ -1573,6 +1664,7 @@ options:
     - name: t4
       type: String
 - name: pars_ggum_6
+  hidden: true
   title: Pre-calibrated parameters, generalized graded unfolding model, 6 categories
   type: Array
   default: []
@@ -1596,6 +1688,7 @@ options:
     - name: t5
       type: String
 - name: pars_ggum_7
+  hidden: true
   title: Pre-calibrated parameters, generalized graded unfolding model, 7 categories
   type: Array
   default: []
@@ -1621,6 +1714,7 @@ options:
     - name: t6
       type: String
 - name: pars_ggum_8
+  hidden: true
   title: Pre-calibrated parameters, generalized graded unfolding model, 8 categories
   type: Array
   default: []
@@ -1648,6 +1742,7 @@ options:
     - name: t7
       type: String
 - name: pars_ggum_9
+  hidden: true
   title: Pre-calibrated parameters, generalized graded unfolding model, 9 categories
   type: Array
   default: []
@@ -1677,6 +1772,7 @@ options:
     - name: t8
       type: String
 - name: pars_ggum_10
+  hidden: true
   title: Pre-calibrated parameters, generalized graded unfolding model, 10 categories
   type: Array
   default: []
@@ -1708,6 +1804,7 @@ options:
     - name: t9
       type: String
 - name: pars_ghcm_2
+  hidden: true
   title: Pre-calibrated parameters, generalized hyperbolic cosine model, 2 categories
   type: Array
   default: []
@@ -1723,6 +1820,7 @@ options:
     - name: rho1
       type: String
 - name: pars_ghcm_3
+  hidden: true
   title: Pre-calibrated parameters, generalized hyperbolic cosine model, 3 categories
   type: Array
   default: []
@@ -1740,6 +1838,7 @@ options:
     - name: rho2
       type: String
 - name: pars_ghcm_4
+  hidden: true
   title: Pre-calibrated parameters, generalized hyperbolic cosine model, 4 categories
   type: Array
   default: []
@@ -1759,6 +1858,7 @@ options:
     - name: rho3
       type: String
 - name: pars_ghcm_5
+  hidden: true
   title: Pre-calibrated parameters, generalized hyperbolic cosine model, 5 categories
   type: Array
   default: []
@@ -1780,6 +1880,7 @@ options:
     - name: rho4
       type: String
 - name: pars_ghcm_6
+  hidden: true
   title: Pre-calibrated parameters, generalized hyperbolic cosine model, 6 categories
   type: Array
   default: []
@@ -1803,6 +1904,7 @@ options:
     - name: rho5
       type: String
 - name: pars_ghcm_7
+  hidden: true
   title: Pre-calibrated parameters, generalized hyperbolic cosine model, 7 categories
   type: Array
   default: []
@@ -1828,6 +1930,7 @@ options:
     - name: rho6
       type: String
 - name: pars_ghcm_8
+  hidden: true
   title: Pre-calibrated parameters, generalized hyperbolic cosine model, 8 categories
   type: Array
   default: []
@@ -1855,6 +1958,7 @@ options:
     - name: rho7
       type: String
 - name: pars_ghcm_9
+  hidden: true
   title: Pre-calibrated parameters, generalized hyperbolic cosine model, 9 categories
   type: Array
   default: []
@@ -1884,6 +1988,7 @@ options:
     - name: rho8
       type: String
 - name: pars_ghcm_10
+  hidden: true
   title: Pre-calibrated parameters, generalized hyperbolic cosine model, 10 categories
   type: Array
   default: []
@@ -1915,6 +2020,7 @@ options:
     - name: rho9
       type: String
 - name: pars_ULL_2
+  hidden: true
   title: Pre-calibrated parameters, unipolar log-logistic model, 2 categories
   type: Array
   default: []
@@ -1928,6 +2034,7 @@ options:
     - name: b1
       type: String
 - name: pars_ULL_3
+  hidden: true
   title: Pre-calibrated parameters, unipolar log-logistic model, 3 categories
   type: Array
   default: []
@@ -1943,6 +2050,7 @@ options:
     - name: b2
       type: String
 - name: pars_ULL_4
+  hidden: true
   title: Pre-calibrated parameters, unipolar log-logistic model, 4 categories
   type: Array
   default: []
@@ -1960,6 +2068,7 @@ options:
     - name: b3
       type: String
 - name: pars_ULL_5
+  hidden: true
   title: Pre-calibrated parameters, unipolar log-logistic model, 5 categories
   type: Array
   default: []
@@ -1979,6 +2088,7 @@ options:
     - name: b4
       type: String
 - name: pars_ULL_6
+  hidden: true
   title: Pre-calibrated parameters, unipolar log-logistic model, 6 categories
   type: Array
   default: []
@@ -2000,6 +2110,7 @@ options:
     - name: b5
       type: String
 - name: pars_ULL_7
+  hidden: true
   title: Pre-calibrated parameters, unipolar log-logistic model, 7 categories
   type: Array
   default: []
@@ -2023,6 +2134,7 @@ options:
     - name: b6
       type: String
 - name: pars_ULL_8
+  hidden: true
   title: Pre-calibrated parameters, unipolar log-logistic model, 8 categories
   type: Array
   default: []
@@ -2048,6 +2160,7 @@ options:
     - name: b7
       type: String
 - name: pars_ULL_9
+  hidden: true
   title: Pre-calibrated parameters, unipolar log-logistic model, 9 categories
   type: Array
   default: []
@@ -2075,6 +2188,7 @@ options:
     - name: b8
       type: String
 - name: pars_ULL_10
+  hidden: true
   title: Pre-calibrated parameters, unipolar log-logistic model, 10 categories
   type: Array
   default: []
@@ -2104,6 +2218,7 @@ options:
     - name: b9
       type: String
 - name: pars_Rasch_si
+  hidden: true
   title: Pre-calibrated parameters, 1-parameter logistic model, slope-intercept
   type: Array
   default: []
@@ -2115,6 +2230,7 @@ options:
     - name: d
       type: String
 - name: pars_2PL_si
+  hidden: true
   title: Pre-calibrated parameters, 2-parameter logistic model, slope-intercept
   type: Array
   default: []
@@ -2128,6 +2244,7 @@ options:
     - name: d
       type: String
 - name: pars_3PL_si
+  hidden: true
   title: Pre-calibrated parameters, 3-parameter logistic model, slope-intercept
   type: Array
   default: []
@@ -2143,6 +2260,7 @@ options:
     - name: g
       type: String
 - name: pars_3PLu_si
+  hidden: true
   title: Pre-calibrated parameters, 3-parameter logistic model with an upper asymptote, slope-intercept
   type: Array
   default: []
@@ -2158,6 +2276,7 @@ options:
     - name: u
       type: String
 - name: pars_4PL_si
+  hidden: true
   title: Pre-calibrated parameters, 4-parameter logistic model, slope-intercept
   type: Array
   default: []
@@ -2175,6 +2294,7 @@ options:
     - name: u
       type: String
 - name: pars_5PL_si
+  hidden: true
   title: Pre-calibrated parameters, asymmetric logistic model, slope-intercept
   type: Array
   default: []
@@ -2194,6 +2314,7 @@ options:
     - name: logS
       type: String
 - name: pars_graded_si_2
+  hidden: true
   title: Pre-calibrated parameters, graded response model, slope-intercept, 2 categories
   type: Array
   default: []
@@ -2207,6 +2328,7 @@ options:
     - name: d1
       type: String
 - name: pars_graded_si_3
+  hidden: true
   title: Pre-calibrated parameters, graded response model, slope-intercept, 3 categories
   type: Array
   default: []
@@ -2222,6 +2344,7 @@ options:
     - name: d2
       type: String
 - name: pars_graded_si_4
+  hidden: true
   title: Pre-calibrated parameters, graded response model, slope-intercept, 4 categories
   type: Array
   default: []
@@ -2239,6 +2362,7 @@ options:
     - name: d3
       type: String
 - name: pars_graded_si_5
+  hidden: true
   title: Pre-calibrated parameters, graded response model, slope-intercept, 5 categories
   type: Array
   default: []
@@ -2258,6 +2382,7 @@ options:
     - name: d4
       type: String
 - name: pars_graded_si_6
+  hidden: true
   title: Pre-calibrated parameters, graded response model, slope-intercept, 6 categories
   type: Array
   default: []
@@ -2279,6 +2404,7 @@ options:
     - name: d5
       type: String
 - name: pars_graded_si_7
+  hidden: true
   title: Pre-calibrated parameters, graded response model, slope-intercept, 7 categories
   type: Array
   default: []
@@ -2302,6 +2428,7 @@ options:
     - name: d6
       type: String
 - name: pars_graded_si_8
+  hidden: true
   title: Pre-calibrated parameters, graded response model, slope-intercept, 8 categories
   type: Array
   default: []
@@ -2327,6 +2454,7 @@ options:
     - name: d7
       type: String
 - name: pars_graded_si_9
+  hidden: true
   title: Pre-calibrated parameters, graded response model, slope-intercept, 9 categories
   type: Array
   default: []
@@ -2354,6 +2482,7 @@ options:
     - name: d8
       type: String
 - name: pars_graded_si_10
+  hidden: true
   title: Pre-calibrated parameters, graded response model, slope-intercept, 10 categories
   type: Array
   default: []
@@ -2383,6 +2512,7 @@ options:
     - name: d9
       type: String
 - name: pars_gpcmIRT_si_2
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 2 categories
   type: Array
   default: []
@@ -2396,6 +2526,7 @@ options:
     - name: d1
       type: String
 - name: pars_gpcmIRT_si_3
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 3 categories
   type: Array
   default: []
@@ -2411,6 +2542,7 @@ options:
     - name: d2
       type: String
 - name: pars_gpcmIRT_si_4
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 4 categories
   type: Array
   default: []
@@ -2428,6 +2560,7 @@ options:
     - name: d3
       type: String
 - name: pars_gpcmIRT_si_5
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 5 categories
   type: Array
   default: []
@@ -2447,6 +2580,7 @@ options:
     - name: d4
       type: String
 - name: pars_gpcmIRT_si_6
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 6 categories
   type: Array
   default: []
@@ -2468,6 +2602,7 @@ options:
     - name: d5
       type: String
 - name: pars_gpcmIRT_si_7
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 7 categories
   type: Array
   default: []
@@ -2491,6 +2626,7 @@ options:
     - name: d6
       type: String
 - name: pars_gpcmIRT_si_8
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 8 categories
   type: Array
   default: []
@@ -2516,6 +2652,7 @@ options:
     - name: d7
       type: String
 - name: pars_gpcmIRT_si_9
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 9 categories
   type: Array
   default: []
@@ -2543,6 +2680,7 @@ options:
     - name: d8
       type: String
 - name: pars_gpcmIRT_si_10
+  hidden: true
   title: Pre-calibrated parameters, generalized partial credit model, slope-intercept, 10 categories
   type: Array
   default: []
@@ -2572,6 +2710,7 @@ options:
     - name: d9
       type: String
 - name: pars_nominal_si_2
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, slope-intercept, 2 categories
   type: Array
   default: []
@@ -2585,6 +2724,7 @@ options:
     - name: d1
       type: String
 - name: pars_nominal_si_3
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, slope-intercept, 3 categories
   type: Array
   default: []
@@ -2602,6 +2742,7 @@ options:
     - name: d2
       type: String
 - name: pars_nominal_si_4
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, slope-intercept, 4 categories
   type: Array
   default: []
@@ -2623,6 +2764,7 @@ options:
     - name: d3
       type: String
 - name: pars_nominal_si_5
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, slope-intercept, 5 categories
   type: Array
   default: []
@@ -2648,6 +2790,7 @@ options:
     - name: d4
       type: String
 - name: pars_nominal_si_6
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, slope-intercept, 6 categories
   type: Array
   default: []
@@ -2677,6 +2820,7 @@ options:
     - name: d5
       type: String
 - name: pars_nominal_si_7
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, slope-intercept, 7 categories
   type: Array
   default: []
@@ -2710,6 +2854,7 @@ options:
     - name: d6
       type: String
 - name: pars_nominal_si_8
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, slope-intercept, 8 categories
   type: Array
   default: []
@@ -2747,6 +2892,7 @@ options:
     - name: d7
       type: String
 - name: pars_nominal_si_9
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, slope-intercept, 9 categories
   type: Array
   default: []
@@ -2788,6 +2934,7 @@ options:
     - name: d8
       type: String
 - name: pars_nominal_si_10
+  hidden: true
   title: Pre-calibrated parameters, nominal response model, slope-intercept, 10 categories
   type: Array
   default: []
@@ -2837,10 +2984,12 @@ options:
   title: Standardized loadings
   default: false
 - name: emp_range
+  hidden: true
   type: Bool
   title: Highlight empirical range of data
   default: false
 - name: emp_method
+  hidden: true
   type: List
   title: Empirical range based on
   options:
@@ -2850,6 +2999,7 @@ options:
     name: eap
   default: eap
 - name: emp_clip
+  hidden: true
   type: Number
   title: Clipping of the extreme total scores
   min: 0
@@ -2861,16 +3011,20 @@ options:
   default: false
 - name: thr_items
   type: Variables
+  default: []
   title: Items to test
 - name: gen_difficulty
+  hidden: true
   type: Bool
   title: Generalized difficulties
   default: false
 - name: ideal_location
+  hidden: true
   type: Bool
   title: Ideal point location
   default: false
 - name: nested_compact
+  hidden: true
   type: Bool
   title: Compact correct answer coefficients
   default: false
@@ -2883,54 +3037,10 @@ options:
   title: Item-person map
   default: false
 - name: guttman
+  hidden: true
   type: Bool
   title: Guttman scalogram
   default: false
-- name: guttman_palette
-  title: Color palette
-  type: List
-  options:
-  - title: Yellow-green-blue
-    name: ylgnbu
-  - title: Orange-red
-    name: ylorrd
-  - title: Turbo
-    name: turbo
-  - title: Rainbow
-    name: rainbow
-  - title: Jet
-    name: jet
-  - title: Spectral
-    name: spectral
-  - title: Red-yellow-green
-    name: rdylgn
-  - title: Cool-warm
-    name: coolwarm
-  - title: Teal-yellow-red
-    name: tealyellowred
-  - title: Sunset
-    name: sunset
-  - title: Blues
-    name: blues
-  - title: Greens
-    name: greens
-  - title: Greys
-    name: greys
-  - title: Viridis
-    name: viridis
-  - title: Plasma
-    name: plasma
-  - title: Magma
-    name: magma
-  - title: Inferno
-    name: inferno
-  - title: Cividis
-    name: cividis
-  - title: Rocket
-    name: rocket
-  - title: Mako
-    name: mako
-  default: ylgnbu
 - name: modal_plot
   type: Bool
   title: Modal categories plot
@@ -2976,25 +3086,38 @@ options:
     name: WML
   default: EAP
 - name: expected_test
+  hidden: true
   type: Output
   title: Save expected test scores
 - name: expected_item
+  hidden: true
   type: Output
   title: Save expected item scores
 - name: exp_items
+  hidden: true
   type: Variables
+  default: []
   title: Items for expected scores
 - name: aberrant_flag
+  hidden: true
   type: Output
   title: Save aberrant response flag
+- name: bl_cutoff_on
+  type: Bool
+  title: Cutoff score
+  default: false
+  hidden: true
 - name: bl_cutoff
-  type: String
-  title: 'Cutoff score:'
-  default: ''
+  type: Number
+  title: Cutoff score
+  default: 0
+  min: 0
+  hidden: true
 - name: borderline_flag
   type: Output
   title: Save borderline examinee flag
 - name: person_fit
+  hidden: true
   type: Output
   title: Save person fit statistic
 - name: approach
@@ -3007,9 +3130,11 @@ options:
     title: Confirmatory
   default: exploratory
 - name: ndim
-  type: String
+  type: Integer
   title: Number of dimensions
-  default: ''
+  default: 2
+  min: 1
+  max: 10
 - name: rotation
   type: List
   title: Rotation
@@ -3029,77 +3154,23 @@ options:
   - name: simplimax
     title: Simplimax
   default: none
-- name: dim1
-  type: Variables
-  title: Dimension 1
-- name: dim2
-  type: Variables
-  title: Dimension 2
-- name: dim3
-  type: Variables
-  title: Dimension 3
-- name: dim4
-  type: Variables
-  title: Dimension 4
-- name: dim5
-  type: Variables
-  title: Dimension 5
-- name: dim6
-  type: Variables
-  title: Dimension 6
-- name: dim7
-  type: Variables
-  title: Dimension 7
-- name: dim8
-  type: Variables
-  title: Dimension 8
-- name: dim9
-  type: Variables
-  title: Dimension 9
-- name: dim10
-  type: Variables
-  title: Dimension 10
-- name: dim_name1
-  type: String
-  title: Name of dimension 1
-  default: Dimension 1
-- name: dim_name2
-  type: String
-  title: Name of dimension 2
-  default: Dimension 2
-- name: dim_name3
-  type: String
-  title: Name of dimension 3
-  default: Dimension 3
-- name: dim_name4
-  type: String
-  title: Name of dimension 4
-  default: Dimension 4
-- name: dim_name5
-  type: String
-  title: Name of dimension 5
-  default: Dimension 5
-- name: dim_name6
-  type: String
-  title: Name of dimension 6
-  default: Dimension 6
-- name: dim_name7
-  type: String
-  title: Name of dimension 7
-  default: Dimension 7
-- name: dim_name8
-  type: String
-  title: Name of dimension 8
-  default: Dimension 8
-- name: dim_name9
-  type: String
-  title: Name of dimension 9
-  default: Dimension 9
-- name: dim_name10
-  type: String
-  title: Name of dimension 10
-  default: Dimension 10
+- name: dims
+  type: Array
+  title: Dimensions
+  default:
+  - label: Dimension 1
+    vars: []
+  - label: Dimension 2
+    vars: []
+  template:
+    type: Group
+    elements:
+    - name: label
+      type: String
+    - name: vars
+      type: Variables
 - name: cmp_nested
+  hidden: true
   type: Bool
   title: The models of the comparison of the correlations are nested
   default: false
@@ -3110,7 +3181,7 @@ options:
   - name: free
     title: Freely estimated
   - name: fixed
-    title: 'Fixed to:'
+    title: 'Fixed to'
   default: fixed
 - name: cor_values
   type: Array
@@ -3119,25 +3190,11 @@ options:
   template:
     type: Group
     elements:
-    - name: dim
+    - name: key
       type: String
-    - name: c1
+    - name: pair
       type: String
-    - name: c2
-      type: String
-    - name: c3
-      type: String
-    - name: c4
-      type: String
-    - name: c5
-      type: String
-    - name: c6
-      type: String
-    - name: c7
-      type: String
-    - name: c8
-      type: String
-    - name: c9
+    - name: value
       type: String
 - name: response_model
   type: List
@@ -3150,11 +3207,11 @@ options:
   default: compensatory
 - name: std_comm
   type: Bool
-  title: Show communalities
+  title: Communalities
   default: false
 - name: std_eigen
   type: Bool
-  title: Show eigenvalues and total explained variance
+  title: Eigenvalues and total explained variance
   default: false
 - name: view_az
   type: Number
@@ -3168,6 +3225,20 @@ options:
   min: -90
   max: 90
   default: 30
+- name: view_reset
+  type: Action
+  title: Return to default
+- name: view_center
+  type: List
+  title: Center on dimension
+  options:
+  - title: None
+    name: none
+  - title: Dimension 1
+    name: dim1
+  - title: Dimension 2
+    name: dim2
+  default: none
 - name: save_dim1
   type: Bool
   title: Dimension 1
@@ -3208,170 +3279,37 @@ options:
   type: Bool
   title: Dimension 10
   default: false
-- name: pd_inc1
-  type: Bool
-  title: Dimension 1
-  default: true
-- name: pd_inc2
-  type: Bool
-  title: Dimension 2
-  default: true
-- name: pd_inc3
-  type: Bool
-  title: Dimension 3
-  default: false
-- name: pd_inc4
-  type: Bool
-  title: Dimension 4
-  default: false
-- name: pd_inc5
-  type: Bool
-  title: Dimension 5
-  default: false
-- name: pd_inc6
-  type: Bool
-  title: Dimension 6
-  default: false
-- name: pd_inc7
-  type: Bool
-  title: Dimension 7
-  default: false
-- name: pd_inc8
-  type: Bool
-  title: Dimension 8
-  default: false
-- name: pd_inc9
-  type: Bool
-  title: Dimension 9
-  default: false
-- name: pd_inc10
-  type: Bool
-  title: Dimension 10
-  default: false
-- name: pd_fix1
-  type: Bool
-  title: Dimension 1
-  default: false
-- name: pd_fix2
-  type: Bool
-  title: Dimension 2
-  default: false
-- name: pd_fix3
-  type: Bool
-  title: Dimension 3
-  default: false
-- name: pd_fix4
-  type: Bool
-  title: Dimension 4
-  default: false
-- name: pd_fix5
-  type: Bool
-  title: Dimension 5
-  default: false
-- name: pd_fix6
-  type: Bool
-  title: Dimension 6
-  default: false
-- name: pd_fix7
-  type: Bool
-  title: Dimension 7
-  default: false
-- name: pd_fix8
-  type: Bool
-  title: Dimension 8
-  default: false
-- name: pd_fix9
-  type: Bool
-  title: Dimension 9
-  default: false
-- name: pd_fix10
-  type: Bool
-  title: Dimension 10
-  default: false
-- name: pd_fixv1
-  type: Number
-  title: at
-  default: 0
-- name: pd_fixv2
-  type: Number
-  title: at
-  default: 0
-- name: pd_fixv3
-  type: Number
-  title: at
-  default: 0
-- name: pd_fixv4
-  type: Number
-  title: at
-  default: 0
-- name: pd_fixv5
-  type: Number
-  title: at
-  default: 0
-- name: pd_fixv6
-  type: Number
-  title: at
-  default: 0
-- name: pd_fixv7
-  type: Number
-  title: at
-  default: 0
-- name: pd_fixv8
-  type: Number
-  title: at
-  default: 0
-- name: pd_fixv9
-  type: Number
-  title: at
-  default: 0
-- name: pd_fixv10
-  type: Number
-  title: at
-  default: 0
-- name: pd_var1
-  type: Bool
-  title: Dimension 1
-  default: false
-- name: pd_var2
-  type: Bool
-  title: Dimension 2
-  default: false
-- name: pd_var3
-  type: Bool
-  title: Dimension 3
-  default: false
-- name: pd_var4
-  type: Bool
-  title: Dimension 4
-  default: false
-- name: pd_var5
-  type: Bool
-  title: Dimension 5
-  default: false
-- name: pd_var6
-  type: Bool
-  title: Dimension 6
-  default: false
-- name: pd_var7
-  type: Bool
-  title: Dimension 7
-  default: false
-- name: pd_var8
-  type: Bool
-  title: Dimension 8
-  default: false
-- name: pd_var9
-  type: Bool
-  title: Dimension 9
-  default: false
-- name: pd_var10
-  type: Bool
-  title: Dimension 10
-  default: false
+- name: pd_dims
+  type: Array
+  title: Dimensions to plot
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: dim
+      type: String
+    - name: role
+      type: List
+      options:
+      - title: Plot axis
+        name: axis
+      - title: Fixed at
+        name: fixed
+      - title: Varied
+        name: vary
+      default: fixed
+    - name: value
+      type: Number
+      default: 0
 - name: pd_values
-  type: String
+  type: Array
   title: Values of the varied dimensions
-  default: -1, 0, 1
+  default:
+  - -1
+  - 0
+  - 1
+  template:
+    type: Number
 - name: std_load_plot
   type: Bool
   title: Plot standardized loadings
@@ -3382,58 +3320,86 @@ options:
   default: false
 - name: md_base
   type: List
-  title: 'Base plots on:'
+  title: 'Base plots on'
   default: regular
   options:
   - title: Regular parameters
     name: regular
   - title: Multidimensional parameters
     name: md
-- name: bl_cutoff1
-  type: String
-  title: 'Dimension 1:'
-  default: ''
-- name: bl_cutoff2
-  type: String
-  title: 'Dimension 2:'
-  default: ''
-- name: bl_cutoff3
-  type: String
-  title: 'Dimension 3:'
-  default: ''
-- name: bl_cutoff4
-  type: String
-  title: 'Dimension 4:'
-  default: ''
-- name: bl_cutoff5
-  type: String
-  title: 'Dimension 5:'
-  default: ''
-- name: bl_cutoff6
-  type: String
-  title: 'Dimension 6:'
-  default: ''
-- name: bl_cutoff7
-  type: String
-  title: 'Dimension 7:'
-  default: ''
-- name: bl_cutoff8
-  type: String
-  title: 'Dimension 8:'
-  default: ''
-- name: bl_cutoff9
-  type: String
-  title: 'Dimension 9:'
-  default: ''
-- name: bl_cutoff10
-  type: String
-  title: 'Dimension 10:'
-  default: ''
+- name: bl_dims
+  type: Array
+  title: Cutoff scores
+  default: []
+  template:
+    type: Group
+    elements:
+    - name: dim
+      type: String
+    - name: use
+      type: Bool
+      default: false
+    - name: cutoff
+      type: Number
+      default: 0
+      min: 0
+- name: md_use1
+  hidden: true
+  type: Bool
+  title: Dimension 1 is in the model
+  default: true
+- name: md_use2
+  hidden: true
+  type: Bool
+  title: Dimension 2 is in the model
+  default: true
+- name: md_use3
+  hidden: true
+  type: Bool
+  title: Dimension 3 is in the model
+  default: false
+- name: md_use4
+  hidden: true
+  type: Bool
+  title: Dimension 4 is in the model
+  default: false
+- name: md_use5
+  hidden: true
+  type: Bool
+  title: Dimension 5 is in the model
+  default: false
+- name: md_use6
+  hidden: true
+  type: Bool
+  title: Dimension 6 is in the model
+  default: false
+- name: md_use7
+  hidden: true
+  type: Bool
+  title: Dimension 7 is in the model
+  default: false
+- name: md_use8
+  hidden: true
+  type: Bool
+  title: Dimension 8 is in the model
+  default: false
+- name: md_use9
+  hidden: true
+  type: Bool
+  title: Dimension 9 is in the model
+  default: false
+- name: md_use10
+  hidden: true
+  type: Bool
+  title: Dimension 10 is in the model
+  default: false
 - name: md_more2
+  hidden: true
   type: Bool
   title: More than two dimensions
   default: false
 - name: md_dim23
+  hidden: true
   type: Bool
   title: Two or three dimensions
   default: true
@@ -3444,25 +3410,11 @@ options:
   template:
     type: Group
     elements:
-    - name: dim
+    - name: key
       type: String
-    - name: c1
+    - name: pair
       type: String
-    - name: c2
-      type: String
-    - name: c3
-      type: String
-    - name: c4
-      type: String
-    - name: c5
-      type: String
-    - name: c6
-      type: String
-    - name: c7
-      type: String
-    - name: c8
-      type: String
-    - name: c9
+    - name: value
       type: String
 - name: cmp_delta_based
   type: List
@@ -3479,6 +3431,7 @@ options:
   default: G2
 - name: cmp_comparison
   type: NMXList
+  default: []
   title: Relative fit indices (correlations)
   options:
   - name: aic

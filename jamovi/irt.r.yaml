@@ -3928,7 +3928,7 @@ items:
   height: 450
   renderFun: .theta_plot
 - name: Borderline
-  title: Possible misclassifications
+  title: Possible Misclassifications
   type: Table
   visible: false
   rows: 0
@@ -4055,6 +4055,7 @@ items:
   - pars_nominal_si_9
   - pars_nominal_si_10
   - fscores_method
+  - bl_cutoff_on
   - bl_cutoff
   - ci_level
   columns:
@@ -4469,7 +4470,6 @@ items:
     - pars_nominal_si_8
     - pars_nominal_si_9
     - pars_nominal_si_10
-    - guttman_palette
     - emp_clip
     - plot_theta_l
     - plot_theta_u
@@ -4620,7 +4620,9 @@ items:
   type: Group
   items:
   - name: pfit_plot
-    title: Person fit statistic distribution
+    refs:
+    - PerFit
+    title: Person Fit Statistic Distribution
     type: Image
     visible: false
     width: 450
@@ -4753,6 +4755,8 @@ items:
     - pf_stat
     - pf_plot
   - name: prf_plot
+    refs:
+    - PerFit
     title: Person Response Function
     type: Image
     clearWith:
@@ -5162,7 +5166,7 @@ items:
     type: number
     format: zto,pvalue
 - name: NonNestedComparison
-  title: Vuong test
+  title: Vuong Test
   type: Table
   visible: false
   refs:
@@ -5361,6 +5365,11 @@ items:
   varTitle: Advantage due to guessing
   varDescription: Advantage due to guessing, the expected test score with minus without the lower asymptote
   measureType: continuous
+  clearWith: []
+- name: savedKeys
+  type: Table
+  visible: false
+  columns: []
   clearWith: []
 - name: modelState
   type: Table

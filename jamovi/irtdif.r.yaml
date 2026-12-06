@@ -1877,7 +1877,7 @@ items:
     visible: false
     clearWith: *id002
 - name: difPlots
-  title: DIF plots
+  title: DIF Plots
   type: Group
   items:
   - name: dif_plot_img
@@ -1889,7 +1889,7 @@ items:
     visible: false
     clearWith: *id001
 - name: dtfPlots
-  title: DTF plot
+  title: DTF Plot
   type: Group
   items:
   - name: dtf_plot_img
@@ -2891,7 +2891,7 @@ items:
   height: 450
   renderFun: .iic_plot
 - name: ItemFit
-  title: Item fit
+  title: Item Fit
   type: Array
   items: 0
   clearWith: &id003
@@ -4639,7 +4639,7 @@ items:
   type: Group
   items:
   - name: LDChi
-    title: Local dependence χ² test
+    title: Local Dependence χ² Test
     type: Array
     items: 0
     clearWith: &id004
@@ -4798,7 +4798,7 @@ items:
       title: Local dependence χ² test for group $key
       clearWith: *id004
   - name: LDG2
-    title: Local dependence G² test
+    title: Local Dependence G² Test
     type: Array
     items: 0
     clearWith: &id005
@@ -4957,7 +4957,7 @@ items:
       title: Local dependence G² test for group $key
       clearWith: *id005
   - name: LDCorr
-    title: Residual correlations
+    title: Residual Correlations
     type: Array
     items: 0
     clearWith: &id006
@@ -5267,7 +5267,7 @@ items:
   height: 450
   renderFun: .theta_plot
 - name: Borderline
-  title: Possible misclassifications
+  title: Possible Misclassifications
   type: Table
   visible: false
   rows: 0
@@ -5394,6 +5394,7 @@ items:
   - pars_nominal_si_9
   - pars_nominal_si_10
   - fscores_method
+  - bl_cutoff_on
   - bl_cutoff
   - ci_level
   - group
@@ -5865,7 +5866,6 @@ items:
     - pars_nominal_si_8
     - pars_nominal_si_9
     - pars_nominal_si_10
-    - guttman_palette
     - emp_clip
     - plot_theta_l
     - plot_theta_u
@@ -6054,7 +6054,9 @@ items:
   type: Group
   items:
   - name: pfit_plot
-    title: Person fit statistic distribution
+    refs:
+    - PerFit
+    title: Person Fit Statistic Distribution
     type: Image
     visible: false
     width: 450
@@ -6206,6 +6208,8 @@ items:
     - dtf_anchors
     - key_per_group
   - name: prf_plot
+    refs:
+    - PerFit
     title: Person Response Function
     type: Image
     clearWith:
@@ -6672,7 +6676,7 @@ items:
     type: number
     format: zto,pvalue
 - name: NonNestedComparison
-  title: Vuong test
+  title: Vuong Test
   type: Table
   visible: false
   refs:
@@ -7024,6 +7028,11 @@ items:
   - dif_cutoff
   - dtf_anchors
   - key_per_group
+- name: savedKeys
+  type: Table
+  visible: false
+  columns: []
+  clearWith: []
 - name: modelState
   type: Table
   visible: false

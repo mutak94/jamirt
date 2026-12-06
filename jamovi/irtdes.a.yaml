@@ -60,6 +60,7 @@ options:
   hidden: true
 - name: comparison
   type: NMXList
+  default: []
   title: Relative fit indices
   options:
   - name: aic
@@ -141,6 +142,7 @@ options:
   hidden: true
 - name: relfit
   type: NMXList
+  default: []
   title: Relative fit indices
   options:
   - name: aic
@@ -153,6 +155,7 @@ options:
     title: Hannan-Quinn Information Criterion
 - name: plot_items
   type: Variables
+  default: []
   title: Items for plots
   hidden: true
 - name: plot_items_set
@@ -171,7 +174,7 @@ options:
   hidden: true
 - name: item_label
   type: Bool
-  title: Display item name on plots
+  title: Item names on plots
   default: false
   hidden: true
 - name: plot_range
@@ -196,6 +199,7 @@ options:
   hidden: true
 - name: fit_items
   type: Variables
+  default: []
   title: Items for fit tests
 - name: iic
   type: Bool
@@ -264,6 +268,7 @@ options:
   hidden: true
 - name: areainfo
   type: Bool
+  default: false
   title: Area under information curve
   hidden: true
 - name: areainfo_l
@@ -283,6 +288,7 @@ options:
   hidden: true
 - name: loss_items
   type: Variables
+  default: []
   title: Items to remove
   hidden: true
 - name: distractor_info
@@ -292,6 +298,7 @@ options:
   hidden: true
 - name: fit
   type: NMXList
+  default: []
   title: Global fit indices
   options:
   - name: G2
@@ -312,9 +319,11 @@ options:
   default: false
 - name: test_fit_plot
   type: Bool
+  default: false
   title: Expected vs. observed test score distribution
 - name: itemfit
   type: NMXList
+  default: []
   title: Item fit indices
   options:
   - name: X2
@@ -333,6 +342,7 @@ options:
     title: Standardized infit and outfit
 - name: item_fit_plot
   type: Bool
+  default: false
   title: Item fit plot
 - name: cat_fit_plot
   type: Bool
@@ -559,6 +569,7 @@ options:
   hidden: true
 - name: examinee_id
   type: Variable
+  default: null
   title: Examinee ID
   permitted:
   - numeric
@@ -586,7 +597,7 @@ options:
   hidden: true
 - name: plot_timer
   type: Number
-  title: Timer
+  title: Plot time limit (seconds)
   min: 1
   max: 3600
   default: 60
@@ -646,7 +657,7 @@ options:
     name: EH
   - title: Woods' empirical histograms
     name: EHW
-  - title: Davidian-
+  - title: Davidian curve
     name: Davidian
   default: Gaussian
   hidden: true
@@ -705,6 +716,7 @@ options:
 - name: known_theta
   title: Fixed ability estimates
   type: Variable
+  default: null
   hidden: true
 - name: use_fixed
   title: Use fixed item parameters
@@ -712,7 +724,7 @@ options:
   default: false
   hidden: true
 - name: fixed_mode
-  title: 'Use as:'
+  title: 'Use as'
   type: List
   options:
   - title: Fixed parameters for estimation
@@ -760,18 +772,19 @@ options:
   - name: free
     title: Estimated freely
   - name: fixed
-    title: 'Fixed to:'
+    title: 'Fixed to'
   default: fixed
   hidden: true
 - name: latent_mean
   title: Mean
-  type: String
-  default: '0'
+  type: Number
+  default: 0
   hidden: true
 - name: latent_var
   title: Variance
-  type: String
-  default: '1'
+  type: Number
+  default: 1
+  min: 0.0001
   hidden: true
 - name: pars_ncat
   title: Response categories
@@ -3035,6 +3048,7 @@ options:
   hidden: true
 - name: thr_items
   type: Variables
+  default: []
   title: Items to test
   hidden: true
 - name: gen_difficulty
@@ -3066,52 +3080,6 @@ options:
   type: Bool
   title: Guttman scalogram
   default: false
-  hidden: true
-- name: guttman_palette
-  title: Color palette
-  type: List
-  options:
-  - title: Yellow-green-blue
-    name: ylgnbu
-  - title: Orange-red
-    name: ylorrd
-  - title: Turbo
-    name: turbo
-  - title: Rainbow
-    name: rainbow
-  - title: Jet
-    name: jet
-  - title: Spectral
-    name: spectral
-  - title: Red-yellow-green
-    name: rdylgn
-  - title: Cool-warm
-    name: coolwarm
-  - title: Teal-yellow-red
-    name: tealyellowred
-  - title: Sunset
-    name: sunset
-  - title: Blues
-    name: blues
-  - title: Greens
-    name: greens
-  - title: Greys
-    name: greys
-  - title: Viridis
-    name: viridis
-  - title: Plasma
-    name: plasma
-  - title: Magma
-    name: magma
-  - title: Inferno
-    name: inferno
-  - title: Cividis
-    name: cividis
-  - title: Rocket
-    name: rocket
-  - title: Mako
-    name: mako
-  default: ylgnbu
   hidden: true
 - name: modal_plot
   type: Bool
@@ -3174,16 +3142,23 @@ options:
   hidden: true
 - name: exp_items
   type: Variables
+  default: []
   title: Items for expected scores
   hidden: true
 - name: aberrant_flag
   type: Output
   title: Save aberrant response flag
   hidden: true
+- name: bl_cutoff_on
+  type: Bool
+  title: Cutoff score
+  default: false
+  hidden: true
 - name: bl_cutoff
-  type: String
-  title: 'Cutoff score:'
-  default: ''
+  type: Number
+  title: Cutoff score
+  default: 0
+  min: 0
   hidden: true
 - name: borderline_flag
   type: Output
@@ -3195,6 +3170,7 @@ options:
   hidden: true
 - name: group
   type: Variable
+  default: null
   title: Group
   suggested:
   - nominal
@@ -3210,18 +3186,6 @@ options:
   type: Bool
   title: Different scoring keys per group
   default: false
-- name: des_name1
-  type: String
-  title: Name of variable 1
-  default: Variable 1
-- name: des_name2
-  type: String
-  title: Name of variable 2
-  default: Variable 2
-- name: des_name3
-  type: String
-  title: Name of variable 3
-  default: Variable 3
 - name: des_terms
   type: Array
   title: Fixed effects
@@ -3254,81 +3218,38 @@ options:
     type: Array
     template:
       type: String
-- name: des_type1
-  type: String
-  title: Type of variable 1
-  default: auto
-- name: des_type2
-  type: String
-  title: Type of variable 2
-  default: auto
-- name: des_type3
-  type: String
-  title: Type of variable 3
-  default: auto
-- name: des_nvars
-  type: Integer
-  title: Number of design variables shown
-  default: 1
-  min: 1
-  max: 3
-- name: des_table
+- name: des_vars
   type: Array
-  title: Values of the design variables
+  title: Design variables
   default: []
   template:
     type: Group
     elements:
-    - name: item
+    - name: name
       type: String
-    - name: v1_1
-      type: String
-    - name: v1_2
-      type: String
-    - name: v1_3
-      type: String
-    - name: v1_4
-      type: String
-    - name: v1_5
-      type: String
-    - name: v1_6
-      type: String
-    - name: v1_7
-      type: String
-    - name: v1_8
-      type: String
-    - name: v2_1
-      type: String
-    - name: v2_2
-      type: String
-    - name: v2_3
-      type: String
-    - name: v2_4
-      type: String
-    - name: v2_5
-      type: String
-    - name: v2_6
-      type: String
-    - name: v2_7
-      type: String
-    - name: v2_8
-      type: String
-    - name: v3_1
-      type: String
-    - name: v3_2
-      type: String
-    - name: v3_3
-      type: String
-    - name: v3_4
-      type: String
-    - name: v3_5
-      type: String
-    - name: v3_6
-      type: String
-    - name: v3_7
-      type: String
-    - name: v3_8
-      type: String
+    - name: type
+      type: List
+      options:
+      - title: Automatic
+        name: auto
+      - title: Nominal
+        name: nominal
+      - title: Ordinal
+        name: ordinal
+      - title: Continuous
+        name: scale
+      default: auto
+    - name: values
+      type: Array
+      template:
+        type: Group
+        elements:
+        - name: item
+          type: String
+        - name: group
+          type: String
+        - name: value
+          type: String
 - name: des_per_group
   type: Bool
   title: Different item design properties per group
@@ -3338,10 +3259,12 @@ options:
   title: Random intercept across items
   default: false
 - name: des_grouped
+  hidden: true
   type: Bool
   title: A grouping variable is chosen
   default: false
 - name: des_mixed
+  hidden: true
   type: Bool
   title: The model has random effects
   default: false

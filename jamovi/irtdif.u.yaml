@@ -31,7 +31,7 @@ children:
         change: ./irtdif.events::onChange_group
       maxItemCount: 1
   - type: CollapseBox
-    label: Select groups
+    label: Select Groups
     collapsed: true
     children:
     - type: ListBox
@@ -62,7 +62,7 @@ children:
     events:
       change: ./irtdif.events::onChange_itemtype
 - type: CollapseBox
-  label: Model options
+  label: Model Options
   collapsed: true
   margin: large
   children:
@@ -104,43 +104,7 @@ children:
       - type: LevelSelector
         name: focal_group
       - type: Label
-        label: Latent means and variances
-      - type: Label
-        label: ''
-        margin: none
-        children:
-        - type: RadioButton
-          name: latent_pars_free
-          optionName: latent_pars
-          optionPart: free
-          label: Estimated freely
-          enable: (itemtype:never_shown)
-        - type: RadioButton
-          name: latent_pars_fixed
-          optionName: latent_pars
-          optionPart: fixed
-          label: 'Fixed to:'
-          enable: (itemtype:never_shown)
-          children:
-          - type: LayoutBox
-            style: inline
-            margin: none
-            children:
-            - type: TextBox
-              name: latent_mean
-              format: string
-              width: normal
-              enable: (itemtype:never_shown)
-            - type: TextBox
-              name: latent_var
-              format: string
-              width: normal
-              enable: (itemtype:never_shown)
-      - type: Label
         label: Latent distribution density
-      - type: Label
-        label: ''
-        margin: none
         children:
         - type: RadioButton
           name: dentype_Gaussian
@@ -165,7 +129,7 @@ children:
           optionName: dentype
           optionPart: Davidian
           enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
-          label: Davidian-
+          label: Davidian curve
           style: inline
           verticalAlignment: center
           children:
@@ -176,10 +140,7 @@ children:
             width: small
             enable: ((dentype_Davidian && !itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
       - type: Label
-        label: 'Latent trait range:'
-      - type: Label
-        label: ''
-        margin: none
+        label: Latent trait range
         children:
         - type: RadioButton
           name: plot_range_auto
@@ -190,9 +151,7 @@ children:
           name: plot_range_fixed
           optionName: plot_range
           optionPart: fixed
-          label: From
-          style: inline
-          verticalAlignment: center
+          label: Custom
           children:
           - type: LayoutBox
             style: inline
@@ -203,7 +162,7 @@ children:
               format: number
               width: small
               enable: (plot_range:fixed)
-              label: ''
+              label: From
             - type: TextBox
               name: plot_theta_u
               format: number
@@ -242,9 +201,6 @@ children:
       children:
       - type: Label
         label: Parameterization
-      - type: Label
-        label: ''
-        margin: none
         children:
         - type: RadioButton
           name: parameterization_slopeint
@@ -283,26 +239,27 @@ children:
         width: small
       - type: Label
         label: Asymptote
-      - type: Label
-        label: ''
-        margin: none
         children:
-        - type: RadioButton
-          name: asymptote_lower
-          optionName: asymptote
-          optionPart: lower
-          label: Lower
-          enable: (itemtype:3PL)
-          events:
-            change: ./irtdif.events::onChange_asymptote
-        - type: RadioButton
-          name: asymptote_upper
-          optionName: asymptote
-          optionPart: upper
-          label: Upper
-          enable: (itemtype:3PL)
-          events:
-            change: ./irtdif.events::onChange_asymptote
+        - type: LayoutBox
+          style: inline
+          margin: none
+          children:
+          - type: RadioButton
+            name: asymptote_lower
+            optionName: asymptote
+            optionPart: lower
+            label: Lower
+            enable: (itemtype:3PL)
+            events:
+              change: ./irtdif.events::onChange_asymptote
+          - type: RadioButton
+            name: asymptote_upper
+            optionName: asymptote
+            optionPart: upper
+            label: Upper
+            enable: (itemtype:3PL)
+            events:
+              change: ./irtdif.events::onChange_asymptote
     - type: CollapseBox
       label: Scoring
       collapsed: true
@@ -474,50 +431,6 @@ children:
         name: maxquad
         format: number
         width: normal
-  - type: LayoutBox
-    contentLink: (itemtype:never_shown)
-    children:
-    - type: CheckBox
-      name: use_fixed
-      enable: (!((itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && (restrict_rsm || restrict_pcm)) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm && restrict_hcm)))
-      stretchFactor: 1
-      events:
-        change: ./irtdif.events::onChange_use_fixed
-    - type: CheckBox
-      name: use_theta
-      enable: (!((itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && restrict_rsm) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm && restrict_hcm)))
-      events:
-        change: ./irtdif.events::onChange_use_theta
-    - type: ComboBox
-      name: dif_ncat
-    - type: CheckBox
-      name: dif_two
-    - type: CheckBox
-      name: group_many
-    - type: RadioButton
-      name: fixed_mode_precal
-      optionName: fixed_mode
-      optionPart: precal
-      label: Use as fixed parameters for estimation
-      enable: (use_fixed)
-      events:
-        change: ./irtdif.events::onChange_fixed_mode
-    - type: RadioButton
-      name: fixed_mode_test
-      optionName: fixed_mode
-      optionPart: test
-      label: Use for parameter value testing
-      enable: (use_fixed)
-      events:
-        change: ./irtdif.events::onChange_fixed_mode
-    - type: RadioButton
-      name: fixed_mode_calibrated
-      optionName: fixed_mode
-      optionPart: calibrated
-      label: Use as calibrated item parameters
-      enable: (use_fixed)
-      events:
-        change: ./irtdif.events::onChange_fixed_mode
 - type: CollapseBox
   label: Differential Item Functioning
   collapsed: true
@@ -556,22 +469,21 @@ children:
     children:
     - type: CollapseBox
       label: Testing
-      collapsed: false
+      collapsed: true
       name: dif_testing_box
       children:
       - type: LayoutBox
         style: inline
         margin: large
         name: testingColumns
+        stretchFactor: 1
         children:
         - type: LayoutBox
           margin: large
+          stretchFactor: 1
           children:
           - type: Label
             label: Testing scheme
-          - type: Label
-            label: ''
-            margin: none
             children:
             - type: RadioButton
               name: dif_scheme_forward
@@ -588,12 +500,10 @@ children:
               events:
                 change: ./irtdif.events::onChange_dif_seq
         - type: LayoutBox
+          stretchFactor: 1
           children:
           - type: Label
             label: DIF test
-          - type: Label
-            label: ''
-            margin: none
             children:
             - type: CheckBox
               name: dif_lrt
@@ -634,23 +544,18 @@ children:
           children:
           - type: Label
             label: Parameters to test
-          - type: Label
-            label: ''
-            margin: none
             children:
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: (itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || (itemtype:graded && !restrict_grsm) || (itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && !restrict_rsm
-                && !restrict_pcm) || itemtype:nominal || (itemtype:ghcm && !restrict_hcm) || itemtype:ideal || (itemtype:ggum && !restrict_gum) || itemtype:ULL)
+              contentLink: (itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || (itemtype:graded && !restrict_grsm) || (itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) || itemtype:nominal || (itemtype:ghcm && !restrict_hcm) || itemtype:ideal || (itemtype:ggum && !restrict_gum) || itemtype:ULL)
               children:
               - type: CheckBox
                 name: dif_pars_a1
                 optionName: dif_pars
                 optionPart: a1
                 label: a
-                contentLink: (itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || (itemtype:graded && !restrict_grsm) || (itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && !restrict_rsm
-                  && !restrict_pcm) || itemtype:nominal || (itemtype:ghcm && !restrict_hcm))
+                contentLink: (itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || (itemtype:graded && !restrict_grsm) || (itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) || itemtype:nominal || (itemtype:ghcm && !restrict_hcm))
               - type: CheckBox
                 name: dif_pars_a1_2
                 optionName: dif_pars
@@ -666,9 +571,7 @@ children:
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: (itemtype:Rasch || itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || itemtype:ideal || (itemtype:ghcm && !restrict_hcm) || (itemtype:ghcm && restrict_hcm) || (itemtype:3PL
-                && asymptote_lower) || (itemtype:3PL && asymptote_upper) || (itemtype:ggum && !restrict_gum) || (itemtype:ggum && restrict_gum) || (itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT
-                && restrict_rsm))
+              contentLink: (itemtype:Rasch || itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || itemtype:ideal || (itemtype:ghcm && !restrict_hcm) || (itemtype:ghcm && restrict_hcm) || (itemtype:3PL && asymptote_lower) || (itemtype:3PL && asymptote_upper) || (itemtype:ggum && !restrict_gum) || (itemtype:ggum && restrict_gum) || (itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && restrict_rsm))
               children:
               - type: CheckBox
                 name: dif_pars_d
@@ -709,16 +612,14 @@ children:
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: ((itemtype:graded && !restrict_grsm) || (itemtype:gpcmIRT && restrict_pcm) || (itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) || itemtype:nominal || ((use_nested && (itemtype:2PL
-                || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2)))
+              contentLink: ((itemtype:graded && !restrict_grsm) || (itemtype:gpcmIRT && restrict_pcm) || (itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) || itemtype:nominal || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2)))
               children:
               - type: CheckBox
                 name: dif_pars_d1
                 optionName: dif_pars
                 optionPart: d1
                 label: d<sub>1</sub>
-                contentLink: ((itemtype:graded && !restrict_grsm) || (itemtype:gpcmIRT && restrict_pcm) || ((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && parameterization_slopeint) || itemtype:nominal
-                  || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2)))
+                contentLink: ((itemtype:graded && !restrict_grsm) || (itemtype:gpcmIRT && restrict_pcm) || ((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && parameterization_slopeint) || itemtype:nominal || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2)))
               - type: CheckBox
                 name: dif_pars_d1_2
                 optionName: dif_pars
@@ -730,8 +631,7 @@ children:
                 optionName: dif_pars
                 optionPart: d2
                 label: d<sub>2</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) &&
-                  !(dif_ncat:2)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3)))
               - type: CheckBox
                 name: dif_pars_d2_2
                 optionName: dif_pars
@@ -743,9 +643,7 @@ children:
                 optionName: dif_pars
                 optionPart: d3
                 label: d<sub>3</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3)) || (((itemtype:gpcmIRT && !restrict_rsm
-                  && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3)) || ((use_nested && (itemtype:2PL || itemtype:3PL ||
-                  itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)))
               - type: CheckBox
                 name: dif_pars_d3_2
                 optionName: dif_pars
@@ -757,9 +655,7 @@ children:
                 optionName: dif_pars
                 optionPart: d4
                 label: d<sub>4</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) || (((itemtype:gpcmIRT
-                  && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) || ((use_nested
-                  && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)))
               - type: CheckBox
                 name: dif_pars_d4_2
                 optionName: dif_pars
@@ -771,10 +667,7 @@ children:
                 optionName: dif_pars
                 optionPart: d5
                 label: d<sub>5</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4
-                  || dif_ncat:5)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) && parameterization_slopeint) || (itemtype:nominal
-                  && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5
-                  || dif_ncat:6)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
               - type: CheckBox
                 name: dif_pars_d5_2
                 optionName: dif_pars
@@ -784,20 +677,14 @@ children:
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3
-                || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || (itemtype:nominal
-                && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 ||
-                dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
+              contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
               children:
               - type: CheckBox
                 name: dif_pars_d6
                 optionName: dif_pars
                 optionPart: d6
                 label: d<sub>6</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) && parameterization_slopeint)
-                  || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
               - type: CheckBox
                 name: dif_pars_d6_2
                 optionName: dif_pars
@@ -809,10 +696,7 @@ children:
                 optionName: dif_pars
                 optionPart: d7
                 label: d<sub>7</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2
-                  || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5
-                  || dif_ncat:6 || dif_ncat:7)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((use_nested
-                  && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
               - type: CheckBox
                 name: dif_pars_d7_2
                 optionName: dif_pars
@@ -824,11 +708,7 @@ children:
                 optionName: dif_pars
                 optionPart: d8
                 label: d<sub>8</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((itemtype:gpcmIRT && restrict_pcm)
-                  && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 ||
-                  dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7
-                  || dif_ncat:8 || dif_ncat:9)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
               - type: CheckBox
                 name: dif_pars_d8_2
                 optionName: dif_pars
@@ -840,18 +720,13 @@ children:
                 optionName: dif_pars
                 optionPart: d9
                 label: d<sub>9</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((itemtype:gpcmIRT
-                  && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm)
-                  && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 ||
-                  dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9 || dif_ncat:10)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9 || dif_ncat:10)))
               - type: CheckBox
                 name: dif_pars_d9_2
                 optionName: dif_pars
                 optionPart: d9
                 label: b<sub>9</sub>
-                contentLink: (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) &&
-                  parameterization_discdiff)
+                contentLink: (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) && parameterization_discdiff)
             - type: LayoutBox
               style: inline
               margin: none
@@ -880,42 +755,36 @@ children:
                 optionName: dif_pars
                 optionPart: ak4
                 label: ak<sub>4</sub>
-                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5)))
+                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)))
               - type: CheckBox
                 name: dif_pars_ak5
                 optionName: dif_pars
                 optionPart: ak5
                 label: ak<sub>5</sub>
-                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2
-                  || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
+                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) &&
-                !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
+              contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
               children:
               - type: CheckBox
                 name: dif_pars_ak6
                 optionName: dif_pars
                 optionPart: ak6
                 label: ak<sub>6</sub>
-                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL))
-                  && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
+                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
               - type: CheckBox
                 name: dif_pars_ak7
                 optionName: dif_pars
                 optionPart: ak7
                 label: ak<sub>7</sub>
-                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((use_nested && (itemtype:2PL || itemtype:3PL ||
-                  itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
+                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
               - type: CheckBox
                 name: dif_pars_ak8
                 optionName: dif_pars
                 optionPart: ak8
                 label: ak<sub>8</sub>
-                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((use_nested && (itemtype:2PL || itemtype:3PL
-                  || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
+                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
             - type: LayoutBox
               style: inline
               margin: none
@@ -950,42 +819,36 @@ children:
                 optionName: dif_pars
                 optionPart: t5
                 label: t<sub>5</sub>
-                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4
-                  || dif_ncat:5)))
+                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)))
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3
-                || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
+              contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
               children:
               - type: CheckBox
                 name: dif_pars_t6
                 optionName: dif_pars
                 optionPart: t6
                 label: t<sub>6</sub>
-                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
+                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
               - type: CheckBox
                 name: dif_pars_t7
                 optionName: dif_pars
                 optionPart: t7
                 label: t<sub>7</sub>
-                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2
-                  || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
+                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
               - type: CheckBox
                 name: dif_pars_t8
                 optionName: dif_pars
                 optionPart: t8
                 label: t<sub>8</sub>
-                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((itemtype:ggum && restrict_gum)
-                  && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
+                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
               - type: CheckBox
                 name: dif_pars_t9
                 optionName: dif_pars
                 optionPart: t9
                 label: t<sub>9</sub>
-                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((itemtype:ggum &&
-                  restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
+                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
             - type: LayoutBox
               style: inline
               margin: none
@@ -1096,61 +959,50 @@ children:
                 optionName: dif_pars
                 optionPart: log_rho5
                 label: ln ρ<sub>5</sub>
-                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4
-                  || dif_ncat:5)))
+                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)))
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3
-                || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
+              contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
               children:
               - type: CheckBox
                 name: dif_pars_log_rho6
                 optionName: dif_pars
                 optionPart: log_rho6
                 label: ln ρ<sub>6</sub>
-                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
+                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
               - type: CheckBox
                 name: dif_pars_log_rho7
                 optionName: dif_pars
                 optionPart: log_rho7
                 label: ln ρ<sub>7</sub>
-                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2
-                  || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
+                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
               - type: CheckBox
                 name: dif_pars_log_rho8
                 optionName: dif_pars
                 optionPart: log_rho8
                 label: ln ρ<sub>8</sub>
-                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((itemtype:ghcm && restrict_hcm)
-                  && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
+                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
               - type: CheckBox
                 name: dif_pars_log_rho9
                 optionName: dif_pars
                 optionPart: log_rho9
                 label: ln ρ<sub>9</sub>
-                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((itemtype:ghcm &&
-                  restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
+                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
           - type: Label
             label: Parameters to anchor
-          - type: Label
-            label: ''
-            margin: none
             children:
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: (itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || (itemtype:graded && !restrict_grsm) || (itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && !restrict_rsm
-                && !restrict_pcm) || itemtype:nominal || (itemtype:ghcm && !restrict_hcm) || itemtype:ideal || (itemtype:ggum && !restrict_gum) || itemtype:ULL)
+              contentLink: (itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || (itemtype:graded && !restrict_grsm) || (itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) || itemtype:nominal || (itemtype:ghcm && !restrict_hcm) || itemtype:ideal || (itemtype:ggum && !restrict_gum) || itemtype:ULL)
               children:
               - type: CheckBox
                 name: dif_anchor_pars_a1
                 optionName: dif_anchor_pars
                 optionPart: a1
                 label: a
-                contentLink: (itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || (itemtype:graded && !restrict_grsm) || (itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && !restrict_rsm
-                  && !restrict_pcm) || itemtype:nominal || (itemtype:ghcm && !restrict_hcm))
+                contentLink: (itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || (itemtype:graded && !restrict_grsm) || (itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) || itemtype:nominal || (itemtype:ghcm && !restrict_hcm))
               - type: CheckBox
                 name: dif_anchor_pars_a1_2
                 optionName: dif_anchor_pars
@@ -1166,9 +1018,7 @@ children:
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: (itemtype:Rasch || itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || itemtype:ideal || (itemtype:ghcm && !restrict_hcm) || (itemtype:ghcm && restrict_hcm) || (itemtype:3PL
-                && asymptote_lower) || (itemtype:3PL && asymptote_upper) || (itemtype:ggum && !restrict_gum) || (itemtype:ggum && restrict_gum) || (itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT
-                && restrict_rsm))
+              contentLink: (itemtype:Rasch || itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || itemtype:ideal || (itemtype:ghcm && !restrict_hcm) || (itemtype:ghcm && restrict_hcm) || (itemtype:3PL && asymptote_lower) || (itemtype:3PL && asymptote_upper) || (itemtype:ggum && !restrict_gum) || (itemtype:ggum && restrict_gum) || (itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && restrict_rsm))
               children:
               - type: CheckBox
                 name: dif_anchor_pars_d
@@ -1209,16 +1059,14 @@ children:
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: ((itemtype:graded && !restrict_grsm) || (itemtype:gpcmIRT && restrict_pcm) || (itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) || itemtype:nominal || ((use_nested && (itemtype:2PL
-                || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2)))
+              contentLink: ((itemtype:graded && !restrict_grsm) || (itemtype:gpcmIRT && restrict_pcm) || (itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) || itemtype:nominal || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2)))
               children:
               - type: CheckBox
                 name: dif_anchor_pars_d1
                 optionName: dif_anchor_pars
                 optionPart: d1
                 label: d<sub>1</sub>
-                contentLink: ((itemtype:graded && !restrict_grsm) || (itemtype:gpcmIRT && restrict_pcm) || ((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && parameterization_slopeint) || itemtype:nominal
-                  || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2)))
+                contentLink: ((itemtype:graded && !restrict_grsm) || (itemtype:gpcmIRT && restrict_pcm) || ((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && parameterization_slopeint) || itemtype:nominal || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2)))
               - type: CheckBox
                 name: dif_anchor_pars_d1_2
                 optionName: dif_anchor_pars
@@ -1230,8 +1078,7 @@ children:
                 optionName: dif_anchor_pars
                 optionPart: d2
                 label: d<sub>2</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) &&
-                  !(dif_ncat:2)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3)))
               - type: CheckBox
                 name: dif_anchor_pars_d2_2
                 optionName: dif_anchor_pars
@@ -1243,9 +1090,7 @@ children:
                 optionName: dif_anchor_pars
                 optionPart: d3
                 label: d<sub>3</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3)) || (((itemtype:gpcmIRT && !restrict_rsm
-                  && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3)) || ((use_nested && (itemtype:2PL || itemtype:3PL ||
-                  itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)))
               - type: CheckBox
                 name: dif_anchor_pars_d3_2
                 optionName: dif_anchor_pars
@@ -1257,9 +1102,7 @@ children:
                 optionName: dif_anchor_pars
                 optionPart: d4
                 label: d<sub>4</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) || (((itemtype:gpcmIRT
-                  && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) || ((use_nested
-                  && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)))
               - type: CheckBox
                 name: dif_anchor_pars_d4_2
                 optionName: dif_anchor_pars
@@ -1271,10 +1114,7 @@ children:
                 optionName: dif_anchor_pars
                 optionPart: d5
                 label: d<sub>5</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4
-                  || dif_ncat:5)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) && parameterization_slopeint) || (itemtype:nominal
-                  && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5
-                  || dif_ncat:6)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
               - type: CheckBox
                 name: dif_anchor_pars_d5_2
                 optionName: dif_anchor_pars
@@ -1284,20 +1124,14 @@ children:
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3
-                || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || (itemtype:nominal
-                && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 ||
-                dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
+              contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
               children:
               - type: CheckBox
                 name: dif_anchor_pars_d6
                 optionName: dif_anchor_pars
                 optionPart: d6
                 label: d<sub>6</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) && parameterization_slopeint)
-                  || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
               - type: CheckBox
                 name: dif_anchor_pars_d6_2
                 optionName: dif_anchor_pars
@@ -1309,10 +1143,7 @@ children:
                 optionName: dif_anchor_pars
                 optionPart: d7
                 label: d<sub>7</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2
-                  || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5
-                  || dif_ncat:6 || dif_ncat:7)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((use_nested
-                  && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
               - type: CheckBox
                 name: dif_anchor_pars_d7_2
                 optionName: dif_anchor_pars
@@ -1324,11 +1155,7 @@ children:
                 optionName: dif_anchor_pars
                 optionPart: d8
                 label: d<sub>8</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((itemtype:gpcmIRT && restrict_pcm)
-                  && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 ||
-                  dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7
-                  || dif_ncat:8 || dif_ncat:9)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
               - type: CheckBox
                 name: dif_anchor_pars_d8_2
                 optionName: dif_anchor_pars
@@ -1340,18 +1167,13 @@ children:
                 optionName: dif_anchor_pars
                 optionPart: d9
                 label: d<sub>9</sub>
-                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((itemtype:gpcmIRT
-                  && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm)
-                  && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 ||
-                  dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9 || dif_ncat:10)))
+                contentLink: (((itemtype:graded && !restrict_grsm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((itemtype:gpcmIRT && restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) && parameterization_slopeint) || (itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9 || dif_ncat:10)))
               - type: CheckBox
                 name: dif_anchor_pars_d9_2
                 optionName: dif_anchor_pars
                 optionPart: d9
                 label: b<sub>9</sub>
-                contentLink: (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) &&
-                  parameterization_discdiff)
+                contentLink: (((itemtype:gpcmIRT && !restrict_rsm && !restrict_pcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) && parameterization_discdiff)
             - type: LayoutBox
               style: inline
               margin: none
@@ -1380,42 +1202,36 @@ children:
                 optionName: dif_anchor_pars
                 optionPart: ak4
                 label: ak<sub>4</sub>
-                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5)))
+                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)))
               - type: CheckBox
                 name: dif_anchor_pars_ak5
                 optionName: dif_anchor_pars
                 optionPart: ak5
                 label: ak<sub>5</sub>
-                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2
-                  || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
+                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) &&
-                !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
+              contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
               children:
               - type: CheckBox
                 name: dif_anchor_pars_ak6
                 optionName: dif_anchor_pars
                 optionPart: ak6
                 label: ak<sub>6</sub>
-                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL))
-                  && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
+                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
               - type: CheckBox
                 name: dif_anchor_pars_ak7
                 optionName: dif_anchor_pars
                 optionPart: ak7
                 label: ak<sub>7</sub>
-                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((use_nested && (itemtype:2PL || itemtype:3PL ||
-                  itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
+                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
               - type: CheckBox
                 name: dif_anchor_pars_ak8
                 optionName: dif_anchor_pars
                 optionPart: ak8
                 label: ak<sub>8</sub>
-                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((use_nested && (itemtype:2PL || itemtype:3PL
-                  || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
+                contentLink: ((itemtype:nominal && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
             - type: LayoutBox
               style: inline
               margin: none
@@ -1450,42 +1266,36 @@ children:
                 optionName: dif_anchor_pars
                 optionPart: t5
                 label: t<sub>5</sub>
-                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4
-                  || dif_ncat:5)))
+                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)))
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3
-                || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
+              contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
               children:
               - type: CheckBox
                 name: dif_anchor_pars_t6
                 optionName: dif_anchor_pars
                 optionPart: t6
                 label: t<sub>6</sub>
-                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
+                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
               - type: CheckBox
                 name: dif_anchor_pars_t7
                 optionName: dif_anchor_pars
                 optionPart: t7
                 label: t<sub>7</sub>
-                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2
-                  || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
+                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
               - type: CheckBox
                 name: dif_anchor_pars_t8
                 optionName: dif_anchor_pars
                 optionPart: t8
                 label: t<sub>8</sub>
-                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((itemtype:ggum && restrict_gum)
-                  && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
+                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
               - type: CheckBox
                 name: dif_anchor_pars_t9
                 optionName: dif_anchor_pars
                 optionPart: t9
                 label: t<sub>9</sub>
-                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((itemtype:ggum &&
-                  restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
+                contentLink: (((itemtype:ggum && !restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((itemtype:ggum && restrict_gum) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
             - type: LayoutBox
               style: inline
               margin: none
@@ -1596,42 +1406,36 @@ children:
                 optionName: dif_anchor_pars
                 optionPart: log_rho5
                 label: ln ρ<sub>5</sub>
-                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4
-                  || dif_ncat:5)))
+                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5)))
             - type: LayoutBox
               style: inline
               margin: none
-              contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3
-                || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
+              contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
               children:
               - type: CheckBox
                 name: dif_anchor_pars_log_rho6
                 optionName: dif_anchor_pars
                 optionPart: log_rho6
                 label: ln ρ<sub>6</sub>
-                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3
-                  || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
+                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6)))
               - type: CheckBox
                 name: dif_anchor_pars_log_rho7
                 optionName: dif_anchor_pars
                 optionPart: log_rho7
                 label: ln ρ<sub>7</sub>
-                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2
-                  || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
+                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7)))
               - type: CheckBox
                 name: dif_anchor_pars_log_rho8
                 optionName: dif_anchor_pars
                 optionPart: log_rho8
                 label: ln ρ<sub>8</sub>
-                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((itemtype:ghcm && restrict_hcm)
-                  && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
+                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8)))
               - type: CheckBox
                 name: dif_anchor_pars_log_rho9
                 optionName: dif_anchor_pars
                 optionPart: log_rho9
                 label: ln ρ<sub>9</sub>
-                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((itemtype:ghcm &&
-                  restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
+                contentLink: (((itemtype:ghcm && !restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)) || ((itemtype:ghcm && restrict_hcm) && !(dif_ncat:2 || dif_ncat:3 || dif_ncat:4 || dif_ncat:5 || dif_ncat:6 || dif_ncat:7 || dif_ncat:8 || dif_ncat:9)))
     - type: CollapseBox
       label: Effect Size
       collapsed: true
@@ -1641,8 +1445,10 @@ children:
         style: inline
         margin: large
         name: effectColumns
+        stretchFactor: 1
         children:
         - type: LayoutBox
+          stretchFactor: 1
           children:
           - type: Label
             label: Item Difference
@@ -1663,7 +1469,7 @@ children:
               name: es_dif
               enable: (dif_two)
           - type: Label
-            label: Differential step functioning
+            label: Differential Category Functioning
             children:
             - type: CheckBox
               name: es_cats
@@ -1672,6 +1478,7 @@ children:
               name: es_rmsd
               enable: (itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL || use_nested)
         - type: LayoutBox
+          stretchFactor: 1
           children:
           - type: Label
             label: Direction
@@ -1819,8 +1626,7 @@ children:
               enable: ((!itemtype:nominal) && !(use_fixed && fixed_mode_calibrated))
             - type: CheckBox
               name: test_fit_plot
-              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed
-                && fixed_mode_calibrated))
+              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
       - type: Label
         label: Relative Fit Indices
         children:
@@ -1874,8 +1680,7 @@ children:
               type: CheckBox
               optionName: itemfit
               optionPart: S_X2
-              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed
-                && fixed_mode_calibrated))
+              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
             - name: itemfit_Zh
               enable: (!(use_fixed && fixed_mode_calibrated))
               type: CheckBox
@@ -1892,14 +1697,12 @@ children:
               type: CheckBox
               optionName: itemfit
               optionPart: infit
-              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed
-                && fixed_mode_calibrated))
+              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
             - name: itemfit_z_infit
               type: CheckBox
               optionName: itemfit
               optionPart: z_infit
-              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed
-                && fixed_mode_calibrated))
+              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
           name: itemfit
           style: list
         - type: Label
@@ -1945,9 +1748,11 @@ children:
   - type: LayoutBox
     style: inline
     margin: large
+    stretchFactor: 1
     children:
     - type: Label
       label: Local Dependence Test
+      stretchFactor: 1
       children:
       - type: CheckBox
         name: ld_chisq
@@ -1960,6 +1765,7 @@ children:
         enable: ((ld_chisq || ld_g2) && !(use_fixed && fixed_mode_calibrated))
     - type: Label
       label: Residual Correlations
+      stretchFactor: 1
       children:
       - type: RadioButton
         name: ld_corr_cramer
@@ -2024,6 +1830,7 @@ children:
   - type: LayoutBox
     style: inline
     margin: normal
+    stretchFactor: 1
     children:
     - type: LayoutBox
       name: facetLeft
@@ -2033,6 +1840,8 @@ children:
         name: facet_items
         events:
           change: ./irtdif.events::onChange_facet_items
+      - type: CheckBox
+        name: facet_cats
     - type: LayoutBox
       name: facetRight
       stretchFactor: 1
@@ -2040,24 +1849,7 @@ children:
       - type: CheckBox
         name: item_label
   - type: CheckBox
-    name: facet_cats
-  - type: CheckBox
     name: facet_groups
-  - type: CheckBox
-    name: plot_items_set
-    contentLink: (plot_items_set && !plot_items_set)
-  - type: CheckBox
-    name: occ
-    contentLink: (plot_items_set && !plot_items_set)
-  - type: CheckBox
-    name: scc
-    contentLink: (plot_items_set && !plot_items_set)
-  - type: CheckBox
-    name: scc_facet
-    contentLink: (plot_items_set && !plot_items_set)
-  - type: CheckBox
-    name: pid
-    contentLink: (plot_items_set && !plot_items_set)
 - type: CollapseBox
   label: Item and Test Information
   collapsed: true
@@ -2067,9 +1859,11 @@ children:
     style: inline
     margin: large
     name: infoColumns
+    stretchFactor: 1
     children:
     - type: Label
       label: Item Information
+      stretchFactor: 1
       children:
       - type: CheckBox
         name: iic
@@ -2079,6 +1873,7 @@ children:
           enable: (iic && (itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL || (use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL))))
     - type: Label
       label: Test Information
+      stretchFactor: 1
       children:
       - type: CheckBox
         name: tic
@@ -2103,36 +1898,41 @@ children:
             format: number
             width: small
             enable: (areainfo && !itemtype:ULL)
-      - type: CollapseBox
-        label: Additional plots
-        collapsed: true
-        name: extra_info_box
+  - type: Label
+    label: ''
+    stretchFactor: 1
+    margin: none
+    children:
+    - type: CollapseBox
+      label: Additional Plots
+      collapsed: true
+      name: extra_info_box
+      children:
+      - type: CheckBox
+        name: rxx
+      - type: CheckBox
+        name: distractor_info
+        enable: (use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL))
+      - type: CheckBox
+        name: info_loss
+        events:
+          change: ./irtdif.events::onChange_info_loss
+      - type: Supplier
+        name: lossItemSupplier
+        label: Selected items
+        format: variable
+        persistentItems: false
+        stretchFactor: 1
+        events:
+          change: ./irtdif.events::onChange_lossItemSupplier
+          update: ./irtdif.events::onUpdate_lossItemSupplier
         children:
-        - type: CheckBox
-          name: rxx
-        - type: CheckBox
-          name: distractor_info
-          enable: (use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL))
-        - type: CheckBox
-          name: info_loss
-          events:
-            change: ./irtdif.events::onChange_info_loss
-        - type: Supplier
-          name: lossItemSupplier
-          label: Selected items
-          format: variable
-          persistentItems: false
-          stretchFactor: 1
-          events:
-            change: ./irtdif.events::onChange_lossItemSupplier
-            update: ./irtdif.events::onUpdate_lossItemSupplier
+        - type: TargetLayoutBox
+          label: Items to remove
           children:
-          - type: TargetLayoutBox
-            label: Items to remove
-            children:
-            - type: VariablesListBox
-              name: loss_items
-              isTarget: true
+          - type: VariablesListBox
+            name: loss_items
+            isTarget: true
 - type: CollapseBox
   label: Item and Scale Analysis
   collapsed: true
@@ -2142,9 +1942,11 @@ children:
     style: inline
     margin: large
     name: analysisColumns
+    stretchFactor: 1
     children:
     - type: Label
       label: Additional Item Parameters
+      stretchFactor: 1
       children:
       - type: CheckBox
         name: std_loadings
@@ -2163,6 +1965,7 @@ children:
         enable: (use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL))
     - type: Label
       label: Scale Diagnostic Plots
+      stretchFactor: 1
       children:
       - type: CheckBox
         name: ab_scatter
@@ -2173,12 +1976,6 @@ children:
       - type: CheckBox
         name: guttman
         enable: (itemtype:Rasch || itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal)
-        children:
-        - type: ComboBox
-          name: guttman_palette
-          events:
-            change: ./irtdif.events::onChange_guttman_palette
-          enable: (guttman && (itemtype:Rasch || itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal))
       - type: CheckBox
         name: modal_plot
         enable: (itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL || (use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)))
@@ -2257,12 +2054,19 @@ children:
         name: lt_delta_based
         enable: (lt_means || lt_vars)
       - type: Label
-        label: Borderline examinees
+        label: Borderline Examinees
         children:
-        - type: TextBox
-          name: bl_cutoff
-          format: string
-          width: small
+        - type: CheckBox
+          name: bl_cutoff_on
+          style: inline
+          verticalAlignment: center
+          children:
+          - type: TextBox
+            name: bl_cutoff
+            label: ''
+            format: number
+            width: small
+            enable: (bl_cutoff_on)
         - type: Output
           name: borderline_flag
     - type: CollapseBox
@@ -2355,8 +2159,6 @@ children:
                 - numeric
                 - factor
                 - id
-                events:
-                  change: ./irtdif.events::onChange_examinee_id
           - type: TextBox
             name: examinee_value
             format: string
@@ -2364,24 +2166,29 @@ children:
           - type: LayoutBox
             style: inline
             margin: normal
+            stretchFactor: 1
             children:
             - type: LayoutBox
               name: prfLeft
               stretchFactor: 1
               children:
-              - type: CheckBox
-                name: prf_on
+              - type: Label
+                label: Person Response Function
                 children:
                 - type: CheckBox
-                  name: prf_bands
-                  enable: (prf_on)
-                  label: Confidence envelope
+                  name: prf_on
+                  label: Plot
+                  children:
+                  - type: CheckBox
+                    name: prf_bands
+                    enable: (prf_on)
+                    label: Confidence envelope
             - type: LayoutBox
               name: guessRight
               stretchFactor: 1
               children:
               - type: Label
-                label: Advantage due to guessing
+                label: Advantage due to Guessing
                 children:
                 - type: CheckBox
                   name: guess_adv
@@ -2390,11 +2197,6 @@ children:
                 - type: Output
                   name: guess_scores
                   enable: (((itemtype:3PL && asymptote_lower) || itemtype:4PL) && !(use_fixed && fixed_mode_calibrated))
-          - type: LayoutBox
-            contentLink: (plot_items_set && !plot_items_set)
-            children:
-            - type: ComboBox
-              name: guess_mode
     - type: CollapseBox
       label: Aberrant Responses
       collapsed: true
@@ -2408,9 +2210,6 @@ children:
         name: flag_stat
       - type: Label
         label: Flagging rule
-      - type: Label
-        label: ''
-        margin: none
         children:
         - type: RadioButton
           name: flag_rule_bootstrap
@@ -2499,10 +2298,3 @@ children:
         enable: (!(use_fixed && fixed_mode_calibrated))
         events:
           change: ./irtdif.events::onChange_nn_itemtype
-    - type: LayoutBox
-      contentLink: (itemtype:never_shown)
-      children:
-      - type: ComboBox
-        name: altasymptote
-      - type: ComboBox
-        name: nn_asymptote

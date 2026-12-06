@@ -7,924 +7,732 @@ events:
   updated: ./irtcal.events::onUpdate_view
   remoteDataChanged: ./irtcal.events::onRemoteDataChanged
 children:
-  - type: VariableSupplier
-    persistentItems: false
-    stretchFactor: 1
-    label: Data
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  label: Data
+  children:
+  - type: TargetLayoutBox
+    label: Items
     children:
-      - type: TargetLayoutBox
-        label: Items
-        children:
-          - type: VariablesListBox
-            name: items
-            isTarget: true
-            events:
-              change: ./irtcal.events::onChange_items
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+      events:
+        change: ./irtcal.events::onChange_items
+- type: LayoutBox
+  children:
+  - type: ComboBox
+    name: itemtype
+    events:
+      change: ./irtcal.events::onChange_itemtype
+- type: CollapseBox
+  label: Single-Stage Design
+  collapsed: false
+  margin: large
+  children:
   - type: LayoutBox
-    children:
-      - type: ComboBox
-        name: itemtype
-        events:
-          change: ./irtcal.events::onChange_itemtype
-  - type: CollapseBox
-    label: Model options
-    collapsed: true
+    style: inline
     margin: large
+    stretchFactor: 1
     children:
-      - type: Label
-        label: ''
-        stretchFactor: 1
+    - type: Label
+      label: Reference Population
+      stretchFactor: 1
+      children:
+      - type: ComboBox
+        name: cal_ref
+      - type: TextBox
+        name: cal_mean
+        format: number
+        width: normal
+      - type: TextBox
+        name: cal_sd
+        format: number
+        width: normal
+    - type: Label
+      label: Criteria of the Design
+      stretchFactor: 1
+      children:
+      - type: CheckBox
+        name: cal_crit_d
+      - type: CheckBox
+        name: cal_crit_a
+  - type: Label
+    label: Abilities of the Design
+    children:
+    - type: CheckBox
+      name: cal_range
+      children:
+      - type: LayoutBox
+        style: inline
         margin: none
         children:
-          - type: CollapseBox
-            label: Restrictive Model Versions
-            collapsed: true
-            name: restrict_box
-            children:
-              - type: CheckBox
-                name: restrict_grsm
-                events:
-                  change: ./irtcal.events::onChange_restrict_grsm
-              - type: CheckBox
-                name: restrict_rsm
-                events:
-                  change: ./irtcal.events::onChange_restrict_rsm
-              - type: CheckBox
-                name: restrict_pcm
-                events:
-                  change: ./irtcal.events::onChange_restrict_pcm
-              - type: CheckBox
-                name: restrict_gum
-                events:
-                  change: ./irtcal.events::onChange_restrict_gum
-              - type: CheckBox
-                name: restrict_hcm
-                events:
-                  change: ./irtcal.events::onChange_restrict_hcm
-          - type: CollapseBox
-            label: Latent Trait Distribution
-            collapsed: true
-            name: latent_box
-            children:
-              - type: Label
-                label: Latent means and variances
-              - type: Label
-                label: ''
-                margin: none
-                children:
-                  - type: RadioButton
-                    name: latent_pars_free
-                    optionName: latent_pars
-                    optionPart: free
-                    label: Estimated freely
-                    enable: >-
-                      (!use_theta && !itemtype:ULL && ((use_fixed &&
-                      fixed_mode_precal) || itemtype:Rasch || (itemtype:gpcmIRT
-                      && (restrict_rsm || restrict_pcm)) || (itemtype:ggum &&
-                      restrict_gum) || (itemtype:ghcm && restrict_hcm)))
-                  - type: RadioButton
-                    name: latent_pars_fixed
-                    optionName: latent_pars
-                    optionPart: fixed
-                    label: 'Fixed to:'
-                    enable: (!use_theta && !itemtype:ULL)
-                    children:
-                      - type: LayoutBox
-                        style: inline
-                        margin: none
-                        children:
-                          - type: TextBox
-                            name: latent_mean
-                            format: string
-                            width: normal
-                            enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
-                          - type: TextBox
-                            name: latent_var
-                            format: string
-                            width: normal
-                            enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
-              - type: Label
-                label: Latent distribution density
-              - type: Label
-                label: ''
-                margin: none
-                children:
-                  - type: RadioButton
-                    name: dentype_Gaussian
-                    optionName: dentype
-                    optionPart: Gaussian
-                    enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
-                    label: Gaussian
-                  - type: RadioButton
-                    name: dentype_EH
-                    optionName: dentype
-                    optionPart: EH
-                    enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
-                    label: Empirical histograms
-                  - type: RadioButton
-                    name: dentype_EHW
-                    optionName: dentype
-                    optionPart: EHW
-                    enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
-                    label: Woods' empirical histograms
-                  - type: RadioButton
-                    name: dentype_Davidian
-                    optionName: dentype
-                    optionPart: Davidian
-                    enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
-                    label: Davidian-
-                    style: inline
-                    verticalAlignment: center
-                    children:
-                      - type: TextBox
-                        name: davidian
-                        label: ''
-                        format: number
-                        width: small
-                        enable: >-
-                          ((dentype_Davidian && !itemtype:ULL) && !(use_fixed &&
-                          fixed_mode_calibrated))
-              - type: Label
-                label: 'Latent trait range:'
-              - type: Label
-                label: ''
-                margin: none
-                children:
-                  - type: RadioButton
-                    name: plot_range_auto
-                    optionName: plot_range
-                    optionPart: auto
-                    label: Automatic
-                  - type: RadioButton
-                    name: plot_range_fixed
-                    optionName: plot_range
-                    optionPart: fixed
-                    label: From
-                    style: inline
-                    verticalAlignment: center
-                    children:
-                      - type: LayoutBox
-                        style: inline
-                        margin: none
-                        children:
-                          - type: TextBox
-                            name: plot_theta_l
-                            format: number
-                            width: small
-                            enable: (plot_range:fixed)
-                            label: ''
-                          - type: TextBox
-                            name: plot_theta_u
-                            format: number
-                            width: small
-                            enable: (plot_range:fixed)
-                            label: to
-              - type: CheckBox
-                name: emp_range
-                enable: (!(use_fixed && fixed_mode_calibrated))
-                children:
-                  - type: RadioButton
-                    name: emp_method_total
-                    optionName: emp_method
-                    optionPart: total
-                    label: Based on total score extrapolation with clipping of
-                    style: inline
-                    verticalAlignment: center
-                    enable: >-
-                      (emp_range && (!itemtype:nominal && !itemtype:ideal &&
-                      !itemtype:ggum && !itemtype:ghcm) && !(use_fixed &&
-                      fixed_mode_calibrated))
-                    children:
-                      - type: TextBox
-                        name: emp_clip
-                        label: ''
-                        format: number
-                        width: normal
-                        enable: >-
-                          (emp_range && emp_method_total && (!itemtype:nominal
-                          && !itemtype:ideal && !itemtype:ggum &&
-                          !itemtype:ghcm) && !(use_fixed &&
-                          fixed_mode_calibrated))
-                  - type: RadioButton
-                    name: emp_method_eap
-                    optionName: emp_method
-                    optionPart: eap
-                    label: Based on EAP scores
-                    enable: (emp_range && !(use_fixed && fixed_mode_calibrated))
-          - type: CollapseBox
-            label: Item Parameters
-            collapsed: true
-            name: pars_box
-            children:
-              - type: Label
-                label: Parameterization
-              - type: Label
-                label: ''
-                margin: none
-                children:
-                  - type: RadioButton
-                    name: parameterization_slopeint
-                    optionName: parameterization
-                    optionPart: slopeint
-                    enable: >-
-                      (!itemtype:ideal && !itemtype:ggum && !itemtype:ULL &&
-                      !(itemtype:graded && restrict_grsm) && !(itemtype:gpcmIRT
-                      && restrict_rsm))
-                    events:
-                      change: ./irtcal.events::onChange_parameterization
-                    label: Slope-intercept
-                  - type: RadioButton
-                    name: parameterization_discdiff
-                    optionName: parameterization
-                    optionPart: discdiff
-                    enable: >-
-                      (!itemtype:ideal && !itemtype:ggum && !itemtype:ULL &&
-                      !(itemtype:graded && restrict_grsm) && !(itemtype:gpcmIRT
-                      && restrict_rsm))
-                    events:
-                      change: ./irtcal.events::onChange_parameterization
-                    label: Discrimination-difficulty
-              - type: CheckBox
-                name: coef_ci
-                enable: (!(use_fixed && fixed_mode_calibrated))
-                events:
-                  change: ./irtcal.events::onChange_coef_ci
-              - type: CheckBox
-                name: coef_se
-                enable: (!(use_fixed && fixed_mode_calibrated))
-                events:
-                  change: ./irtcal.events::onChange_coef_se
-              - type: ComboBox
-                name: se_type
-                enable: >-
-                  (((coef_ci || coef_se) && !(use_fixed &&
-                  fixed_mode_calibrated)) || (use_fixed && fixed_mode_test))
-              - type: TextBox
-                name: ci_level
-                label: ''
-                suffix: '% confidence interval'
-                format: number
-                width: small
-              - type: Label
-                label: Asymptote
-              - type: Label
-                label: ''
-                margin: none
-                children:
-                  - type: RadioButton
-                    name: asymptote_lower
-                    optionName: asymptote
-                    optionPart: lower
-                    label: Lower
-                    enable: (itemtype:3PL)
-                    events:
-                      change: ./irtcal.events::onChange_asymptote
-                  - type: RadioButton
-                    name: asymptote_upper
-                    optionName: asymptote
-                    optionPart: upper
-                    label: Upper
-                    enable: (itemtype:3PL)
-                    events:
-                      change: ./irtcal.events::onChange_asymptote
-              - type: CheckBox
-                name: use_fixed
-                enable: >-
-                  (!((itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT &&
-                  (restrict_rsm || restrict_pcm)) || (itemtype:ggum &&
-                  restrict_gum) || (itemtype:ghcm && restrict_hcm)))
-                stretchFactor: 1
-                events:
-                  change: ./irtcal.events::onChange_use_fixed
-              - type: Label
-                label: 'Use as:'
-              - type: Label
-                label: ''
-                margin: none
-                children:
-                  - type: RadioButton
-                    name: fixed_mode_precal
-                    optionName: fixed_mode
-                    optionPart: precal
-                    label: Fixed parameters for estimation
-                    enable: (use_fixed)
-                    events:
-                      change: ./irtcal.events::onChange_fixed_mode
-                  - type: RadioButton
-                    name: fixed_mode_test
-                    optionName: fixed_mode
-                    optionPart: test
-                    label: Values for parameter testing
-                    enable: (use_fixed)
-                    events:
-                      change: ./irtcal.events::onChange_fixed_mode
-                  - type: RadioButton
-                    name: fixed_mode_calibrated
-                    optionName: fixed_mode
-                    optionPart: calibrated
-                    label: Calibrated item parameters
-                    enable: (use_fixed)
-                    events:
-                      change: ./irtcal.events::onChange_fixed_mode
-          - type: CollapseBox
-            label: Scoring
-            collapsed: true
-            name: key_box
-            children:
-              - type: CheckBox
-                name: use_nested
-                enable: (itemtype:2PL || itemtype:3PL || itemtype:4PL)
-                stretchFactor: 1
-                events:
-                  change: ./irtcal.events::onChange_use_nested
-              - type: ListBox
-                name: key_table
-                showColumnHeaders: true
-                fullRowSelect: true
-                height: auto
-                stretchFactor: 1
-                columns:
-                  - name: item
-                    label: Item
-                    selectable: false
-                    stretchFactor: 1
-                    template:
-                      type: Label
-                    headerAlign: left
-                  - name: key
-                    label: Correct answer
-                    selectable: false
-                    headerAlign: center
-                    stretchFactor: 1
-                    minWidth: 48
-                    maxWidth: 64
-                    template:
-                      type: TextBox
-                      format: string
-                      width: normal
-                      horizontalAlignment: center
-          - type: CollapseBox
-            label: Technical Specifications
-            collapsed: true
-            name: tech_box
-            children:
-              - type: Label
-                label: Model Estimation (mirt)
-                children:
-                  - type: ComboBox
-                    name: estimator
-                    enable: (!(use_fixed && fixed_mode_calibrated))
-                  - type: TextBox
-                    name: iter
-                    enable: (!(use_fixed && fixed_mode_calibrated))
-                    format: number
-                  - type: TextBox
-                    name: tol
-                    format: number
-                  - type: ComboBox
-                    name: optimizer
-                    enable: >-
-                      (estimator:EM || estimator:QMCEM || estimator:MCEM ||
-                      estimator:SEM || estimator:BL)
-                  - type: ComboBox
-                    name: accelerate
-                  - type: TextBox
-                    name: fit_bins
-                    format: number
-                    width: normal
-                  - type: TextBox
-                    name: seed
-                    format: number
-                  - type: TextBox
-                    name: plot_timer
-                    format: number
-                    suffix: seconds
-                    width: small
-                  - type: TextBox
-                    name: maxquad
-                    format: number
-                    width: normal
-              - type: Label
-                label: Design Optimization (not part of the model estimation)
-                children:
-                  - type: TextBox
-                    name: cal_tol
-                    format: number
-                    width: normal
-                  - type: TextBox
-                    name: cal_iter
-                    format: number
-                    width: normal
-  - type: CollapseBox
-    label: Single-stage Design
-    collapsed: false
-    margin: large
+        - type: TextBox
+          name: cal_rfrom
+          label: ''
+          width: normal
+          enable: (cal_range)
+          format: number
+        - type: Label
+          label: ' '
+        - type: Label
+          label: to
+        - type: TextBox
+          name: cal_rto
+          label: ''
+          width: normal
+          enable: (cal_range)
+          format: number
+        - type: Label
+          label: ' '
+        - type: Label
+          label: with a step of
+        - type: TextBox
+          name: cal_rstep
+          label: ''
+          width: normal
+          enable: (cal_range)
+          format: number
+    - type: CheckBox
+      name: cal_levels
+      children:
+      - type: ListBox
+        name: cal_lev
+        showColumnHeaders: false
+        fullRowSelect: true
+        height: auto
+        maxWidth: 170
+        addButton: Add level
+        enable: (cal_levels)
+        columns:
+        - name: level
+          label: Level
+          stretchFactor: 1
+          template:
+            type: TextBox
+            format: number
+            width: small
+  - type: Label
+    label: Sample Size
     children:
-      - type: LayoutBox
-        style: inline
-        margin: large
-        children:
-          - type: Label
-            label: Reference Population
-            children:
-              - type: ComboBox
-                name: cal_ref
-              - type: TextBox
-                name: cal_mean
-                format: number
-                width: normal
-              - type: TextBox
-                name: cal_sd
-                format: number
-                width: normal
-          - type: Label
-            label: Criteria of the Design
-            children:
-              - type: CheckBox
-                name: cal_crit_d
-              - type: CheckBox
-                name: cal_crit_a
-      - type: Label
-        label: Abilities of the Design
-        children:
-          - type: CheckBox
-            name: cal_range
-          - type: LayoutBox
-            style: inline
-            margin: none
-            children:
-              - type: TextBox
-                name: cal_rfrom
-                label: ''
-                width: normal
-                enable: (cal_range)
-                format: string
-              - type: Label
-                label: ' '
-              - type: Label
-                label: to
-              - type: TextBox
-                name: cal_rto
-                label: ''
-                width: normal
-                enable: (cal_range)
-                format: string
-              - type: Label
-                label: ' '
-              - type: Label
-                label: with a step of
-              - type: TextBox
-                name: cal_rstep
-                label: ''
-                width: normal
-                enable: (cal_range)
-                format: string
-          - type: CheckBox
-            name: cal_levels
-            events:
-              change: ./irtcal.events::onChange_cal_levels
-          - type: LayoutBox
-            style: inline
-            margin: none
-            children:
-              - type: TextBox
-                name: cal_lev1
-                label: ''
-                width: normal
-                enable: (cal_levels)
-                events:
-                  change: ./irtcal.events::onChange_cal_lev
-                format: string
-              - type: Label
-                label: ' '
-              - type: TextBox
-                name: cal_lev2
-                label: ''
-                width: normal
-                enable: (cal_levels)
-                events:
-                  change: ./irtcal.events::onChange_cal_lev
-                format: string
-              - type: Label
-                label: ' '
-              - type: TextBox
-                name: cal_lev3
-                label: ''
-                width: normal
-                enable: (cal_levels)
-                events:
-                  change: ./irtcal.events::onChange_cal_lev
-                format: string
-          - type: LayoutBox
-            style: inline
-            margin: none
-            name: cal_row2
-            children:
-              - type: TextBox
-                name: cal_lev4
-                label: ''
-                width: normal
-                enable: (cal_levels)
-                events:
-                  change: ./irtcal.events::onChange_cal_lev
-                format: string
-              - type: Label
-                label: ' '
-              - type: TextBox
-                name: cal_lev5
-                label: ''
-                width: normal
-                enable: (cal_levels)
-                events:
-                  change: ./irtcal.events::onChange_cal_lev
-                format: string
-              - type: Label
-                label: ' '
-              - type: TextBox
-                name: cal_lev6
-                label: ''
-                width: normal
-                enable: (cal_levels)
-                events:
-                  change: ./irtcal.events::onChange_cal_lev
-                format: string
-          - type: LayoutBox
-            style: inline
-            margin: none
-            name: cal_row3
-            children:
-              - type: TextBox
-                name: cal_lev7
-                label: ''
-                width: normal
-                enable: (cal_levels)
-                events:
-                  change: ./irtcal.events::onChange_cal_lev
-                format: string
-              - type: Label
-                label: ' '
-              - type: TextBox
-                name: cal_lev8
-                label: ''
-                width: normal
-                enable: (cal_levels)
-                events:
-                  change: ./irtcal.events::onChange_cal_lev
-                format: string
-              - type: Label
-                label: ' '
-              - type: TextBox
-                name: cal_lev9
-                label: ''
-                width: normal
-                enable: (cal_levels)
-                events:
-                  change: ./irtcal.events::onChange_cal_lev
-                format: string
-          - type: LayoutBox
-            style: inline
-            margin: none
-            name: cal_row4
-            children:
-              - type: TextBox
-                name: cal_lev10
-                label: ''
-                width: normal
-                enable: (cal_levels)
-                events:
-                  change: ./irtcal.events::onChange_cal_lev
-                format: string
-      - type: Label
-        label: Sample size
-        children:
-          - type: RadioButton
-            name: cal_mode_n
-            optionName: cal_mode
-            optionPart: 'n'
-            label: Number of examinees to recruit
-            enable: (!(cal_ms && cal_stage:first))
-            children:
-              - type: TextBox
-                name: cal_n
-                format: number
-                label: ''
-                enable: (cal_mode:n && !(cal_ms && cal_stage:first))
-                width: normal
-              - type: RadioButton
-                name: cal_n_for_single
-                optionName: cal_n_for
-                optionPart: single
-                label: in the single-stage design
-                enable: (cal_mode:n && cal_ms && !cal_stage:first)
-              - type: RadioButton
-                name: cal_n_for_multi
-                optionName: cal_n_for
-                optionPart: multi
-                label: in the multistage design
-                enable: (cal_mode:n && cal_ms && !cal_stage:first)
-          - type: RadioButton
-            name: cal_mode_target
-            optionName: cal_mode
-            optionPart: target
-            label: Required for target standard errors
-            enable: (!(cal_ms && cal_stage:first))
-            children:
-              - type: RadioButton
-                name: cal_rule_se
-                optionName: cal_rule
-                optionPart: se
-                label: Standard error
-                enable: (cal_mode:target && !(cal_ms && cal_stage:first))
-                children:
-                  - type: TextBox
-                    name: cal_target_a
-                    width: normal
-                    enable: >-
-                      (cal_mode:target && cal_rule:se && !(cal_ms &&
-                      cal_stage:first))
-                    format: string
-                  - type: TextBox
-                    name: cal_target_b
-                    width: normal
-                    enable: >-
-                      (cal_mode:target && cal_rule:se && !(cal_ms &&
-                      cal_stage:first))
-                    format: string
-              - type: RadioButton
-                name: cal_rule_rse
-                optionName: cal_rule
-                optionPart: rse
-                label: Relative standard error
-                enable: (cal_mode:target && !(cal_ms && cal_stage:first))
-                children:
-                  - type: TextBox
-                    name: cal_rtarget_a
-                    width: normal
-                    suffix: '%'
-                    enable: >-
-                      (cal_mode:target && cal_rule:rse && !(cal_ms &&
-                      cal_stage:first))
-                    format: string
-                  - type: TextBox
-                    name: cal_rtarget_b
-                    width: normal
-                    suffix: '%'
-                    enable: >-
-                      (cal_mode:target && cal_rule:rse && !(cal_ms &&
-                      cal_stage:first))
-                    format: string
-      - type: LayoutBox
-        style: inline
-        margin: large
-        children:
-          - type: Label
-            label: Tables
-            children:
-              - type: CheckBox
-                name: cal_items
-              - type: CheckBox
-                name: cal_se
-          - type: Label
-            label: Plots
-            children:
-              - type: CheckBox
-                name: cal_plot_w
-              - type: CheckBox
-                name: cal_plot_s
-      - type: Output
-        name: cal_group
-  - type: CollapseBox
-    label: Multistage Design
-    collapsed: true
-    margin: large
-    children:
-      - type: CheckBox
-        name: cal_ms
-        events:
-          change: ./irtcal.events::onChange_cal_ms
-      - type: Label
-        label: Stage
-        children:
-          - type: RadioButton
-            name: cal_stage_plan
-            optionName: cal_stage
-            optionPart: plan
-            label: 'Planning: before any data of the multistage study'
-            enable: (cal_ms)
-          - type: RadioButton
-            name: cal_stage_first
-            optionName: cal_stage
-            optionPart: first
-            label: 'First stage done: route the examinees of the data'
-            enable: (cal_ms)
-      - type: ComboBox
-        name: cal_ms_mode
-        enable: (cal_ms && !cal_stage:first)
+    - type: RadioButton
+      name: cal_mode_n
+      optionName: cal_mode
+      optionPart: n
+      label: Number of examinees to recruit
+      enable: (!(cal_ms && cal_stage:first))
+      children:
       - type: TextBox
-        name: cal_ms_k
+        name: cal_n
+        format: number
+        label: ''
+        enable: (cal_mode:n && !(cal_ms && cal_stage:first))
+        width: normal
+      - type: RadioButton
+        name: cal_n_for_single
+        optionName: cal_n_for
+        optionPart: single
+        label: in the single-stage design
+        enable: (cal_mode:n && cal_ms && !cal_stage:first)
+      - type: RadioButton
+        name: cal_n_for_multi
+        optionName: cal_n_for
+        optionPart: multi
+        label: in the multistage design
+        enable: (cal_mode:n && cal_ms && !cal_stage:first)
+    - type: RadioButton
+      name: cal_mode_target
+      optionName: cal_mode
+      optionPart: target
+      label: Required for target standard errors
+      enable: (!(cal_ms && cal_stage:first))
+      children:
+      - type: RadioButton
+        name: cal_rule_se
+        optionName: cal_rule
+        optionPart: se
+        label: Standard error
+        enable: (cal_mode:target && !(cal_ms && cal_stage:first))
+        children:
+        - type: TextBox
+          name: cal_target_a
+          width: normal
+          enable: (cal_mode:target && cal_rule:se && !(cal_ms && cal_stage:first))
+          format: number
+        - type: TextBox
+          name: cal_target_b
+          width: normal
+          enable: (cal_mode:target && cal_rule:se && !(cal_ms && cal_stage:first))
+          format: number
+      - type: RadioButton
+        name: cal_rule_rse
+        optionName: cal_rule
+        optionPart: rse
+        label: Relative standard error
+        enable: (cal_mode:target && !(cal_ms && cal_stage:first))
+        children:
+        - type: TextBox
+          name: cal_rtarget_a
+          width: normal
+          suffix: '%'
+          enable: (cal_mode:target && cal_rule:rse && !(cal_ms && cal_stage:first))
+          format: number
+        - type: TextBox
+          name: cal_rtarget_b
+          width: normal
+          suffix: '%'
+          enable: (cal_mode:target && cal_rule:rse && !(cal_ms && cal_stage:first))
+          format: number
+  - type: LayoutBox
+    style: inline
+    margin: large
+    stretchFactor: 1
+    children:
+    - type: Label
+      label: Tables
+      stretchFactor: 1
+      children:
+      - type: CheckBox
+        name: cal_items
+      - type: CheckBox
+        name: cal_se
+    - type: Label
+      label: Plots
+      stretchFactor: 1
+      children:
+      - type: CheckBox
+        name: cal_plot_w
+      - type: CheckBox
+        name: cal_plot_s
+  - type: Label
+    label: Design Optimization
+    children:
+    - type: TextBox
+      name: cal_tol
+      format: number
+      width: normal
+    - type: TextBox
+      name: cal_iter
+      format: number
+      width: normal
+  - type: Output
+    name: cal_group
+- type: CollapseBox
+  label: Multistage Design
+  collapsed: true
+  margin: large
+  children:
+  - type: CheckBox
+    name: cal_ms
+    events:
+      change: ./irtcal.events::onChange_cal_ms
+  - type: Label
+    label: Stage
+    children:
+    - type: RadioButton
+      name: cal_stage_plan
+      optionName: cal_stage
+      optionPart: plan
+      label: 'Planning: before any data of the multistage study'
+      enable: (cal_ms)
+    - type: RadioButton
+      name: cal_stage_first
+      optionName: cal_stage
+      optionPart: first
+      label: 'First stage done: route the examinees of the data'
+      enable: (cal_ms)
+  - type: ComboBox
+    name: cal_ms_mode
+    enable: (cal_ms && !cal_stage:first)
+  - type: TextBox
+    name: cal_ms_k
+    format: number
+    width: small
+    enable: (cal_ms)
+    events:
+      change: ./irtcal.events::onChange_cal_ms_k
+  - type: Supplier
+    name: calRouteSupplier
+    label: Items
+    format: variable
+    persistentItems: true
+    stretchFactor: 1
+    events:
+      change: ./irtcal.events::onChange_calRouteSupplier
+      update: ./irtcal.events::onUpdate_calRouteSupplier
+    children:
+    - type: TargetLayoutBox
+      label: Items already tested (routing items)
+      children:
+      - type: VariablesListBox
+        name: cal_ms_route
+        isTarget: true
+        height: small
+        events:
+          change: ./irtcal.events::onChange_cal_ms_route
+    - type: TargetLayoutBox
+      label: Items yet to be tested
+      children:
+      - type: VariablesListBox
+        name: cal_ms_next
+        isTarget: true
+        height: small
+        events:
+          change: ./irtcal.events::onChange_cal_ms_next
+  - type: CheckBox
+    name: cal_ms_overlap_on
+    enable: (cal_ms && cal_ms_mode:given)
+    style: inline
+    verticalAlignment: center
+    children:
+    - type: TextBox
+      name: cal_ms_overlap
+      label: ''
+      width: small
+      enable: (cal_ms && cal_ms_mode:given && cal_ms_overlap_on)
+      format: number
+      suffix: '%'
+  - type: LayoutBox
+    contentLink: (cal_ms && cal_ms_mode:given && !cal_stage:first)
+    children:
+    - type: Label
+      label: Ability ranges of the groups, on the scale of the model
+    - type: ListBox
+      name: cal_ms_ranges
+      showColumnHeaders: true
+      fullRowSelect: true
+      height: auto
+      stretchFactor: 1
+      enable: (cal_ms && cal_ms_mode:given && !cal_stage:first)
+      columns:
+      - name: lab
+        label: ''
+        selectable: false
+        stretchFactor: 1
+        template:
+          type: Label
+      - name: low
+        label: Lowest ability
+        selectable: false
+        stretchFactor: 1
+        template:
+          type: TextBox
+          format: string
+          width: small
+      - name: high
+        label: Highest ability
+        selectable: false
+        stretchFactor: 1
+        template:
+          type: TextBox
+          format: string
+          width: small
+  - type: Label
+    label: Plots
+    children:
+    - type: CheckBox
+      name: cal_plot_ms
+      enable: (cal_ms)
+    - type: CheckBox
+      name: cal_plot_re
+      enable: (cal_ms)
+  - type: Output
+    name: cal_ms_group
+    enable: (cal_ms)
+- type: CollapseBox
+  label: Model Options
+  collapsed: true
+  margin: large
+  children:
+  - type: Label
+    label: ''
+    stretchFactor: 1
+    margin: none
+    children:
+    - type: CollapseBox
+      label: Restrictive Model Versions
+      collapsed: true
+      name: restrict_box
+      children:
+      - type: CheckBox
+        name: restrict_grsm
+        events:
+          change: ./irtcal.events::onChange_restrict_grsm
+      - type: CheckBox
+        name: restrict_rsm
+        events:
+          change: ./irtcal.events::onChange_restrict_rsm
+      - type: CheckBox
+        name: restrict_pcm
+        events:
+          change: ./irtcal.events::onChange_restrict_pcm
+      - type: CheckBox
+        name: restrict_gum
+        events:
+          change: ./irtcal.events::onChange_restrict_gum
+      - type: CheckBox
+        name: restrict_hcm
+        events:
+          change: ./irtcal.events::onChange_restrict_hcm
+    - type: CollapseBox
+      label: Latent Trait Distribution
+      collapsed: true
+      name: latent_box
+      children:
+      - type: Label
+        label: Latent means and variances
+        children:
+        - type: RadioButton
+          name: latent_pars_free
+          optionName: latent_pars
+          optionPart: free
+          label: Estimated freely
+          enable: (!use_theta && !itemtype:ULL && ((use_fixed && fixed_mode_precal) || itemtype:Rasch || (itemtype:gpcmIRT && (restrict_rsm || restrict_pcm)) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm && restrict_hcm)))
+        - type: RadioButton
+          name: latent_pars_fixed
+          optionName: latent_pars
+          optionPart: fixed
+          label: Fixed to
+          enable: (!use_theta && !itemtype:ULL)
+          children:
+          - type: LayoutBox
+            style: inline
+            margin: none
+            children:
+            - type: TextBox
+              name: latent_mean
+              format: number
+              width: normal
+              enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
+            - type: TextBox
+              name: latent_var
+              format: number
+              width: normal
+              enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
+      - type: Label
+        label: Latent distribution density
+        children:
+        - type: RadioButton
+          name: dentype_Gaussian
+          optionName: dentype
+          optionPart: Gaussian
+          enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+          label: Gaussian
+        - type: RadioButton
+          name: dentype_EH
+          optionName: dentype
+          optionPart: EH
+          enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+          label: Empirical histograms
+        - type: RadioButton
+          name: dentype_EHW
+          optionName: dentype
+          optionPart: EHW
+          enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+          label: Woods' empirical histograms
+        - type: RadioButton
+          name: dentype_Davidian
+          optionName: dentype
+          optionPart: Davidian
+          enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+          label: Davidian curve
+          style: inline
+          verticalAlignment: center
+          children:
+          - type: TextBox
+            name: davidian
+            label: ''
+            format: number
+            width: small
+            enable: ((dentype_Davidian && !itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+      - type: Label
+        label: Latent trait range
+        children:
+        - type: RadioButton
+          name: plot_range_auto
+          optionName: plot_range
+          optionPart: auto
+          label: Automatic
+        - type: RadioButton
+          name: plot_range_fixed
+          optionName: plot_range
+          optionPart: fixed
+          label: Custom
+          children:
+          - type: LayoutBox
+            style: inline
+            margin: none
+            children:
+            - type: TextBox
+              name: plot_theta_l
+              format: number
+              width: small
+              enable: (plot_range:fixed)
+              label: From
+            - type: TextBox
+              name: plot_theta_u
+              format: number
+              width: small
+              enable: (plot_range:fixed)
+              label: to
+      - type: CheckBox
+        name: emp_range
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        children:
+        - type: RadioButton
+          name: emp_method_total
+          optionName: emp_method
+          optionPart: total
+          label: Based on total score extrapolation with clipping of
+          style: inline
+          verticalAlignment: center
+          enable: (emp_range && (!itemtype:nominal && !itemtype:ideal && !itemtype:ggum && !itemtype:ghcm) && !(use_fixed && fixed_mode_calibrated))
+          children:
+          - type: TextBox
+            name: emp_clip
+            label: ''
+            format: number
+            width: normal
+            enable: (emp_range && emp_method_total && (!itemtype:nominal && !itemtype:ideal && !itemtype:ggum && !itemtype:ghcm) && !(use_fixed && fixed_mode_calibrated))
+        - type: RadioButton
+          name: emp_method_eap
+          optionName: emp_method
+          optionPart: eap
+          label: Based on EAP scores
+          enable: (emp_range && !(use_fixed && fixed_mode_calibrated))
+    - type: CollapseBox
+      label: Item Parameters
+      collapsed: true
+      name: pars_box
+      children:
+      - type: Label
+        label: Parameterization
+        children:
+        - type: RadioButton
+          name: parameterization_slopeint
+          optionName: parameterization
+          optionPart: slopeint
+          enable: (!itemtype:ideal && !itemtype:ggum && !itemtype:ULL && !(itemtype:graded && restrict_grsm) && !(itemtype:gpcmIRT && restrict_rsm))
+          events:
+            change: ./irtcal.events::onChange_parameterization
+          label: Slope-intercept
+        - type: RadioButton
+          name: parameterization_discdiff
+          optionName: parameterization
+          optionPart: discdiff
+          enable: (!itemtype:ideal && !itemtype:ggum && !itemtype:ULL && !(itemtype:graded && restrict_grsm) && !(itemtype:gpcmIRT && restrict_rsm))
+          events:
+            change: ./irtcal.events::onChange_parameterization
+          label: Discrimination-difficulty
+      - type: CheckBox
+        name: coef_ci
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        events:
+          change: ./irtcal.events::onChange_coef_ci
+      - type: CheckBox
+        name: coef_se
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        events:
+          change: ./irtcal.events::onChange_coef_se
+      - type: ComboBox
+        name: se_type
+        enable: (((coef_ci || coef_se) && !(use_fixed && fixed_mode_calibrated)) || (use_fixed && fixed_mode_test))
+      - type: TextBox
+        name: ci_level
+        label: ''
+        suffix: '% confidence interval'
         format: number
         width: small
-        enable: (cal_ms)
-        events:
-          change: ./irtcal.events::onChange_cal_ms_k
-      - type: Supplier
-        name: calRouteSupplier
-        label: Items
-        format: variable
-        persistentItems: true
+      - type: Label
+        label: Asymptote
+        children:
+        - type: LayoutBox
+          style: inline
+          margin: none
+          children:
+          - type: RadioButton
+            name: asymptote_lower
+            optionName: asymptote
+            optionPart: lower
+            label: Lower
+            enable: (itemtype:3PL)
+            events:
+              change: ./irtcal.events::onChange_asymptote
+          - type: RadioButton
+            name: asymptote_upper
+            optionName: asymptote
+            optionPart: upper
+            label: Upper
+            enable: (itemtype:3PL)
+            events:
+              change: ./irtcal.events::onChange_asymptote
+      - type: CheckBox
+        name: use_fixed
+        enable: (!((itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && (restrict_rsm || restrict_pcm)) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm && restrict_hcm)))
         stretchFactor: 1
         events:
-          change: ./irtcal.events::onChange_calRouteSupplier
-          update: ./irtcal.events::onUpdate_calRouteSupplier
-        children:
-          - type: TargetLayoutBox
-            label: Items already tested (routing items)
-            children:
-              - type: VariablesListBox
-                name: cal_ms_route
-                isTarget: true
-                height: small
-                events:
-                  change: ./irtcal.events::onChange_cal_ms_route
-          - type: TargetLayoutBox
-            label: Items yet to be tested
-            children:
-              - type: VariablesListBox
-                name: cal_ms_next
-                isTarget: true
-                height: small
-                events:
-                  change: ./irtcal.events::onChange_cal_ms_next
-      - type: TextBox
-        name: cal_ms_overlap
-        width: small
-        suffix: '% (empty: 100 / number of groups)'
-        enable: (cal_ms && cal_ms_mode:given)
-        format: string
-      - type: LayoutBox
-        contentLink: (cal_ms && cal_ms_mode:given && !cal_stage:first)
-        children:
-          - type: Label
-            label: Ability ranges of the groups, on the scale of the model
-          - type: ListBox
-            name: cal_ms_ranges
-            showColumnHeaders: true
-            fullRowSelect: true
-            height: auto
-            stretchFactor: 1
-            enable: (cal_ms && cal_ms_mode:given && !cal_stage:first)
-            columns:
-              - name: lab
-                label: ''
-                selectable: false
-                stretchFactor: 1
-                template:
-                  type: Label
-              - name: c1
-                label: Group 1
-                selectable: false
-                headerAlign: center
-                stretchFactor: 1
-                minWidth: 64
-                maxWidth: 90
-                template:
-                  type: TextBox
-                  format: string
-                  horizontalAlignment: center
-                  width: small
-              - name: c2
-                label: Group 2
-                selectable: false
-                headerAlign: center
-                stretchFactor: 1
-                minWidth: 64
-                maxWidth: 90
-                template:
-                  type: TextBox
-                  format: string
-                  horizontalAlignment: center
-                  width: small
-              - name: c3
-                label: Group 3
-                selectable: false
-                headerAlign: center
-                stretchFactor: 1
-                minWidth: 64
-                maxWidth: 90
-                template:
-                  type: TextBox
-                  format: string
-                  horizontalAlignment: center
-                  width: small
-              - name: c4
-                label: Group 4
-                selectable: false
-                headerAlign: center
-                stretchFactor: 1
-                minWidth: 64
-                maxWidth: 90
-                template:
-                  type: TextBox
-                  format: string
-                  horizontalAlignment: center
-                  width: small
-              - name: c5
-                label: Group 5
-                selectable: false
-                headerAlign: center
-                stretchFactor: 1
-                minWidth: 64
-                maxWidth: 90
-                template:
-                  type: TextBox
-                  format: string
-                  horizontalAlignment: center
-                  width: small
-              - name: c6
-                label: Group 6
-                selectable: false
-                headerAlign: center
-                stretchFactor: 1
-                minWidth: 64
-                maxWidth: 90
-                template:
-                  type: TextBox
-                  format: string
-                  horizontalAlignment: center
-                  width: small
+          change: ./irtcal.events::onChange_use_fixed
       - type: Label
-        label: Plots
+        label: Use as
         children:
-          - type: CheckBox
-            name: cal_plot_ms
-            enable: (cal_ms)
-          - type: CheckBox
-            name: cal_plot_re
-            enable: (cal_ms)
-      - type: Output
-        name: cal_ms_group
-        enable: (cal_ms)
-  - type: CollapseBox
-    label: Characteristic Curves
-    collapsed: true
+        - type: RadioButton
+          name: fixed_mode_precal
+          optionName: fixed_mode
+          optionPart: precal
+          label: Fixed parameters for estimation
+          enable: (use_fixed)
+          events:
+            change: ./irtcal.events::onChange_fixed_mode
+        - type: RadioButton
+          name: fixed_mode_test
+          optionName: fixed_mode
+          optionPart: test
+          label: Values for parameter testing
+          enable: (use_fixed)
+          events:
+            change: ./irtcal.events::onChange_fixed_mode
+        - type: RadioButton
+          name: fixed_mode_calibrated
+          optionName: fixed_mode
+          optionPart: calibrated
+          label: Calibrated item parameters
+          enable: (use_fixed)
+          events:
+            change: ./irtcal.events::onChange_fixed_mode
+    - type: CollapseBox
+      label: Scoring
+      collapsed: true
+      name: key_box
+      children:
+      - type: CheckBox
+        name: use_nested
+        enable: (itemtype:2PL || itemtype:3PL || itemtype:4PL)
+        stretchFactor: 1
+        events:
+          change: ./irtcal.events::onChange_use_nested
+      - type: ListBox
+        name: key_table
+        showColumnHeaders: true
+        fullRowSelect: true
+        height: auto
+        stretchFactor: 1
+        columns:
+        - name: item
+          label: Item
+          selectable: false
+          stretchFactor: 1
+          template:
+            type: Label
+          headerAlign: left
+        - name: key
+          label: Correct answer
+          selectable: false
+          headerAlign: center
+          stretchFactor: 1
+          minWidth: 48
+          maxWidth: 64
+          template:
+            type: TextBox
+            format: string
+            width: normal
+            horizontalAlignment: center
+    - type: CollapseBox
+      label: Technical Specifications
+      collapsed: true
+      name: tech_box
+      children:
+      - type: Label
+        label: Model Estimation (mirt)
+        children:
+        - type: ComboBox
+          name: estimator
+          enable: (!(use_fixed && fixed_mode_calibrated))
+        - type: TextBox
+          name: iter
+          enable: (!(use_fixed && fixed_mode_calibrated))
+          format: number
+        - type: TextBox
+          name: tol
+          format: number
+        - type: ComboBox
+          name: optimizer
+          enable: (estimator:EM || estimator:QMCEM || estimator:MCEM || estimator:SEM || estimator:BL)
+        - type: ComboBox
+          name: accelerate
+        - type: TextBox
+          name: fit_bins
+          format: number
+          width: normal
+        - type: TextBox
+          name: seed
+          format: number
+        - type: TextBox
+          name: plot_timer
+          format: number
+          suffix: seconds
+          width: small
+        - type: TextBox
+          name: maxquad
+          format: number
+          width: normal
+- type: CollapseBox
+  label: Characteristic Curves
+  collapsed: true
+  margin: large
+  children:
+  - type: LayoutBox
     margin: large
     children:
-      - type: LayoutBox
-        margin: large
+    - type: CheckBox
+      name: icc
+      enable: (!itemtype:nominal)
+    - type: CheckBox
+      name: ccc
+      enable: (itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL || (use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)))
+    - type: CheckBox
+      name: tcc
+      enable: (!itemtype:nominal)
+  - type: LayoutBox
+    stretchFactor: 1
+    children:
+    - type: Supplier
+      name: plotItemSupplier
+      label: Selected items
+      format: variable
+      persistentItems: false
+      stretchFactor: 1
+      events:
+        change: ./irtcal.events::onChange_plotItemSupplier
+        update: ./irtcal.events::onUpdate_plotItemSupplier
+      children:
+      - type: TargetLayoutBox
+        label: Items for plots
         children:
-          - type: CheckBox
-            name: icc
-            enable: (!itemtype:nominal)
-          - type: CheckBox
-            name: ccc
-            enable: >-
-              (itemtype:graded || itemtype:gpcmIRT || itemtype:nominal ||
-              itemtype:ggum || itemtype:ghcm || itemtype:ULL || (use_nested &&
-              (itemtype:2PL || itemtype:3PL || itemtype:4PL)))
-          - type: CheckBox
-            name: tcc
-            enable: (!itemtype:nominal)
-      - type: LayoutBox
-        stretchFactor: 1
-        children:
-          - type: Supplier
-            name: plotItemSupplier
-            label: Selected items
-            format: variable
-            persistentItems: false
-            stretchFactor: 1
-            events:
-              change: ./irtcal.events::onChange_plotItemSupplier
-              update: ./irtcal.events::onUpdate_plotItemSupplier
-            children:
-              - type: TargetLayoutBox
-                label: Items for plots
-                children:
-                  - type: VariablesListBox
-                    name: plot_items
-                    isTarget: true
-                    events:
-                      change: ./irtcal.events::onChange_plot_items
-      - type: LayoutBox
-        style: inline
-        margin: normal
-        children:
-          - type: LayoutBox
-            name: facetLeft
-            stretchFactor: 1
-            children:
-              - type: CheckBox
-                name: facet_items
-                events:
-                  change: ./irtcal.events::onChange_facet_items
-          - type: LayoutBox
-            name: facetRight
-            stretchFactor: 1
-            children:
-              - type: CheckBox
-                name: item_label
+        - type: VariablesListBox
+          name: plot_items
+          isTarget: true
+          events:
+            change: ./irtcal.events::onChange_plot_items
+  - type: LayoutBox
+    style: inline
+    margin: normal
+    stretchFactor: 1
+    children:
+    - type: LayoutBox
+      name: facetLeft
+      stretchFactor: 1
+      children:
+      - type: CheckBox
+        name: facet_items
+        events:
+          change: ./irtcal.events::onChange_facet_items
       - type: CheckBox
         name: facet_cats
+
+    - type: LayoutBox
+      name: facetRight
+      stretchFactor: 1
+      children:
       - type: CheckBox
-        name: plot_items_set
-        contentLink: (plot_items_set && !plot_items_set)
+        name: item_label

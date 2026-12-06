@@ -2,10 +2,6 @@ name: IRTOTD
 title: Optimal Test Design
 jrs: '1.1'
 items:
-- name: message
-  title: ''
-  type: Html
-  visible: false
 - name: otaSelected
   title: Selected Items
   type: Table
@@ -20,7 +16,6 @@ items:
     title: Mean information
     type: number
     format: zto
-  visible: (ota_selected)
   clearWith: &id001
   - items
   - itemtype
@@ -161,11 +156,11 @@ items:
   type: Table
   columns:
   - name: name
-    title: ''
+    title: Index
     type: text
   - name: value
-    title: ''
-    type: text
+    title: Value
+    type: number
   clearWith: *id001
 - name: otaTif
   title: Test Information
@@ -191,7 +186,6 @@ items:
     title: Target
     type: number
     format: zto
-  visible: (ota_tif)
   clearWith: &id002
   - items
   - itemtype
@@ -346,7 +340,6 @@ items:
   width: 520
   height: 480
   renderFun: .ota_tif_plot
-  visible: (ota_plot_tif)
   clearWith: *id002
 - name: modelState
   type: Table

@@ -67,6 +67,7 @@ options:
     name: hcm
   default: none
 - name: altasymptote
+  hidden: true
   title: Asymptote
   type: List
   options:
@@ -77,6 +78,7 @@ options:
   default: lower
 - name: comparison
   type: NMXList
+  default: []
   title: Relative fit indices
   options:
   - name: aic
@@ -144,6 +146,7 @@ options:
     name: 3PLuNRM
   default: none
 - name: nn_asymptote
+  hidden: true
   title: Asymptote
   type: List
   options:
@@ -154,6 +157,7 @@ options:
   default: lower
 - name: relfit
   type: NMXList
+  default: []
   title: Relative fit indices
   options:
   - name: aic
@@ -166,8 +170,10 @@ options:
     title: Hannan-Quinn Information Criterion
 - name: plot_items
   type: Variables
+  default: []
   title: Items for plots
 - name: plot_items_set
+  hidden: true
   type: Bool
   default: false
 - name: facet_items
@@ -180,7 +186,7 @@ options:
   default: false
 - name: item_label
   type: Bool
-  title: Display item name on plots
+  title: Item names on plots
   default: false
 - name: plot_range
   type: List
@@ -201,6 +207,7 @@ options:
   default: 3
 - name: fit_items
   type: Variables
+  default: []
   title: Items for fit tests
 - name: iic
   type: Bool
@@ -223,18 +230,22 @@ options:
   title: Test characteristic curve
   default: false
 - name: occ
+  hidden: true
   type: Bool
   title: Operating characteristic curves
   default: false
 - name: scc
+  hidden: true
   type: Bool
   title: Subjective category characteristic curves
   default: false
 - name: scc_facet
+  hidden: true
   type: Bool
   title: Facet by agreement direction
   default: false
 - name: pid
+  hidden: true
   type: Bool
   title: Person-item distance response functions
   default: false
@@ -256,6 +267,7 @@ options:
   default: false
 - name: areainfo
   type: Bool
+  default: false
   title: Area under information curve
 - name: areainfo_l
   type: Number
@@ -271,6 +283,7 @@ options:
   default: false
 - name: loss_items
   type: Variables
+  default: []
   title: Items to remove
 - name: distractor_info
   type: Bool
@@ -278,6 +291,7 @@ options:
   default: false
 - name: fit
   type: NMXList
+  default: []
   title: Global fit indices
   options:
   - name: G2
@@ -298,9 +312,11 @@ options:
   default: false
 - name: test_fit_plot
   type: Bool
+  default: false
   title: Expected vs. observed test score distribution
 - name: itemfit
   type: NMXList
+  default: []
   title: Item fit indices
   options:
   - name: X2
@@ -319,6 +335,7 @@ options:
     title: Standardized infit and outfit
 - name: item_fit_plot
   type: Bool
+  default: false
   title: Item fit plot
 - name: cat_fit_plot
   type: Bool
@@ -526,6 +543,7 @@ options:
   default: false
 - name: examinee_id
   type: Variable
+  default: null
   title: Examinee ID
   permitted:
   - numeric
@@ -536,6 +554,7 @@ options:
   title: Examinee to plot
   default: '1'
 - name: guess_mode
+  hidden: true
   type: List
   title: Advantage due to guessing
   options:
@@ -549,7 +568,7 @@ options:
   title: Save advantage score
 - name: plot_timer
   type: Number
-  title: Timer
+  title: Plot time limit (seconds)
   min: 1
   max: 3600
   default: 60
@@ -606,7 +625,7 @@ options:
     name: EH
   - title: Woods' empirical histograms
     name: EHW
-  - title: Davidian-
+  - title: Davidian curve
     name: Davidian
   default: Gaussian
 - name: davidian
@@ -649,19 +668,23 @@ options:
   type: Bool
   default: false
 - name: use_theta
+  hidden: true
   title: Use fixed ability estimates
   type: Bool
   default: false
 - name: known_theta
   title: Fixed ability estimates
   type: Variable
+  default: null
   hidden: true
 - name: use_fixed
+  hidden: true
   title: Use fixed item parameters
   type: Bool
   default: false
 - name: fixed_mode
-  title: 'Use as:'
+  hidden: true
+  title: 'Use as'
   type: List
   options:
   - title: Fixed parameters for estimation
@@ -701,22 +724,26 @@ options:
     - name: key8
       type: String
 - name: latent_pars
+  hidden: true
   title: Latent means and variances
   type: List
   options:
   - name: free
     title: Estimated freely
   - name: fixed
-    title: 'Fixed to:'
+    title: 'Fixed to'
   default: free
 - name: latent_mean
+  hidden: true
   title: Mean
-  type: String
-  default: '0'
+  type: Number
+  default: 0
 - name: latent_var
+  hidden: true
   title: Variance
-  type: String
-  default: '1'
+  type: Number
+  default: 1
+  min: 0.0001
 - name: pars_ncat
   title: Response categories
   type: List
@@ -2974,6 +3001,7 @@ options:
   default: false
 - name: thr_items
   type: Variables
+  default: []
   title: Items to test
 - name: gen_difficulty
   type: Bool
@@ -2999,51 +3027,6 @@ options:
   type: Bool
   title: Guttman scalogram
   default: false
-- name: guttman_palette
-  title: Color palette
-  type: List
-  options:
-  - title: Yellow-green-blue
-    name: ylgnbu
-  - title: Orange-red
-    name: ylorrd
-  - title: Turbo
-    name: turbo
-  - title: Rainbow
-    name: rainbow
-  - title: Jet
-    name: jet
-  - title: Spectral
-    name: spectral
-  - title: Red-yellow-green
-    name: rdylgn
-  - title: Cool-warm
-    name: coolwarm
-  - title: Teal-yellow-red
-    name: tealyellowred
-  - title: Sunset
-    name: sunset
-  - title: Blues
-    name: blues
-  - title: Greens
-    name: greens
-  - title: Greys
-    name: greys
-  - title: Viridis
-    name: viridis
-  - title: Plasma
-    name: plasma
-  - title: Magma
-    name: magma
-  - title: Inferno
-    name: inferno
-  - title: Cividis
-    name: cividis
-  - title: Rocket
-    name: rocket
-  - title: Mako
-    name: mako
-  default: ylgnbu
 - name: modal_plot
   type: Bool
   title: Modal categories plot
@@ -3098,14 +3081,20 @@ options:
   title: Save expected item scores
 - name: exp_items
   type: Variables
+  default: []
   title: Items for expected scores
 - name: aberrant_flag
   type: Output
   title: Save aberrant response flag
+- name: bl_cutoff_on
+  type: Bool
+  title: Cutoff score
+  default: false
 - name: bl_cutoff
-  type: String
-  title: 'Cutoff score:'
-  default: ''
+  type: Number
+  title: Cutoff score
+  default: 0
+  min: 0
 - name: borderline_flag
   type: Output
   title: Save borderline examinee flag
@@ -3114,6 +3103,7 @@ options:
   title: Save person fit statistic
 - name: group
   type: Variable
+  default: null
   title: Group
   suggested:
   - nominal
@@ -3138,6 +3128,7 @@ options:
       type: Bool
       default: true
 - name: group_many
+  hidden: true
   type: Bool
   title: More than two groups
   default: false
@@ -3166,9 +3157,11 @@ options:
   default: false
 - name: dif_anchors
   type: Variables
+  default: []
   title: Anchor items
 - name: dif_items
   type: Variables
+  default: []
   title: Items to test DIF on
 - name: dif_pars
   type: NMXList
@@ -3441,10 +3434,12 @@ options:
     title: log_rho9
   default: *id001
 - name: dif_two
+  hidden: true
   type: Bool
   title: Two groups
   default: true
 - name: dif_ncat
+  hidden: true
   type: List
   title: Response categories
   options:
@@ -3513,7 +3508,7 @@ options:
   default: false
 - name: dif_cutoff
   type: Number
-  title: Cutoff for p-value difference
+  title: Cutoff
   min: 0
   max: 1
   default: 0.05
@@ -3559,7 +3554,7 @@ options:
   default: false
 - name: es_cats
   type: Bool
-  title: Differential response functioning
+  title: Effect sizes
   default: false
 - name: es_rmsd
   type: Bool
@@ -3575,9 +3570,11 @@ options:
   default: false
 - name: dif_plot_items
   type: Variables
+  default: []
   title: Items for DIF plots
 - name: dtf_anchors
   type: Variables
+  default: []
   title: Anchor items
 - name: dtf_test
   type: Bool
@@ -3607,6 +3604,7 @@ options:
   default: false
 - name: lt_comparison
   type: NMXList
+  default: []
   title: Relative Fit Indices
   options:
   - name: aic

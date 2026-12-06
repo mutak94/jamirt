@@ -7,797 +7,531 @@ events:
   updated: ./irtotd.events::onUpdate_view
   remoteDataChanged: ./irtotd.events::onRemoteDataChanged
 children:
-  - type: VariableSupplier
-    persistentItems: false
-    stretchFactor: 1
-    label: Data
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  label: Data
+  children:
+  - type: TargetLayoutBox
+    label: Items
     children:
-      - type: TargetLayoutBox
-        label: Items
-        children:
-          - type: VariablesListBox
-            name: items
-            isTarget: true
-            events:
-              change: ./irtotd.events::onChange_items
+    - type: VariablesListBox
+      name: items
+      isTarget: true
+      events:
+        change: ./irtotd.events::onChange_items
+- type: LayoutBox
+  children:
+  - type: ComboBox
+    name: itemtype
+    events:
+      change: ./irtotd.events::onChange_itemtype
+- type: CollapseBox
+  label: Optimization Settings
+  collapsed: false
+  margin: large
+  children:
   - type: LayoutBox
+    style: inline
+    margin: none
     children:
-      - type: ComboBox
-        name: itemtype
-        events:
-          change: ./irtotd.events::onChange_itemtype
-  - type: CollapseBox
-    label: Model options
-    collapsed: true
-    margin: large
+    - type: TextBox
+      name: ota_length
+      width: small
+      events:
+        change: ./irtotd.events::onChange_ota_length
+      format: number
+    - type: ComboBox
+      name: ota_method
+      events:
+        change: ./irtotd.events::onChange_ota_method
+  - type: Label
+    label: Reference Scale
     children:
-      - type: Label
-        label: ''
-        stretchFactor: 1
-        margin: none
-        children:
-          - type: CollapseBox
-            label: Restrictive Model Versions
-            collapsed: true
-            name: restrict_box
-            children:
-              - type: CheckBox
-                name: restrict_grsm
-                events:
-                  change: ./irtotd.events::onChange_restrict_grsm
-              - type: CheckBox
-                name: restrict_rsm
-                events:
-                  change: ./irtotd.events::onChange_restrict_rsm
-              - type: CheckBox
-                name: restrict_pcm
-                events:
-                  change: ./irtotd.events::onChange_restrict_pcm
-              - type: CheckBox
-                name: restrict_gum
-                events:
-                  change: ./irtotd.events::onChange_restrict_gum
-              - type: CheckBox
-                name: restrict_hcm
-                events:
-                  change: ./irtotd.events::onChange_restrict_hcm
-          - type: CollapseBox
-            label: Latent Trait Distribution
-            collapsed: true
-            name: latent_box
-            children:
-              - type: Label
-                label: Latent means and variances
-              - type: Label
-                label: ''
-                margin: none
-                children:
-                  - type: RadioButton
-                    name: latent_pars_free
-                    optionName: latent_pars
-                    optionPart: free
-                    label: Estimated freely
-                    enable: >-
-                      (!use_theta && !itemtype:ULL && ((use_fixed &&
-                      fixed_mode_precal) || itemtype:Rasch || (itemtype:gpcmIRT
-                      && (restrict_rsm || restrict_pcm)) || (itemtype:ggum &&
-                      restrict_gum) || (itemtype:ghcm && restrict_hcm)))
-                  - type: RadioButton
-                    name: latent_pars_fixed
-                    optionName: latent_pars
-                    optionPart: fixed
-                    label: 'Fixed to:'
-                    enable: (!use_theta && !itemtype:ULL)
-                    children:
-                      - type: LayoutBox
-                        style: inline
-                        margin: none
-                        children:
-                          - type: TextBox
-                            name: latent_mean
-                            format: string
-                            width: normal
-                            enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
-                          - type: TextBox
-                            name: latent_var
-                            format: string
-                            width: normal
-                            enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
-              - type: Label
-                label: Latent distribution density
-              - type: Label
-                label: ''
-                margin: none
-                children:
-                  - type: RadioButton
-                    name: dentype_Gaussian
-                    optionName: dentype
-                    optionPart: Gaussian
-                    enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
-                    label: Gaussian
-                  - type: RadioButton
-                    name: dentype_EH
-                    optionName: dentype
-                    optionPart: EH
-                    enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
-                    label: Empirical histograms
-                  - type: RadioButton
-                    name: dentype_EHW
-                    optionName: dentype
-                    optionPart: EHW
-                    enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
-                    label: Woods' empirical histograms
-                  - type: RadioButton
-                    name: dentype_Davidian
-                    optionName: dentype
-                    optionPart: Davidian
-                    enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
-                    label: Davidian-
-                    style: inline
-                    verticalAlignment: center
-                    children:
-                      - type: TextBox
-                        name: davidian
-                        label: ''
-                        format: number
-                        width: small
-                        enable: >-
-                          ((dentype_Davidian && !itemtype:ULL) && !(use_fixed &&
-                          fixed_mode_calibrated))
-              - type: Label
-                label: 'Latent trait range:'
-              - type: Label
-                label: ''
-                margin: none
-                children:
-                  - type: RadioButton
-                    name: plot_range_auto
-                    optionName: plot_range
-                    optionPart: auto
-                    label: Automatic
-                  - type: RadioButton
-                    name: plot_range_fixed
-                    optionName: plot_range
-                    optionPart: fixed
-                    label: From
-                    style: inline
-                    verticalAlignment: center
-                    children:
-                      - type: LayoutBox
-                        style: inline
-                        margin: none
-                        children:
-                          - type: TextBox
-                            name: plot_theta_l
-                            format: number
-                            width: small
-                            enable: (plot_range:fixed)
-                            label: ''
-                          - type: TextBox
-                            name: plot_theta_u
-                            format: number
-                            width: small
-                            enable: (plot_range:fixed)
-                            label: to
-              - type: CheckBox
-                name: emp_range
-                enable: (!(use_fixed && fixed_mode_calibrated))
-                children:
-                  - type: RadioButton
-                    name: emp_method_total
-                    optionName: emp_method
-                    optionPart: total
-                    label: Based on total score extrapolation with clipping of
-                    style: inline
-                    verticalAlignment: center
-                    enable: >-
-                      (emp_range && (!itemtype:nominal && !itemtype:ideal &&
-                      !itemtype:ggum && !itemtype:ghcm) && !(use_fixed &&
-                      fixed_mode_calibrated))
-                    children:
-                      - type: TextBox
-                        name: emp_clip
-                        label: ''
-                        format: number
-                        width: normal
-                        enable: >-
-                          (emp_range && emp_method_total && (!itemtype:nominal
-                          && !itemtype:ideal && !itemtype:ggum &&
-                          !itemtype:ghcm) && !(use_fixed &&
-                          fixed_mode_calibrated))
-                  - type: RadioButton
-                    name: emp_method_eap
-                    optionName: emp_method
-                    optionPart: eap
-                    label: Based on EAP scores
-                    enable: (emp_range && !(use_fixed && fixed_mode_calibrated))
-              - type: CollapseBox
-                label: Ability Estimates
-                collapsed: true
-                name: theta_box
-                children:
-                  - type: CheckBox
-                    name: use_theta
-                    enable: >-
-                      (!((itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT
-                      && restrict_rsm) || (itemtype:ggum && restrict_gum) ||
-                      (itemtype:ghcm && restrict_hcm)))
-                    events:
-                      change: ./irtotd.events::onChange_use_theta
-          - type: CollapseBox
-            label: Item Parameters
-            collapsed: true
-            name: pars_box
-            children:
-              - type: Label
-                label: Parameterization
-              - type: Label
-                label: ''
-                margin: none
-                children:
-                  - type: RadioButton
-                    name: parameterization_slopeint
-                    optionName: parameterization
-                    optionPart: slopeint
-                    enable: >-
-                      (!itemtype:ideal && !itemtype:ggum && !itemtype:ULL &&
-                      !(itemtype:graded && restrict_grsm) && !(itemtype:gpcmIRT
-                      && restrict_rsm))
-                    events:
-                      change: ./irtotd.events::onChange_parameterization
-                    label: Slope-intercept
-                  - type: RadioButton
-                    name: parameterization_discdiff
-                    optionName: parameterization
-                    optionPart: discdiff
-                    enable: >-
-                      (!itemtype:ideal && !itemtype:ggum && !itemtype:ULL &&
-                      !(itemtype:graded && restrict_grsm) && !(itemtype:gpcmIRT
-                      && restrict_rsm))
-                    events:
-                      change: ./irtotd.events::onChange_parameterization
-                    label: Discrimination-difficulty
-              - type: CheckBox
-                name: coef_ci
-                enable: (!(use_fixed && fixed_mode_calibrated))
-                events:
-                  change: ./irtotd.events::onChange_coef_ci
-              - type: CheckBox
-                name: coef_se
-                enable: (!(use_fixed && fixed_mode_calibrated))
-                events:
-                  change: ./irtotd.events::onChange_coef_se
-              - type: ComboBox
-                name: se_type
-                enable: >-
-                  (((coef_ci || coef_se) && !(use_fixed &&
-                  fixed_mode_calibrated)) || (use_fixed && fixed_mode_test))
-              - type: TextBox
-                name: ci_level
-                label: ''
-                suffix: '% confidence interval'
-                format: number
-                width: small
-              - type: Label
-                label: Asymptote
-              - type: Label
-                label: ''
-                margin: none
-                children:
-                  - type: RadioButton
-                    name: asymptote_lower
-                    optionName: asymptote
-                    optionPart: lower
-                    label: Lower
-                    enable: (itemtype:3PL)
-                    events:
-                      change: ./irtotd.events::onChange_asymptote
-                  - type: RadioButton
-                    name: asymptote_upper
-                    optionName: asymptote
-                    optionPart: upper
-                    label: Upper
-                    enable: (itemtype:3PL)
-                    events:
-                      change: ./irtotd.events::onChange_asymptote
-              - type: CheckBox
-                name: use_fixed
-                enable: >-
-                  (!((itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT &&
-                  (restrict_rsm || restrict_pcm)) || (itemtype:ggum &&
-                  restrict_gum) || (itemtype:ghcm && restrict_hcm)))
-                stretchFactor: 1
-                events:
-                  change: ./irtotd.events::onChange_use_fixed
-              - type: Label
-                label: 'Use as:'
-              - type: Label
-                label: ''
-                margin: none
-                children:
-                  - type: RadioButton
-                    name: fixed_mode_precal
-                    optionName: fixed_mode
-                    optionPart: precal
-                    label: Fixed parameters for estimation
-                    enable: (use_fixed)
-                    events:
-                      change: ./irtotd.events::onChange_fixed_mode
-                  - type: RadioButton
-                    name: fixed_mode_test
-                    optionName: fixed_mode
-                    optionPart: test
-                    label: Values for parameter testing
-                    enable: (use_fixed)
-                    events:
-                      change: ./irtotd.events::onChange_fixed_mode
-                  - type: RadioButton
-                    name: fixed_mode_calibrated
-                    optionName: fixed_mode
-                    optionPart: calibrated
-                    label: Calibrated item parameters
-                    enable: (use_fixed)
-                    events:
-                      change: ./irtotd.events::onChange_fixed_mode
-          - type: CollapseBox
-            label: Scoring
-            collapsed: true
-            name: key_box
-            children:
-              - type: CheckBox
-                name: use_nested
-                enable: (itemtype:2PL || itemtype:3PL || itemtype:4PL)
-                stretchFactor: 1
-                events:
-                  change: ./irtotd.events::onChange_use_nested
-              - type: ListBox
-                name: key_table
-                showColumnHeaders: true
-                fullRowSelect: true
-                height: auto
-                stretchFactor: 1
-                columns:
-                  - name: item
-                    label: Item
-                    selectable: false
-                    stretchFactor: 1
-                    template:
-                      type: Label
-                    headerAlign: left
-                  - name: key
-                    label: Correct answer
-                    selectable: false
-                    headerAlign: center
-                    stretchFactor: 1
-                    minWidth: 48
-                    maxWidth: 64
-                    template:
-                      type: TextBox
-                      format: string
-                      width: normal
-                      horizontalAlignment: center
-          - type: CollapseBox
-            label: Technical Specifications
-            collapsed: true
-            name: tech_box
-            children:
-              - type: ComboBox
-                name: estimator
-                enable: (!(use_fixed && fixed_mode_calibrated))
-              - type: TextBox
-                name: iter
-                enable: (!(use_fixed && fixed_mode_calibrated))
-                format: number
-              - type: TextBox
-                name: tol
-                format: number
-              - type: ComboBox
-                name: optimizer
-                enable: >-
-                  (estimator:EM || estimator:QMCEM || estimator:MCEM ||
-                  estimator:SEM || estimator:BL)
-              - type: ComboBox
-                name: accelerate
-              - type: TextBox
-                name: fit_bins
-                format: number
-                width: normal
-              - type: TextBox
-                name: seed
-                format: number
-              - type: TextBox
-                name: plot_timer
-                format: number
-                suffix: seconds
-                width: small
-              - type: TextBox
-                name: maxquad
-                format: number
-                width: normal
-  - type: CollapseBox
-    label: Optimization settings
-    collapsed: false
-    margin: large
+    - type: RadioButton
+      name: ota_scale_theta
+      optionName: ota_scale
+      optionPart: theta
+      label: Latent ability scale
+      events:
+        change: ./irtotd.events::onChange_ota_scale
+    - type: RadioButton
+      name: ota_scale_score
+      optionName: ota_scale
+      optionPart: score
+      label: Expected score scale
+      enable: (!itemtype:nominal && !itemtype:ideal && !itemtype:ggum && !itemtype:ghcm)
+      events:
+        change: ./irtotd.events::onChange_ota_scale
+  - type: Label
+    label: Shape of the Information Curve
     children:
+    - type: RadioButton
+      name: ota_shape_none
+      optionName: ota_shape
+      optionPart: none
+      label: None
+    - type: RadioButton
+      name: ota_shape_peak
+      optionName: ota_shape
+      optionPart: peak
+      label: Peak at
+      children:
       - type: LayoutBox
         style: inline
-        margin: none
         children:
-          - type: TextBox
-            name: ota_length
-            width: small
-            events:
-              change: ./irtotd.events::onChange_ota_length
-            format: string
-          - type: ComboBox
-            name: ota_method
-            events:
-              change: ./irtotd.events::onChange_ota_method
+        - type: TextBox
+          name: ota_peak
+          label: ''
+          width: normal
+          enable: (ota_shape:peak)
+          format: number
+        - type: Label
+          label: ' '
+        - type: Label
+          label: with standard deviation
+        - type: TextBox
+          name: ota_peak_sd
+          label: ''
+          width: normal
+          enable: (ota_shape:peak)
+          format: number
+      - type: LayoutBox
+        style: inline
+        children:
+        - type: Label
+          label: Relative information at the peak
+          name: ota_lab_peak
+        - type: TextBox
+          name: ota_peak_max
+          label: ''
+          width: normal
+          enable: (ota_shape:peak)
+          format: number
+      events:
+        change: ./irtotd.events::onChange_ota_shape
+    - type: RadioButton
+      name: ota_shape_custom
+      optionName: ota_shape
+      optionPart: custom
+      label: Custom shape
+      events:
+        change: ./irtotd.events::onChange_ota_shape
+  - type: ListBox
+    name: ota_ctrl
+    showColumnHeaders: true
+    fullRowSelect: true
+    height: auto
+    stretchFactor: 1
+    enable: (ota_shape:custom)
+    columns:
+    - name: pos
+      label: Position
+      stretchFactor: 1
+      template:
+        type: TextBox
+        format: number
+        width: small
+    - name: info
+      label: Information
+      stretchFactor: 1
+      template:
+        type: TextBox
+        format: number
+        width: small
+    addButton: Add control point
+  - type: CheckBox
+    name: ota_range
+    children:
+    - type: LayoutBox
+      style: inline
+      margin: none
+      children:
+      - type: TextBox
+        name: ota_rfrom
+        label: ''
+        width: normal
+        enable: (ota_range)
+        format: number
       - type: Label
-        label: Reference scale
-        children:
-          - type: RadioButton
-            name: ota_scale_theta
-            optionName: ota_scale
-            optionPart: theta
-            label: Latent ability scale
-            events:
-              change: ./irtotd.events::onChange_ota_scale
-          - type: RadioButton
-            name: ota_scale_score
-            optionName: ota_scale
-            optionPart: score
-            label: Expected score scale
-            enable: >-
-              (!itemtype:nominal && !itemtype:ideal && !itemtype:ggum &&
-              !itemtype:ghcm)
-            events:
-              change: ./irtotd.events::onChange_ota_scale
+        label: ' '
       - type: Label
-        label: Shape of the information curve
+        label: to
+      - type: TextBox
+        name: ota_rto
+        label: ''
+        width: normal
+        enable: (ota_range)
+        format: number
+      - type: Label
+        label: ' '
+      - type: Label
+        label: with a step of
+      - type: TextBox
+        name: ota_rstep
+        label: ''
+        width: normal
+        enable: (ota_range)
+        format: number
+  - type: CheckBox
+    name: ota_levels
+    children:
+    - type: ListBox
+      name: ota_lev
+      showColumnHeaders: false
+      fullRowSelect: true
+      height: auto
+      maxWidth: 170
+      addButton: Add level
+      enable: (ota_levels)
+      columns:
+      - name: level
+        label: Level
+        stretchFactor: 1
+        template:
+          type: TextBox
+          format: number
+          width: small
+- type: CollapseBox
+  label: Model Options
+  collapsed: true
+  margin: large
+  children:
+  - type: Label
+    label: ''
+    stretchFactor: 1
+    margin: none
+    children:
+    - type: CollapseBox
+      label: Restrictive Model Versions
+      collapsed: true
+      name: restrict_box
+      children:
+      - type: CheckBox
+        name: restrict_grsm
+        events:
+          change: ./irtotd.events::onChange_restrict_grsm
+      - type: CheckBox
+        name: restrict_rsm
+        events:
+          change: ./irtotd.events::onChange_restrict_rsm
+      - type: CheckBox
+        name: restrict_pcm
+        events:
+          change: ./irtotd.events::onChange_restrict_pcm
+      - type: CheckBox
+        name: restrict_gum
+        events:
+          change: ./irtotd.events::onChange_restrict_gum
+      - type: CheckBox
+        name: restrict_hcm
+        events:
+          change: ./irtotd.events::onChange_restrict_hcm
+    - type: CollapseBox
+      label: Latent Trait Distribution
+      collapsed: true
+      name: latent_box
+      children:
+      - type: Label
+        label: Latent means and variances
         children:
+        - type: RadioButton
+          name: latent_pars_free
+          optionName: latent_pars
+          optionPart: free
+          label: Estimated freely
+          enable: (!use_theta && !itemtype:ULL && ((use_fixed && fixed_mode_precal) || itemtype:Rasch || (itemtype:gpcmIRT && (restrict_rsm || restrict_pcm)) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm && restrict_hcm)))
+        - type: RadioButton
+          name: latent_pars_fixed
+          optionName: latent_pars
+          optionPart: fixed
+          label: Fixed to
+          enable: (!use_theta && !itemtype:ULL)
+          children:
           - type: LayoutBox
-            contentLink: (itemtype:never_shown)
+            style: inline
+            margin: none
             children:
-              - type: RadioButton
-                name: ota_shape_none
-                optionName: ota_shape
-                optionPart: none
-                label: None
+            - type: TextBox
+              name: latent_mean
+              format: number
+              width: normal
+              enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
+            - type: TextBox
+              name: latent_var
+              format: number
+              width: normal
+              enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
+      - type: Label
+        label: Latent distribution density
+        children:
+        - type: RadioButton
+          name: dentype_Gaussian
+          optionName: dentype
+          optionPart: Gaussian
+          enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+          label: Gaussian
+        - type: RadioButton
+          name: dentype_EH
+          optionName: dentype
+          optionPart: EH
+          enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+          label: Empirical histograms
+        - type: RadioButton
+          name: dentype_EHW
+          optionName: dentype
+          optionPart: EHW
+          enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+          label: Woods' empirical histograms
+        - type: RadioButton
+          name: dentype_Davidian
+          optionName: dentype
+          optionPart: Davidian
+          enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+          label: Davidian curve
+          style: inline
+          verticalAlignment: center
+          children:
+          - type: TextBox
+            name: davidian
+            label: ''
+            format: number
+            width: small
+            enable: ((dentype_Davidian && !itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
+      - type: Label
+        label: Latent trait range
+        children:
+        - type: RadioButton
+          name: plot_range_auto
+          optionName: plot_range
+          optionPart: auto
+          label: Automatic
+        - type: RadioButton
+          name: plot_range_fixed
+          optionName: plot_range
+          optionPart: fixed
+          label: Custom
+          children:
+          - type: LayoutBox
+            style: inline
+            margin: none
+            children:
+            - type: TextBox
+              name: plot_theta_l
+              format: number
+              width: small
+              enable: (plot_range:fixed)
+              label: From
+            - type: TextBox
+              name: plot_theta_u
+              format: number
+              width: small
+              enable: (plot_range:fixed)
+              label: to
+      - type: CheckBox
+        name: emp_range
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        children:
+        - type: RadioButton
+          name: emp_method_total
+          optionName: emp_method
+          optionPart: total
+          label: Based on total score extrapolation with clipping of
+          style: inline
+          verticalAlignment: center
+          enable: (emp_range && (!itemtype:nominal && !itemtype:ideal && !itemtype:ggum && !itemtype:ghcm) && !(use_fixed && fixed_mode_calibrated))
+          children:
+          - type: TextBox
+            name: emp_clip
+            label: ''
+            format: number
+            width: normal
+            enable: (emp_range && emp_method_total && (!itemtype:nominal && !itemtype:ideal && !itemtype:ggum && !itemtype:ghcm) && !(use_fixed && fixed_mode_calibrated))
+        - type: RadioButton
+          name: emp_method_eap
+          optionName: emp_method
+          optionPart: eap
+          label: Based on EAP scores
+          enable: (emp_range && !(use_fixed && fixed_mode_calibrated))
+      - type: CollapseBox
+        label: Ability Estimates
+        collapsed: true
+        name: theta_box
+        children:
+        - type: CheckBox
+          name: use_theta
+          enable: (!((itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && restrict_rsm) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm && restrict_hcm)))
+          events:
+            change: ./irtotd.events::onChange_use_theta
+    - type: CollapseBox
+      label: Item Parameters
+      collapsed: true
+      name: pars_box
+      children:
+      - type: Label
+        label: Parameterization
+        children:
+        - type: RadioButton
+          name: parameterization_slopeint
+          optionName: parameterization
+          optionPart: slopeint
+          enable: (!itemtype:ideal && !itemtype:ggum && !itemtype:ULL && !(itemtype:graded && restrict_grsm) && !(itemtype:gpcmIRT && restrict_rsm))
+          events:
+            change: ./irtotd.events::onChange_parameterization
+          label: Slope-intercept
+        - type: RadioButton
+          name: parameterization_discdiff
+          optionName: parameterization
+          optionPart: discdiff
+          enable: (!itemtype:ideal && !itemtype:ggum && !itemtype:ULL && !(itemtype:graded && restrict_grsm) && !(itemtype:gpcmIRT && restrict_rsm))
+          events:
+            change: ./irtotd.events::onChange_parameterization
+          label: Discrimination-difficulty
+      - type: CheckBox
+        name: coef_ci
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        events:
+          change: ./irtotd.events::onChange_coef_ci
+      - type: CheckBox
+        name: coef_se
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        events:
+          change: ./irtotd.events::onChange_coef_se
+      - type: ComboBox
+        name: se_type
+        enable: (((coef_ci || coef_se) && !(use_fixed && fixed_mode_calibrated)) || (use_fixed && fixed_mode_test))
+      - type: TextBox
+        name: ci_level
+        label: ''
+        suffix: '% confidence interval'
+        format: number
+        width: small
+      - type: Label
+        label: Asymptote
+        children:
+        - type: LayoutBox
+          style: inline
+          margin: none
+          children:
           - type: RadioButton
-            name: ota_shape_peak
-            optionName: ota_shape
-            optionPart: peak
-            label: Peak at
-            children:
-              - type: LayoutBox
-                style: inline
-                children:
-                  - type: TextBox
-                    name: ota_peak
-                    label: ''
-                    width: normal
-                    enable: (ota_shape:peak)
-                    format: string
-                  - type: Label
-                    label: ' '
-                  - type: Label
-                    label: with standard deviation
-                  - type: TextBox
-                    name: ota_peak_sd
-                    label: ''
-                    width: normal
-                    enable: (ota_shape:peak)
-                    format: string
-              - type: LayoutBox
-                style: inline
-                children:
-                  - type: Label
-                    label: Relative information at the peak
-                    name: ota_lab_peak
-                  - type: TextBox
-                    name: ota_peak_max
-                    label: ''
-                    width: normal
-                    enable: (ota_shape:peak)
-                    format: string
+            name: asymptote_lower
+            optionName: asymptote
+            optionPart: lower
+            label: Lower
+            enable: (itemtype:3PL)
             events:
-              change: ./irtotd.events::onChange_ota_shape
+              change: ./irtotd.events::onChange_asymptote
           - type: RadioButton
-            name: ota_shape_custom
-            optionName: ota_shape
-            optionPart: custom
-            label: Custom shape with
-            children:
-              - type: TextBox
-                name: ota_ncp
-                label: ''
-                width: small
-                suffix: control points
-                enable: (ota_shape:custom)
-                events:
-                  change: ./irtotd.events::onChange_ota_ncp
-                format: string
+            name: asymptote_upper
+            optionName: asymptote
+            optionPart: upper
+            label: Upper
+            enable: (itemtype:3PL)
             events:
-              change: ./irtotd.events::onChange_ota_shape
+              change: ./irtotd.events::onChange_asymptote
+      - type: CheckBox
+        name: use_fixed
+        enable: (!((itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && (restrict_rsm || restrict_pcm)) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm && restrict_hcm)))
+        stretchFactor: 1
+        events:
+          change: ./irtotd.events::onChange_use_fixed
+      - type: Label
+        label: Use as
+        children:
+        - type: RadioButton
+          name: fixed_mode_precal
+          optionName: fixed_mode
+          optionPart: precal
+          label: Fixed parameters for estimation
+          enable: (use_fixed)
+          events:
+            change: ./irtotd.events::onChange_fixed_mode
+        - type: RadioButton
+          name: fixed_mode_test
+          optionName: fixed_mode
+          optionPart: test
+          label: Values for parameter testing
+          enable: (use_fixed)
+          events:
+            change: ./irtotd.events::onChange_fixed_mode
+        - type: RadioButton
+          name: fixed_mode_calibrated
+          optionName: fixed_mode
+          optionPart: calibrated
+          label: Calibrated item parameters
+          enable: (use_fixed)
+          events:
+            change: ./irtotd.events::onChange_fixed_mode
+    - type: CollapseBox
+      label: Scoring
+      collapsed: true
+      name: key_box
+      children:
+      - type: CheckBox
+        name: use_nested
+        enable: (itemtype:2PL || itemtype:3PL || itemtype:4PL)
+        stretchFactor: 1
+        events:
+          change: ./irtotd.events::onChange_use_nested
       - type: ListBox
-        name: ota_ctrl
+        name: key_table
         showColumnHeaders: true
         fullRowSelect: true
         height: auto
         stretchFactor: 1
-        enable: (ota_shape:custom)
         columns:
-          - name: lab
-            label: ''
-            selectable: false
-            stretchFactor: 1
-            template:
-              type: Label
-          - name: c1
-            label: Point 1
-            selectable: false
-            headerAlign: center
-            stretchFactor: 1
-            minWidth: 64
-            maxWidth: 90
-            template:
-              type: TextBox
-              format: string
-              horizontalAlignment: center
-              width: small
-          - name: c2
-            label: Point 2
-            selectable: false
-            headerAlign: center
-            stretchFactor: 1
-            minWidth: 64
-            maxWidth: 90
-            template:
-              type: TextBox
-              format: string
-              horizontalAlignment: center
-              width: small
-          - name: c3
-            label: Point 3
-            selectable: false
-            headerAlign: center
-            stretchFactor: 1
-            minWidth: 64
-            maxWidth: 90
-            template:
-              type: TextBox
-              format: string
-              horizontalAlignment: center
-              width: small
-          - name: c4
-            label: Point 4
-            selectable: false
-            headerAlign: center
-            stretchFactor: 1
-            minWidth: 64
-            maxWidth: 90
-            template:
-              type: TextBox
-              format: string
-              horizontalAlignment: center
-              width: small
-          - name: c5
-            label: Point 5
-            selectable: false
-            headerAlign: center
-            stretchFactor: 1
-            minWidth: 64
-            maxWidth: 90
-            template:
-              type: TextBox
-              format: string
-              horizontalAlignment: center
-              width: small
-          - name: c6
-            label: Point 6
-            selectable: false
-            headerAlign: center
-            stretchFactor: 1
-            minWidth: 64
-            maxWidth: 90
-            template:
-              type: TextBox
-              format: string
-              horizontalAlignment: center
-              width: small
-          - name: c7
-            label: Point 7
-            selectable: false
-            headerAlign: center
-            stretchFactor: 1
-            minWidth: 64
-            maxWidth: 90
-            template:
-              type: TextBox
-              format: string
-              horizontalAlignment: center
-              width: small
-          - name: c8
-            label: Point 8
-            selectable: false
-            headerAlign: center
-            stretchFactor: 1
-            minWidth: 64
-            maxWidth: 90
-            template:
-              type: TextBox
-              format: string
-              horizontalAlignment: center
-              width: small
-          - name: c9
-            label: Point 9
-            selectable: false
-            headerAlign: center
-            stretchFactor: 1
-            minWidth: 64
-            maxWidth: 90
-            template:
-              type: TextBox
-              format: string
-              horizontalAlignment: center
-              width: small
-          - name: c10
-            label: Point 10
-            selectable: false
-            headerAlign: center
-            stretchFactor: 1
-            minWidth: 64
-            maxWidth: 90
-            template:
-              type: TextBox
-              format: string
-              horizontalAlignment: center
-              width: small
-      - type: CheckBox
-        name: ota_range
-      - type: LayoutBox
-        style: inline
-        margin: none
-        children:
-          - type: TextBox
-            name: ota_rfrom
-            label: ''
-            width: normal
-            enable: (ota_range)
+        - name: item
+          label: Item
+          selectable: false
+          stretchFactor: 1
+          template:
+            type: Label
+          headerAlign: left
+        - name: key
+          label: Correct answer
+          selectable: false
+          headerAlign: center
+          stretchFactor: 1
+          minWidth: 48
+          maxWidth: 64
+          template:
+            type: TextBox
             format: string
-          - type: Label
-            label: ' '
-          - type: Label
-            label: to
-          - type: TextBox
-            name: ota_rto
-            label: ''
             width: normal
-            enable: (ota_range)
-            format: string
-          - type: Label
-            label: ' '
-          - type: Label
-            label: with a step of
-          - type: TextBox
-            name: ota_rstep
-            label: ''
-            width: normal
-            enable: (ota_range)
-            format: string
-      - type: CheckBox
-        name: ota_levels
-        events:
-          change: ./irtotd.events::onChange_ota_levels
-      - type: LayoutBox
-        style: inline
-        margin: none
-        children:
-          - type: TextBox
-            name: ota_lev1
-            label: ''
-            width: normal
-            enable: (ota_levels)
-            events:
-              change: ./irtotd.events::onChange_ota_lev
-            format: string
-          - type: Label
-            label: ' '
-          - type: TextBox
-            name: ota_lev2
-            label: ''
-            width: normal
-            enable: (ota_levels)
-            events:
-              change: ./irtotd.events::onChange_ota_lev
-            format: string
-          - type: Label
-            label: ' '
-          - type: TextBox
-            name: ota_lev3
-            label: ''
-            width: normal
-            enable: (ota_levels)
-            events:
-              change: ./irtotd.events::onChange_ota_lev
-            format: string
-      - type: LayoutBox
-        style: inline
-        margin: none
-        name: ota_row2
-        children:
-          - type: TextBox
-            name: ota_lev4
-            label: ''
-            width: normal
-            enable: (ota_levels)
-            events:
-              change: ./irtotd.events::onChange_ota_lev
-            format: string
-          - type: Label
-            label: ' '
-          - type: TextBox
-            name: ota_lev5
-            label: ''
-            width: normal
-            enable: (ota_levels)
-            events:
-              change: ./irtotd.events::onChange_ota_lev
-            format: string
-          - type: Label
-            label: ' '
-          - type: TextBox
-            name: ota_lev6
-            label: ''
-            width: normal
-            enable: (ota_levels)
-            events:
-              change: ./irtotd.events::onChange_ota_lev
-            format: string
-      - type: LayoutBox
-        style: inline
-        margin: none
-        name: ota_row3
-        children:
-          - type: TextBox
-            name: ota_lev7
-            label: ''
-            width: normal
-            enable: (ota_levels)
-            events:
-              change: ./irtotd.events::onChange_ota_lev
-            format: string
-          - type: Label
-            label: ' '
-          - type: TextBox
-            name: ota_lev8
-            label: ''
-            width: normal
-            enable: (ota_levels)
-            events:
-              change: ./irtotd.events::onChange_ota_lev
-            format: string
-          - type: Label
-            label: ' '
-          - type: TextBox
-            name: ota_lev9
-            label: ''
-            width: normal
-            enable: (ota_levels)
-            events:
-              change: ./irtotd.events::onChange_ota_lev
-            format: string
-      - type: LayoutBox
-        style: inline
-        margin: none
-        name: ota_row4
-        children:
-          - type: TextBox
-            name: ota_lev10
-            label: ''
-            width: normal
-            enable: (ota_levels)
-            events:
-              change: ./irtotd.events::onChange_ota_lev
-            format: string
+            horizontalAlignment: center
+    - type: CollapseBox
+      label: Technical Specifications
+      collapsed: true
+      name: tech_box
+      children:
+      - type: ComboBox
+        name: estimator
+        enable: (!(use_fixed && fixed_mode_calibrated))
+      - type: TextBox
+        name: iter
+        enable: (!(use_fixed && fixed_mode_calibrated))
+        format: number
+      - type: TextBox
+        name: tol
+        format: number
+      - type: ComboBox
+        name: optimizer
+        enable: (estimator:EM || estimator:QMCEM || estimator:MCEM || estimator:SEM || estimator:BL)
+      - type: ComboBox
+        name: accelerate
+      - type: TextBox
+        name: fit_bins
+        format: number
+        width: normal
+      - type: TextBox
+        name: seed
+        format: number
+      - type: TextBox
+        name: plot_timer
+        format: number
+        suffix: seconds
+        width: small
+      - type: TextBox
+        name: maxquad
+        format: number
+        width: normal

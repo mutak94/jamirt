@@ -2,10 +2,6 @@ name: IRTEQ
 title: Test Form Equating
 jrs: '1.1'
 items:
-- name: message
-  title: ''
-  type: Html
-  visible: false
 - name: eqPars
   title: Item Parameters
   type: Table
@@ -137,6 +133,7 @@ items:
   - eq_direction
   - eq_anchor_mode
   - eq_anchors
+  - eq_form
   - eq_name1
   - eq_name2
   columns:
@@ -287,6 +284,7 @@ items:
   - eq_direction
   - eq_anchor_mode
   - eq_anchors
+  - eq_form
   - eq_m_sl
   - eq_m_hb
   - eq_m_mm
@@ -454,6 +452,7 @@ items:
   - eq_direction
   - eq_anchor_mode
   - eq_anchors
+  - eq_form
   - eq_m_sl
   - eq_m_hb
   - eq_m_mm
@@ -618,6 +617,7 @@ items:
   - eq_direction
   - eq_anchor_mode
   - eq_anchors
+  - eq_form
   - eq_m_sl
   - eq_m_hb
   - eq_m_mm
@@ -759,6 +759,7 @@ items:
   - eq_direction
   - eq_anchor_mode
   - eq_anchors
+  - eq_form
   - eq_m_sl
   - eq_m_hb
   - eq_m_mm
@@ -778,21 +779,432 @@ items:
   varTitle: Equated ability
   varDescription: Ability estimates (EAP) on the scale of the target form
   measureType: continuous
-  clearWith: []
+  clearWith:
+  - items
+  - itemtype
+  - restrict_grsm
+  - restrict_rsm
+  - restrict_pcm
+  - restrict_gum
+  - restrict_hcm
+  - estimator
+  - iter
+  - tol
+  - optimizer
+  - accelerate
+  - maxquad
+  - dentype
+  - latent_pars
+  - latent_mean
+  - latent_var
+  - davidian
+  - known_theta
+  - use_fixed
+  - fixed_mode
+  - use_nested
+  - key_table
+  - pars_ncat
+  - use_theta
+  - asymptote
+  - pars_Rasch
+  - pars_2PL
+  - pars_3PL
+  - pars_3PLu
+  - pars_4PL
+  - pars_5PL
+  - pars_ideal
+  - pars_graded_2
+  - pars_graded_3
+  - pars_graded_4
+  - pars_graded_5
+  - pars_graded_6
+  - pars_graded_7
+  - pars_graded_8
+  - pars_graded_9
+  - pars_graded_10
+  - pars_gpcmIRT_2
+  - pars_gpcmIRT_3
+  - pars_gpcmIRT_4
+  - pars_gpcmIRT_5
+  - pars_gpcmIRT_6
+  - pars_gpcmIRT_7
+  - pars_gpcmIRT_8
+  - pars_gpcmIRT_9
+  - pars_gpcmIRT_10
+  - pars_nominal_2
+  - pars_nominal_3
+  - pars_nominal_4
+  - pars_nominal_5
+  - pars_nominal_6
+  - pars_nominal_7
+  - pars_nominal_8
+  - pars_nominal_9
+  - pars_nominal_10
+  - pars_ggum_2
+  - pars_ggum_3
+  - pars_ggum_4
+  - pars_ggum_5
+  - pars_ggum_6
+  - pars_ggum_7
+  - pars_ggum_8
+  - pars_ggum_9
+  - pars_ggum_10
+  - pars_ghcm_2
+  - pars_ghcm_3
+  - pars_ghcm_4
+  - pars_ghcm_5
+  - pars_ghcm_6
+  - pars_ghcm_7
+  - pars_ghcm_8
+  - pars_ghcm_9
+  - pars_ghcm_10
+  - pars_ULL_2
+  - pars_ULL_3
+  - pars_ULL_4
+  - pars_ULL_5
+  - pars_ULL_6
+  - pars_ULL_7
+  - pars_ULL_8
+  - pars_ULL_9
+  - pars_ULL_10
+  - pars_Rasch_si
+  - pars_2PL_si
+  - pars_3PL_si
+  - pars_3PLu_si
+  - pars_4PL_si
+  - pars_5PL_si
+  - pars_graded_si_2
+  - pars_graded_si_3
+  - pars_graded_si_4
+  - pars_graded_si_5
+  - pars_graded_si_6
+  - pars_graded_si_7
+  - pars_graded_si_8
+  - pars_graded_si_9
+  - pars_graded_si_10
+  - pars_gpcmIRT_si_2
+  - pars_gpcmIRT_si_3
+  - pars_gpcmIRT_si_4
+  - pars_gpcmIRT_si_5
+  - pars_gpcmIRT_si_6
+  - pars_gpcmIRT_si_7
+  - pars_gpcmIRT_si_8
+  - pars_gpcmIRT_si_9
+  - pars_gpcmIRT_si_10
+  - pars_nominal_si_2
+  - pars_nominal_si_3
+  - pars_nominal_si_4
+  - pars_nominal_si_5
+  - pars_nominal_si_6
+  - pars_nominal_si_7
+  - pars_nominal_si_8
+  - pars_nominal_si_9
+  - pars_nominal_si_10
+  - se_type
+  - eq_direction
+  - eq_anchor_mode
+  - eq_anchors
+  - eq_form
+  - eq_name1
+  - eq_name2
+  - eq_m_sl
+  - eq_m_hb
+  - eq_m_mm
+  - eq_m_ms
+  - eq_m_mg
+  - eq_sym_sl
+  - eq_sym_hb
+  - coef_ci
+  - coef_se
+  - ci_level
 - name: eq_score
   title: Equated observed scores
   type: Output
   varTitle: Equated score
   varDescription: Observed total score on the scale of the target form (observed-score equating)
   measureType: continuous
-  clearWith: []
+  clearWith:
+  - items
+  - itemtype
+  - restrict_grsm
+  - restrict_rsm
+  - restrict_pcm
+  - restrict_gum
+  - restrict_hcm
+  - estimator
+  - iter
+  - tol
+  - optimizer
+  - accelerate
+  - maxquad
+  - dentype
+  - latent_pars
+  - latent_mean
+  - latent_var
+  - davidian
+  - known_theta
+  - use_fixed
+  - fixed_mode
+  - use_nested
+  - key_table
+  - pars_ncat
+  - use_theta
+  - asymptote
+  - pars_Rasch
+  - pars_2PL
+  - pars_3PL
+  - pars_3PLu
+  - pars_4PL
+  - pars_5PL
+  - pars_ideal
+  - pars_graded_2
+  - pars_graded_3
+  - pars_graded_4
+  - pars_graded_5
+  - pars_graded_6
+  - pars_graded_7
+  - pars_graded_8
+  - pars_graded_9
+  - pars_graded_10
+  - pars_gpcmIRT_2
+  - pars_gpcmIRT_3
+  - pars_gpcmIRT_4
+  - pars_gpcmIRT_5
+  - pars_gpcmIRT_6
+  - pars_gpcmIRT_7
+  - pars_gpcmIRT_8
+  - pars_gpcmIRT_9
+  - pars_gpcmIRT_10
+  - pars_nominal_2
+  - pars_nominal_3
+  - pars_nominal_4
+  - pars_nominal_5
+  - pars_nominal_6
+  - pars_nominal_7
+  - pars_nominal_8
+  - pars_nominal_9
+  - pars_nominal_10
+  - pars_ggum_2
+  - pars_ggum_3
+  - pars_ggum_4
+  - pars_ggum_5
+  - pars_ggum_6
+  - pars_ggum_7
+  - pars_ggum_8
+  - pars_ggum_9
+  - pars_ggum_10
+  - pars_ghcm_2
+  - pars_ghcm_3
+  - pars_ghcm_4
+  - pars_ghcm_5
+  - pars_ghcm_6
+  - pars_ghcm_7
+  - pars_ghcm_8
+  - pars_ghcm_9
+  - pars_ghcm_10
+  - pars_ULL_2
+  - pars_ULL_3
+  - pars_ULL_4
+  - pars_ULL_5
+  - pars_ULL_6
+  - pars_ULL_7
+  - pars_ULL_8
+  - pars_ULL_9
+  - pars_ULL_10
+  - pars_Rasch_si
+  - pars_2PL_si
+  - pars_3PL_si
+  - pars_3PLu_si
+  - pars_4PL_si
+  - pars_5PL_si
+  - pars_graded_si_2
+  - pars_graded_si_3
+  - pars_graded_si_4
+  - pars_graded_si_5
+  - pars_graded_si_6
+  - pars_graded_si_7
+  - pars_graded_si_8
+  - pars_graded_si_9
+  - pars_graded_si_10
+  - pars_gpcmIRT_si_2
+  - pars_gpcmIRT_si_3
+  - pars_gpcmIRT_si_4
+  - pars_gpcmIRT_si_5
+  - pars_gpcmIRT_si_6
+  - pars_gpcmIRT_si_7
+  - pars_gpcmIRT_si_8
+  - pars_gpcmIRT_si_9
+  - pars_gpcmIRT_si_10
+  - pars_nominal_si_2
+  - pars_nominal_si_3
+  - pars_nominal_si_4
+  - pars_nominal_si_5
+  - pars_nominal_si_6
+  - pars_nominal_si_7
+  - pars_nominal_si_8
+  - pars_nominal_si_9
+  - pars_nominal_si_10
+  - se_type
+  - eq_direction
+  - eq_anchor_mode
+  - eq_anchors
+  - eq_form
+  - eq_name1
+  - eq_name2
+  - eq_m_sl
+  - eq_m_hb
+  - eq_m_mm
+  - eq_m_ms
+  - eq_m_mg
+  - eq_sym_sl
+  - eq_sym_hb
+  - coef_ci
+  - coef_se
+  - ci_level
 - name: eq_true
   title: Equated true scores
   type: Output
   varTitle: Equated true score
   varDescription: Total score on the scale of the target form (true-score equating)
   measureType: continuous
-  clearWith: []
+  clearWith:
+  - items
+  - itemtype
+  - restrict_grsm
+  - restrict_rsm
+  - restrict_pcm
+  - restrict_gum
+  - restrict_hcm
+  - estimator
+  - iter
+  - tol
+  - optimizer
+  - accelerate
+  - maxquad
+  - dentype
+  - latent_pars
+  - latent_mean
+  - latent_var
+  - davidian
+  - known_theta
+  - use_fixed
+  - fixed_mode
+  - use_nested
+  - key_table
+  - pars_ncat
+  - use_theta
+  - asymptote
+  - pars_Rasch
+  - pars_2PL
+  - pars_3PL
+  - pars_3PLu
+  - pars_4PL
+  - pars_5PL
+  - pars_ideal
+  - pars_graded_2
+  - pars_graded_3
+  - pars_graded_4
+  - pars_graded_5
+  - pars_graded_6
+  - pars_graded_7
+  - pars_graded_8
+  - pars_graded_9
+  - pars_graded_10
+  - pars_gpcmIRT_2
+  - pars_gpcmIRT_3
+  - pars_gpcmIRT_4
+  - pars_gpcmIRT_5
+  - pars_gpcmIRT_6
+  - pars_gpcmIRT_7
+  - pars_gpcmIRT_8
+  - pars_gpcmIRT_9
+  - pars_gpcmIRT_10
+  - pars_nominal_2
+  - pars_nominal_3
+  - pars_nominal_4
+  - pars_nominal_5
+  - pars_nominal_6
+  - pars_nominal_7
+  - pars_nominal_8
+  - pars_nominal_9
+  - pars_nominal_10
+  - pars_ggum_2
+  - pars_ggum_3
+  - pars_ggum_4
+  - pars_ggum_5
+  - pars_ggum_6
+  - pars_ggum_7
+  - pars_ggum_8
+  - pars_ggum_9
+  - pars_ggum_10
+  - pars_ghcm_2
+  - pars_ghcm_3
+  - pars_ghcm_4
+  - pars_ghcm_5
+  - pars_ghcm_6
+  - pars_ghcm_7
+  - pars_ghcm_8
+  - pars_ghcm_9
+  - pars_ghcm_10
+  - pars_ULL_2
+  - pars_ULL_3
+  - pars_ULL_4
+  - pars_ULL_5
+  - pars_ULL_6
+  - pars_ULL_7
+  - pars_ULL_8
+  - pars_ULL_9
+  - pars_ULL_10
+  - pars_Rasch_si
+  - pars_2PL_si
+  - pars_3PL_si
+  - pars_3PLu_si
+  - pars_4PL_si
+  - pars_5PL_si
+  - pars_graded_si_2
+  - pars_graded_si_3
+  - pars_graded_si_4
+  - pars_graded_si_5
+  - pars_graded_si_6
+  - pars_graded_si_7
+  - pars_graded_si_8
+  - pars_graded_si_9
+  - pars_graded_si_10
+  - pars_gpcmIRT_si_2
+  - pars_gpcmIRT_si_3
+  - pars_gpcmIRT_si_4
+  - pars_gpcmIRT_si_5
+  - pars_gpcmIRT_si_6
+  - pars_gpcmIRT_si_7
+  - pars_gpcmIRT_si_8
+  - pars_gpcmIRT_si_9
+  - pars_gpcmIRT_si_10
+  - pars_nominal_si_2
+  - pars_nominal_si_3
+  - pars_nominal_si_4
+  - pars_nominal_si_5
+  - pars_nominal_si_6
+  - pars_nominal_si_7
+  - pars_nominal_si_8
+  - pars_nominal_si_9
+  - pars_nominal_si_10
+  - se_type
+  - eq_direction
+  - eq_anchor_mode
+  - eq_anchors
+  - eq_form
+  - eq_name1
+  - eq_name2
+  - eq_m_sl
+  - eq_m_hb
+  - eq_m_mm
+  - eq_m_ms
+  - eq_m_mg
+  - eq_sym_sl
+  - eq_sym_hb
+  - coef_ci
+  - coef_se
+  - ci_level
 - name: iccGroup
   title: Item Characteristic Curves
   type: Group
@@ -941,6 +1353,7 @@ items:
     - eq_direction
     - eq_anchor_mode
     - eq_anchors
+    - eq_form
     - eq_m_sl
     - eq_m_hb
     - eq_m_mm
@@ -1097,6 +1510,7 @@ items:
     - eq_direction
     - eq_anchor_mode
     - eq_anchors
+    - eq_form
     - eq_m_sl
     - eq_m_hb
     - eq_m_mm
@@ -1249,6 +1663,7 @@ items:
   - eq_direction
   - eq_anchor_mode
   - eq_anchors
+  - eq_form
   - eq_m_sl
   - eq_m_hb
   - eq_m_mm
@@ -1662,6 +2077,7 @@ items:
   visible: false
   columns: []
   clearWith:
+  - eq_form
   - items
   - itemtype
   - restrict_grsm
@@ -1787,6 +2203,7 @@ items:
   visible: false
   columns: []
   clearWith:
+  - eq_form
   - items
   - itemtype
   - restrict_grsm

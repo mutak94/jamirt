@@ -2,10 +2,6 @@ name: IRTCAL
 title: Calibration Design
 jrs: '1.1'
 items:
-- name: message
-  title: ''
-  type: Html
-  visible: false
 - name: calCriteria
   title: Design Efficiency
   type: Table
@@ -673,16 +669,32 @@ items:
   - name: group
     title: Group
     type: text
-  - name: score
-    title: Routing score
-    type: text
+  - name: score_lo
+    title: From
+    superTitle: Routing score
+    type: integer
     visible: (cal_ms_mode:routing || cal_stage:first)
-  - name: range
-    title: Abilities
-    type: text
-  - name: diff
-    title: Item difficulties (b)
-    type: text
+  - name: score_hi
+    title: To
+    superTitle: Routing score
+    type: integer
+    visible: (cal_ms_mode:routing || cal_stage:first)
+  - name: range_lo
+    title: From
+    superTitle: Abilities
+    type: number
+  - name: range_hi
+    title: To
+    superTitle: Abilities
+    type: number
+  - name: diff_lo
+    title: From
+    superTitle: Item difficulties (b)
+    type: number
+  - name: diff_hi
+    title: To
+    superTitle: Item difficulties (b)
+    type: number
   - name: persons
     title: Persons
     type: integer

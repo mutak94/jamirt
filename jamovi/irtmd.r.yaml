@@ -137,16 +137,7 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     columns:
     - name: Index
       title: Fit index
@@ -311,16 +302,7 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     columns:
     - name: Index
       title: Index
@@ -466,16 +448,7 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     columns:
     - name: item
       title: Item
@@ -613,16 +586,7 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     columns:
     - name: stat
       title: ''
@@ -762,26 +726,7 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
-    - dim_name1
-    - dim_name2
-    - dim_name3
-    - dim_name4
-    - dim_name5
-    - dim_name6
-    - dim_name7
-    - dim_name8
-    - dim_name9
-    - dim_name10
+    - dims
     columns:
     - name: dim
       title: ''
@@ -923,28 +868,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - std_comm
     - std_eigen
-    - dim_name1
-    - dim_name2
-    - dim_name3
-    - dim_name4
-    - dim_name5
-    - dim_name6
-    - dim_name7
-    - dim_name8
-    - dim_name9
-    - dim_name10
+    - dims
     columns:
     - name: item
       title: ''
@@ -1089,29 +1016,11 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - md_discdiff
-    - dim_name1
-    - dim_name2
-    - dim_name3
-    - dim_name4
-    - dim_name5
-    - dim_name6
-    - dim_name7
-    - dim_name8
-    - dim_name9
-    - dim_name10
+    - dims
   - name: DimCor
-    title: Correlations between dimensions
+    title: Correlations between Dimensions
     type: Table
     columns:
     - name: dim
@@ -1246,26 +1155,7 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
-    - dim_name1
-    - dim_name2
-    - dim_name3
-    - dim_name4
-    - dim_name5
-    - dim_name6
-    - dim_name7
-    - dim_name8
-    - dim_name9
-    - dim_name10
+    - dims
   - name: ThrEqui
     title: Threshold Equidistance Test
     type: Table
@@ -1402,16 +1292,7 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     columns:
     - name: group
       title: Group
@@ -1585,58 +1466,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     width: 450
     height: 450
@@ -1788,58 +1621,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     width: 450
     height: 450
@@ -1992,58 +1777,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     width: 450
     height: 450
@@ -2197,58 +1934,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     width: 450
     height: 450
@@ -2401,58 +2090,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     width: 450
     height: 450
@@ -2605,58 +2246,10 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
   - view_az
   - view_el
-  - pd_inc1
-  - pd_inc2
-  - pd_inc3
-  - pd_inc4
-  - pd_inc5
-  - pd_inc6
-  - pd_inc7
-  - pd_inc8
-  - pd_inc9
-  - pd_inc10
-  - pd_fix1
-  - pd_fix2
-  - pd_fix3
-  - pd_fix4
-  - pd_fix5
-  - pd_fix6
-  - pd_fix7
-  - pd_fix8
-  - pd_fix9
-  - pd_fix10
-  - pd_fixv1
-  - pd_fixv2
-  - pd_fixv3
-  - pd_fixv4
-  - pd_fixv5
-  - pd_fixv6
-  - pd_fixv7
-  - pd_fixv8
-  - pd_fixv9
-  - pd_fixv10
-  - pd_var1
-  - pd_var2
-  - pd_var3
-  - pd_var4
-  - pd_var5
-  - pd_var6
-  - pd_var7
-  - pd_var8
-  - pd_var9
-  - pd_var10
+  - pd_dims
   - pd_values
   width: 450
   height: 450
@@ -2794,16 +2387,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
   columns:
   - name: item
     title: Item
@@ -2975,58 +2559,10 @@ items:
       - cor_mode
       - cor_values
       - response_model
-      - dim1
-      - dim2
-      - dim3
-      - dim4
-      - dim5
-      - dim6
-      - dim7
-      - dim8
-      - dim9
-      - dim10
+      - dims
       - view_az
       - view_el
-      - pd_inc1
-      - pd_inc2
-      - pd_inc3
-      - pd_inc4
-      - pd_inc5
-      - pd_inc6
-      - pd_inc7
-      - pd_inc8
-      - pd_inc9
-      - pd_inc10
-      - pd_fix1
-      - pd_fix2
-      - pd_fix3
-      - pd_fix4
-      - pd_fix5
-      - pd_fix6
-      - pd_fix7
-      - pd_fix8
-      - pd_fix9
-      - pd_fix10
-      - pd_fixv1
-      - pd_fixv2
-      - pd_fixv3
-      - pd_fixv4
-      - pd_fixv5
-      - pd_fixv6
-      - pd_fixv7
-      - pd_fixv8
-      - pd_fixv9
-      - pd_fixv10
-      - pd_var1
-      - pd_var2
-      - pd_var3
-      - pd_var4
-      - pd_var5
-      - pd_var6
-      - pd_var7
-      - pd_var8
-      - pd_var9
-      - pd_var10
+      - pd_dims
       - pd_values
       width: 450
       height: 450
@@ -3174,58 +2710,10 @@ items:
       - cor_mode
       - cor_values
       - response_model
-      - dim1
-      - dim2
-      - dim3
-      - dim4
-      - dim5
-      - dim6
-      - dim7
-      - dim8
-      - dim9
-      - dim10
+      - dims
       - view_az
       - view_el
-      - pd_inc1
-      - pd_inc2
-      - pd_inc3
-      - pd_inc4
-      - pd_inc5
-      - pd_inc6
-      - pd_inc7
-      - pd_inc8
-      - pd_inc9
-      - pd_inc10
-      - pd_fix1
-      - pd_fix2
-      - pd_fix3
-      - pd_fix4
-      - pd_fix5
-      - pd_fix6
-      - pd_fix7
-      - pd_fix8
-      - pd_fix9
-      - pd_fix10
-      - pd_fixv1
-      - pd_fixv2
-      - pd_fixv3
-      - pd_fixv4
-      - pd_fixv5
-      - pd_fixv6
-      - pd_fixv7
-      - pd_fixv8
-      - pd_fixv9
-      - pd_fixv10
-      - pd_var1
-      - pd_var2
-      - pd_var3
-      - pd_var4
-      - pd_var5
-      - pd_var6
-      - pd_var7
-      - pd_var8
-      - pd_var9
-      - pd_var10
+      - pd_dims
       - pd_values
       width: 450
       height: 450
@@ -3373,58 +2861,10 @@ items:
       - cor_mode
       - cor_values
       - response_model
-      - dim1
-      - dim2
-      - dim3
-      - dim4
-      - dim5
-      - dim6
-      - dim7
-      - dim8
-      - dim9
-      - dim10
+      - dims
       - view_az
       - view_el
-      - pd_inc1
-      - pd_inc2
-      - pd_inc3
-      - pd_inc4
-      - pd_inc5
-      - pd_inc6
-      - pd_inc7
-      - pd_inc8
-      - pd_inc9
-      - pd_inc10
-      - pd_fix1
-      - pd_fix2
-      - pd_fix3
-      - pd_fix4
-      - pd_fix5
-      - pd_fix6
-      - pd_fix7
-      - pd_fix8
-      - pd_fix9
-      - pd_fix10
-      - pd_fixv1
-      - pd_fixv2
-      - pd_fixv3
-      - pd_fixv4
-      - pd_fixv5
-      - pd_fixv6
-      - pd_fixv7
-      - pd_fixv8
-      - pd_fixv9
-      - pd_fixv10
-      - pd_var1
-      - pd_var2
-      - pd_var3
-      - pd_var4
-      - pd_var5
-      - pd_var6
-      - pd_var7
-      - pd_var8
-      - pd_var9
-      - pd_var10
+      - pd_dims
       - pd_values
       width: 450
       height: 450
@@ -3561,58 +3001,10 @@ items:
       - cor_mode
       - cor_values
       - response_model
-      - dim1
-      - dim2
-      - dim3
-      - dim4
-      - dim5
-      - dim6
-      - dim7
-      - dim8
-      - dim9
-      - dim10
+      - dims
       - view_az
       - view_el
-      - pd_inc1
-      - pd_inc2
-      - pd_inc3
-      - pd_inc4
-      - pd_inc5
-      - pd_inc6
-      - pd_inc7
-      - pd_inc8
-      - pd_inc9
-      - pd_inc10
-      - pd_fix1
-      - pd_fix2
-      - pd_fix3
-      - pd_fix4
-      - pd_fix5
-      - pd_fix6
-      - pd_fix7
-      - pd_fix8
-      - pd_fix9
-      - pd_fix10
-      - pd_fixv1
-      - pd_fixv2
-      - pd_fixv3
-      - pd_fixv4
-      - pd_fixv5
-      - pd_fixv6
-      - pd_fixv7
-      - pd_fixv8
-      - pd_fixv9
-      - pd_fixv10
-      - pd_var1
-      - pd_var2
-      - pd_var3
-      - pd_var4
-      - pd_var5
-      - pd_var6
-      - pd_var7
-      - pd_var8
-      - pd_var9
-      - pd_var10
+      - pd_dims
       - pd_values
       width: 450
       height: 450
@@ -3760,58 +3152,10 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
   - view_az
   - view_el
-  - pd_inc1
-  - pd_inc2
-  - pd_inc3
-  - pd_inc4
-  - pd_inc5
-  - pd_inc6
-  - pd_inc7
-  - pd_inc8
-  - pd_inc9
-  - pd_inc10
-  - pd_fix1
-  - pd_fix2
-  - pd_fix3
-  - pd_fix4
-  - pd_fix5
-  - pd_fix6
-  - pd_fix7
-  - pd_fix8
-  - pd_fix9
-  - pd_fix10
-  - pd_fixv1
-  - pd_fixv2
-  - pd_fixv3
-  - pd_fixv4
-  - pd_fixv5
-  - pd_fixv6
-  - pd_fixv7
-  - pd_fixv8
-  - pd_fixv9
-  - pd_fixv10
-  - pd_var1
-  - pd_var2
-  - pd_var3
-  - pd_var4
-  - pd_var5
-  - pd_var6
-  - pd_var7
-  - pd_var8
-  - pd_var9
-  - pd_var10
+  - pd_dims
   - pd_values
   width: 450
   height: 450
@@ -3960,58 +3304,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     width: 450
     height: 450
@@ -4151,69 +3447,12 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - std_load_plot
-    - dim_name1
-    - dim_name2
-    - dim_name3
-    - dim_name4
-    - dim_name5
-    - dim_name6
-    - dim_name7
-    - dim_name8
-    - dim_name9
-    - dim_name10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
   - name: AreaInfo
     title: Area Under Information Curve
@@ -4348,16 +3587,7 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     columns:
     - name: row
       title: ''
@@ -4505,58 +3735,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     width: 450
     height: 450
@@ -4700,58 +3882,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     width: 450
     height: 450
@@ -4894,58 +4028,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     width: 450
     height: 450
@@ -5088,16 +4174,7 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     columns:
     - name: row
       title: ''
@@ -5240,16 +4317,7 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     columns:
     - name: row
       title: ''
@@ -5394,16 +4462,7 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     columns:
     - name: row
       title: ''
@@ -5545,64 +4604,16 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
   - view_az
   - view_el
-  - pd_inc1
-  - pd_inc2
-  - pd_inc3
-  - pd_inc4
-  - pd_inc5
-  - pd_inc6
-  - pd_inc7
-  - pd_inc8
-  - pd_inc9
-  - pd_inc10
-  - pd_fix1
-  - pd_fix2
-  - pd_fix3
-  - pd_fix4
-  - pd_fix5
-  - pd_fix6
-  - pd_fix7
-  - pd_fix8
-  - pd_fix9
-  - pd_fix10
-  - pd_fixv1
-  - pd_fixv2
-  - pd_fixv3
-  - pd_fixv4
-  - pd_fixv5
-  - pd_fixv6
-  - pd_fixv7
-  - pd_fixv8
-  - pd_fixv9
-  - pd_fixv10
-  - pd_var1
-  - pd_var2
-  - pd_var3
-  - pd_var4
-  - pd_var5
-  - pd_var6
-  - pd_var7
-  - pd_var8
-  - pd_var9
-  - pd_var10
+  - pd_dims
   - pd_values
   width: 450
   height: 450
   renderFun: .theta_plot
 - name: Borderline
-  title: Possible misclassifications
+  title: Possible Misclassifications
   type: Table
   visible: false
   rows: 0
@@ -5729,6 +4740,7 @@ items:
   - pars_nominal_si_9
   - pars_nominal_si_10
   - fscores_method
+  - bl_cutoff_on
   - bl_cutoff
   - ci_level
   - approach
@@ -5737,36 +4749,9 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
-  - bl_cutoff1
-  - bl_cutoff2
-  - bl_cutoff3
-  - bl_cutoff4
-  - bl_cutoff5
-  - bl_cutoff6
-  - bl_cutoff7
-  - bl_cutoff8
-  - bl_cutoff9
-  - bl_cutoff10
-  - dim_name1
-  - dim_name2
-  - dim_name3
-  - dim_name4
-  - dim_name5
-  - dim_name6
-  - dim_name7
-  - dim_name8
-  - dim_name9
-  - dim_name10
+  - dims
+  - bl_dims
+  - dims
   columns:
   - name: unit
     title: ''
@@ -5921,58 +4906,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     - md_base
     width: 450
@@ -6116,58 +5053,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     - md_base
     width: 550
@@ -6299,7 +5188,6 @@ items:
     - pars_nominal_si_8
     - pars_nominal_si_9
     - pars_nominal_si_10
-    - guttman_palette
     - emp_clip
     - plot_theta_l
     - plot_theta_u
@@ -6311,58 +5199,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     - md_base
     width: 600
@@ -6509,58 +5349,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     - md_base
     width: 450
@@ -6571,7 +5363,9 @@ items:
   type: Group
   items:
   - name: pfit_plot
-    title: Person fit statistic distribution
+    refs:
+    - PerFit
+    title: Person Fit Statistic Distribution
     type: Image
     visible: false
     width: 450
@@ -6709,60 +5503,14 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
   - name: prf_plot
+    refs:
+    - PerFit
     title: Person Response Function
     type: Image
     clearWith:
@@ -6899,58 +5647,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     width: 450
     height: 450
@@ -7091,58 +5791,10 @@ items:
     - cor_mode
     - cor_values
     - response_model
-    - dim1
-    - dim2
-    - dim3
-    - dim4
-    - dim5
-    - dim6
-    - dim7
-    - dim8
-    - dim9
-    - dim10
+    - dims
     - view_az
     - view_el
-    - pd_inc1
-    - pd_inc2
-    - pd_inc3
-    - pd_inc4
-    - pd_inc5
-    - pd_inc6
-    - pd_inc7
-    - pd_inc8
-    - pd_inc9
-    - pd_inc10
-    - pd_fix1
-    - pd_fix2
-    - pd_fix3
-    - pd_fix4
-    - pd_fix5
-    - pd_fix6
-    - pd_fix7
-    - pd_fix8
-    - pd_fix9
-    - pd_fix10
-    - pd_fixv1
-    - pd_fixv2
-    - pd_fixv3
-    - pd_fixv4
-    - pd_fixv5
-    - pd_fixv6
-    - pd_fixv7
-    - pd_fixv8
-    - pd_fixv9
-    - pd_fixv10
-    - pd_var1
-    - pd_var2
-    - pd_var3
-    - pd_var4
-    - pd_var5
-    - pd_var6
-    - pd_var7
-    - pd_var8
-    - pd_var9
-    - pd_var10
+    - pd_dims
     - pd_values
     width: 450
     height: 450
@@ -7281,16 +5933,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
   columns:
   - name: Index
     title: Index
@@ -7306,7 +5949,7 @@ items:
     type: number
     format: zto,pvalue
 - name: NonNestedComparison
-  title: Vuong test
+  title: Vuong Test
   type: Table
   visible: false
   refs:
@@ -7443,16 +6086,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
   columns:
   - name: Statistic
     title: Statistic
@@ -7600,16 +6234,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
   - cmp_cor_values
   - cmp_delta_based
   - cmp_comparison
@@ -7629,7 +6254,7 @@ items:
     format: zto,pvalue
   visible: false
 - name: CorNonNested
-  title: 'Vuong test: Correlations between Dimensions'
+  title: 'Vuong Test: Correlations between Dimensions'
   type: Table
   visible: false
   refs:
@@ -7766,16 +6391,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
   - cmp_cor_values
   - cmp_delta_based
   - cmp_comparison
@@ -7811,16 +6427,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 - name: expected_test
   title: Expected test score
   type: Output
@@ -7835,16 +6442,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 - name: expected_item
   title: Expected item scores
   type: Output
@@ -7859,16 +6457,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 - name: aberrant_flag
   title: Aberrant response flag
   type: Output
@@ -7883,16 +6472,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 - name: person_fit
   title: Person fit statistic
   type: Output
@@ -7907,16 +6487,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 - name: borderline_flag
   title: Borderline examinee flag
   type: Output
@@ -7931,16 +6502,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 - name: guess_scores
   title: Advantage due to guessing
   type: Output
@@ -7955,16 +6517,12 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
+- name: savedKeys
+  type: Table
+  visible: false
+  columns: []
+  clearWith: []
 - name: modelState
   type: Table
   visible: false
@@ -8092,20 +6650,10 @@ items:
   - pars_nominal_si_10
   - approach
   - ndim
-  - rotation
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 - name: seModelState
   type: Table
   visible: false
@@ -8234,20 +6782,10 @@ items:
   - pars_nominal_si_10
   - approach
   - ndim
-  - rotation
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 - name: comparisonState
   type: Table
   visible: false
@@ -8377,20 +6915,10 @@ items:
   - pars_nominal_si_10
   - approach
   - ndim
-  - rotation
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 - name: nonNestedState
   type: Table
   visible: false
@@ -8521,20 +7049,10 @@ items:
   - nn_asymptote
   - approach
   - ndim
-  - rotation
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 - name: distractorState
   type: Table
   visible: false
@@ -8667,16 +7185,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 - name: examineeState
   type: Table
   visible: false
@@ -8691,16 +7200,7 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 - name: guessState
   type: Table
   visible: false
@@ -8833,15 +7333,6 @@ items:
   - cor_mode
   - cor_values
   - response_model
-  - dim1
-  - dim2
-  - dim3
-  - dim4
-  - dim5
-  - dim6
-  - dim7
-  - dim8
-  - dim9
-  - dim10
+  - dims
 refs:
 - mirt

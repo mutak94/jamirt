@@ -27,7 +27,7 @@ children:
     events:
       change: ./irt.events::onChange_itemtype
 - type: CollapseBox
-  label: Model options
+  label: Model Options
   collapsed: true
   margin: large
   children:
@@ -68,22 +68,18 @@ children:
       children:
       - type: Label
         label: Latent means and variances
-      - type: Label
-        label: ''
-        margin: none
         children:
         - type: RadioButton
           name: latent_pars_free
           optionName: latent_pars
           optionPart: free
           label: Estimated freely
-          enable: (!use_theta && !itemtype:ULL && ((use_fixed && fixed_mode_precal) || itemtype:Rasch || (itemtype:gpcmIRT && (restrict_rsm || restrict_pcm)) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm
-            && restrict_hcm)))
+          enable: (!use_theta && !itemtype:ULL && ((use_fixed && fixed_mode_precal) || itemtype:Rasch || (itemtype:gpcmIRT && (restrict_rsm || restrict_pcm)) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm && restrict_hcm)))
         - type: RadioButton
           name: latent_pars_fixed
           optionName: latent_pars
           optionPart: fixed
-          label: 'Fixed to:'
+          label: Fixed to
           enable: (!use_theta && !itemtype:ULL)
           children:
           - type: LayoutBox
@@ -92,19 +88,16 @@ children:
             children:
             - type: TextBox
               name: latent_mean
-              format: string
+              format: number
               width: normal
               enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
             - type: TextBox
               name: latent_var
-              format: string
+              format: number
               width: normal
               enable: (latent_pars:fixed && !use_theta && !itemtype:ULL)
       - type: Label
         label: Latent distribution density
-      - type: Label
-        label: ''
-        margin: none
         children:
         - type: RadioButton
           name: dentype_Gaussian
@@ -129,7 +122,7 @@ children:
           optionName: dentype
           optionPart: Davidian
           enable: ((!itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
-          label: Davidian-
+          label: Davidian curve
           style: inline
           verticalAlignment: center
           children:
@@ -140,10 +133,7 @@ children:
             width: small
             enable: ((dentype_Davidian && !itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
       - type: Label
-        label: 'Latent trait range:'
-      - type: Label
-        label: ''
-        margin: none
+        label: Latent trait range
         children:
         - type: RadioButton
           name: plot_range_auto
@@ -154,9 +144,7 @@ children:
           name: plot_range_fixed
           optionName: plot_range
           optionPart: fixed
-          label: From
-          style: inline
-          verticalAlignment: center
+          label: Custom
           children:
           - type: LayoutBox
             style: inline
@@ -167,7 +155,7 @@ children:
               format: number
               width: small
               enable: (plot_range:fixed)
-              label: ''
+              label: From
             - type: TextBox
               name: plot_theta_u
               format: number
@@ -229,9 +217,6 @@ children:
       children:
       - type: Label
         label: Parameterization
-      - type: Label
-        label: ''
-        margin: none
         children:
         - type: RadioButton
           name: parameterization_slopeint
@@ -270,39 +255,33 @@ children:
         width: small
       - type: Label
         label: Asymptote
-      - type: Label
-        label: ''
-        margin: none
         children:
-        - type: RadioButton
-          name: asymptote_lower
-          optionName: asymptote
-          optionPart: lower
-          label: Lower
-          enable: (itemtype:3PL)
-          events:
-            change: ./irt.events::onChange_asymptote
-        - type: RadioButton
-          name: asymptote_upper
-          optionName: asymptote
-          optionPart: upper
-          label: Upper
-          enable: (itemtype:3PL)
-          events:
-            change: ./irt.events::onChange_asymptote
+        - type: LayoutBox
+          style: inline
+          margin: none
+          children:
+          - type: RadioButton
+            name: asymptote_lower
+            optionName: asymptote
+            optionPart: lower
+            label: Lower
+            enable: (itemtype:3PL)
+            events:
+              change: ./irt.events::onChange_asymptote
+          - type: RadioButton
+            name: asymptote_upper
+            optionName: asymptote
+            optionPart: upper
+            label: Upper
+            enable: (itemtype:3PL)
+            events:
+              change: ./irt.events::onChange_asymptote
       - type: CheckBox
         name: use_fixed
         enable: (!((itemtype:graded && restrict_grsm) || (itemtype:gpcmIRT && (restrict_rsm || restrict_pcm)) || (itemtype:ggum && restrict_gum) || (itemtype:ghcm && restrict_hcm)))
         stretchFactor: 1
         events:
           change: ./irt.events::onChange_use_fixed
-      - type: LayoutBox
-        contentLink: (itemtype:never_shown)
-        children:
-        - type: ComboBox
-          name: pars_ncat
-          events:
-            change: ./irt.events::onChange_pars_ncat
       - type: ListBox
         name: pars_Rasch
         contentLink: (itemtype:Rasch && parameterization_discdiff)
@@ -8666,10 +8645,7 @@ children:
             format: string
             horizontalAlignment: center
       - type: Label
-        label: 'Use as:'
-      - type: Label
-        label: ''
-        margin: none
+        label: Use as
         children:
         - type: RadioButton
           name: fixed_mode_precal
@@ -8831,8 +8807,7 @@ children:
               enable: ((!itemtype:nominal) && !(use_fixed && fixed_mode_calibrated))
             - type: CheckBox
               name: test_fit_plot
-              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed
-                && fixed_mode_calibrated))
+              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
       - type: Label
         label: Relative Fit Indices
         children:
@@ -8886,8 +8861,7 @@ children:
               type: CheckBox
               optionName: itemfit
               optionPart: S_X2
-              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed
-                && fixed_mode_calibrated))
+              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
             - name: itemfit_Zh
               enable: (!(use_fixed && fixed_mode_calibrated))
               type: CheckBox
@@ -8904,14 +8878,12 @@ children:
               type: CheckBox
               optionName: itemfit
               optionPart: infit
-              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed
-                && fixed_mode_calibrated))
+              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
             - name: itemfit_z_infit
               type: CheckBox
               optionName: itemfit
               optionPart: z_infit
-              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed
-                && fixed_mode_calibrated))
+              enable: ((!use_nested || itemtype:Rasch || itemtype:5PL || itemtype:ideal || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL) && !(use_fixed && fixed_mode_calibrated))
           name: itemfit
           style: list
         - type: Label
@@ -8957,9 +8929,11 @@ children:
   - type: LayoutBox
     style: inline
     margin: large
+    stretchFactor: 1
     children:
     - type: Label
       label: Local Dependence Test
+      stretchFactor: 1
       children:
       - type: CheckBox
         name: ld_chisq
@@ -8972,6 +8946,7 @@ children:
         enable: ((ld_chisq || ld_g2) && !(use_fixed && fixed_mode_calibrated))
     - type: Label
       label: Residual Correlations
+      stretchFactor: 1
       children:
       - type: RadioButton
         name: ld_corr_cramer
@@ -9003,9 +8978,11 @@ children:
   - type: LayoutBox
     style: inline
     margin: large
+    stretchFactor: 1
     children:
     - type: Label
-      label: Basic curves
+      label: Basic Curves
+      stretchFactor: 1
       children:
       - type: CheckBox
         name: icc
@@ -9017,7 +8994,8 @@ children:
         name: tcc
         enable: (!itemtype:nominal)
     - type: Label
-      label: Additional curves
+      label: Additional Curves
+      stretchFactor: 1
       children:
       - type: CheckBox
         name: occ
@@ -9056,6 +9034,7 @@ children:
   - type: LayoutBox
     style: inline
     margin: normal
+    stretchFactor: 1
     children:
     - type: LayoutBox
       name: facetLeft
@@ -9065,17 +9044,14 @@ children:
         name: facet_items
         events:
           change: ./irt.events::onChange_facet_items
+      - type: CheckBox
+        name: facet_cats
     - type: LayoutBox
       name: facetRight
       stretchFactor: 1
       children:
       - type: CheckBox
         name: item_label
-  - type: CheckBox
-    name: facet_cats
-  - type: CheckBox
-    name: plot_items_set
-    contentLink: (plot_items_set && !plot_items_set)
 - type: CollapseBox
   label: Item and Test Information
   collapsed: true
@@ -9085,9 +9061,11 @@ children:
     style: inline
     margin: large
     name: infoColumns
+    stretchFactor: 1
     children:
     - type: Label
       label: Item Information
+      stretchFactor: 1
       children:
       - type: CheckBox
         name: iic
@@ -9097,6 +9075,7 @@ children:
           enable: (iic && (itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL || (use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL))))
     - type: Label
       label: Test Information
+      stretchFactor: 1
       children:
       - type: CheckBox
         name: tic
@@ -9121,36 +9100,41 @@ children:
             format: number
             width: small
             enable: (areainfo && !itemtype:ULL)
-      - type: CollapseBox
-        label: Additional plots
-        collapsed: true
-        name: extra_info_box
+  - type: Label
+    label: ''
+    stretchFactor: 1
+    margin: none
+    children:
+    - type: CollapseBox
+      label: Additional Plots
+      collapsed: true
+      name: extra_info_box
+      children:
+      - type: CheckBox
+        name: rxx
+      - type: CheckBox
+        name: distractor_info
+        enable: (use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL))
+      - type: CheckBox
+        name: info_loss
+        events:
+          change: ./irt.events::onChange_info_loss
+      - type: Supplier
+        name: lossItemSupplier
+        label: Selected items
+        format: variable
+        persistentItems: false
+        stretchFactor: 1
+        events:
+          change: ./irt.events::onChange_lossItemSupplier
+          update: ./irt.events::onUpdate_lossItemSupplier
         children:
-        - type: CheckBox
-          name: rxx
-        - type: CheckBox
-          name: distractor_info
-          enable: (use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL))
-        - type: CheckBox
-          name: info_loss
-          events:
-            change: ./irt.events::onChange_info_loss
-        - type: Supplier
-          name: lossItemSupplier
-          label: Selected items
-          format: variable
-          persistentItems: false
-          stretchFactor: 1
-          events:
-            change: ./irt.events::onChange_lossItemSupplier
-            update: ./irt.events::onUpdate_lossItemSupplier
+        - type: TargetLayoutBox
+          label: Items to remove
           children:
-          - type: TargetLayoutBox
-            label: Items to remove
-            children:
-            - type: VariablesListBox
-              name: loss_items
-              isTarget: true
+          - type: VariablesListBox
+            name: loss_items
+            isTarget: true
 - type: CollapseBox
   label: Item and Scale Analysis
   collapsed: true
@@ -9160,9 +9144,11 @@ children:
     style: inline
     margin: large
     name: analysisColumns
+    stretchFactor: 1
     children:
     - type: Label
       label: Additional Item Parameters
+      stretchFactor: 1
       children:
       - type: CheckBox
         name: std_loadings
@@ -9181,6 +9167,7 @@ children:
         enable: (use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL))
     - type: Label
       label: Scale Diagnostic Plots
+      stretchFactor: 1
       children:
       - type: CheckBox
         name: ab_scatter
@@ -9191,12 +9178,6 @@ children:
       - type: CheckBox
         name: guttman
         enable: (itemtype:Rasch || itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal)
-        children:
-        - type: ComboBox
-          name: guttman_palette
-          events:
-            change: ./irt.events::onChange_guttman_palette
-          enable: (guttman && (itemtype:Rasch || itemtype:2PL || itemtype:3PL || itemtype:4PL || itemtype:5PL || itemtype:graded || itemtype:gpcmIRT || itemtype:nominal))
       - type: CheckBox
         name: modal_plot
         enable: (itemtype:graded || itemtype:gpcmIRT || itemtype:nominal || itemtype:ggum || itemtype:ghcm || itemtype:ULL || (use_nested && (itemtype:2PL || itemtype:3PL || itemtype:4PL)))
@@ -9242,12 +9223,19 @@ children:
       - type: ComboBox
         name: fscores_method
       - type: Label
-        label: Borderline examinees
+        label: Borderline Examinees
         children:
-        - type: TextBox
-          name: bl_cutoff
-          format: string
-          width: small
+        - type: CheckBox
+          name: bl_cutoff_on
+          style: inline
+          verticalAlignment: center
+          children:
+          - type: TextBox
+            name: bl_cutoff
+            label: ''
+            format: number
+            width: small
+            enable: (bl_cutoff_on)
         - type: Output
           name: borderline_flag
     - type: CollapseBox
@@ -9340,8 +9328,6 @@ children:
                 - numeric
                 - factor
                 - id
-                events:
-                  change: ./irt.events::onChange_examinee_id
           - type: TextBox
             name: examinee_value
             format: string
@@ -9349,24 +9335,29 @@ children:
           - type: LayoutBox
             style: inline
             margin: normal
+            stretchFactor: 1
             children:
             - type: LayoutBox
               name: prfLeft
               stretchFactor: 1
               children:
-              - type: CheckBox
-                name: prf_on
+              - type: Label
+                label: Person Response Function
                 children:
                 - type: CheckBox
-                  name: prf_bands
-                  enable: (prf_on)
-                  label: Confidence envelope
+                  name: prf_on
+                  label: Plot
+                  children:
+                  - type: CheckBox
+                    name: prf_bands
+                    enable: (prf_on)
+                    label: Confidence envelope
             - type: LayoutBox
               name: guessRight
               stretchFactor: 1
               children:
               - type: Label
-                label: Advantage due to guessing
+                label: Advantage due to Guessing
                 children:
                 - type: CheckBox
                   name: guess_adv
@@ -9375,11 +9366,6 @@ children:
                 - type: Output
                   name: guess_scores
                   enable: (((itemtype:3PL && asymptote_lower) || itemtype:4PL) && !(use_fixed && fixed_mode_calibrated))
-          - type: LayoutBox
-            contentLink: (plot_items_set && !plot_items_set)
-            children:
-            - type: ComboBox
-              name: guess_mode
     - type: CollapseBox
       label: Aberrant Responses
       collapsed: true
@@ -9393,9 +9379,6 @@ children:
         name: flag_stat
       - type: Label
         label: Flagging rule
-      - type: Label
-        label: ''
-        margin: none
         children:
         - type: RadioButton
           name: flag_rule_bootstrap
@@ -9484,10 +9467,3 @@ children:
         enable: (!(use_fixed && fixed_mode_calibrated))
         events:
           change: ./irt.events::onChange_nn_itemtype
-    - type: LayoutBox
-      contentLink: (itemtype:never_shown)
-      children:
-      - type: ComboBox
-        name: altasymptote
-      - type: ComboBox
-        name: nn_asymptote

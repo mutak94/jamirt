@@ -80,6 +80,7 @@ options:
   hidden: true
 - name: comparison
   type: NMXList
+  default: []
   title: Relative fit indices
   options:
   - name: aic
@@ -161,6 +162,7 @@ options:
   hidden: true
 - name: relfit
   type: NMXList
+  default: []
   title: Relative fit indices
   options:
   - name: aic
@@ -174,6 +176,7 @@ options:
   hidden: true
 - name: plot_items
   type: Variables
+  default: []
   title: Items for plots
   hidden: true
 - name: plot_items_set
@@ -192,7 +195,7 @@ options:
   hidden: true
 - name: item_label
   type: Bool
-  title: Display item name on plots
+  title: Item names on plots
   default: false
   hidden: true
 - name: plot_range
@@ -214,6 +217,7 @@ options:
   default: 3
 - name: fit_items
   type: Variables
+  default: []
   title: Items for fit tests
   hidden: true
 - name: iic
@@ -283,6 +287,7 @@ options:
   hidden: true
 - name: areainfo
   type: Bool
+  default: false
   title: Area under information curve
   hidden: true
 - name: areainfo_l
@@ -302,6 +307,7 @@ options:
   hidden: true
 - name: loss_items
   type: Variables
+  default: []
   title: Items to remove
   hidden: true
 - name: distractor_info
@@ -311,6 +317,7 @@ options:
   hidden: true
 - name: fit
   type: NMXList
+  default: []
   title: Global fit indices
   options:
   - name: G2
@@ -334,10 +341,12 @@ options:
   hidden: true
 - name: test_fit_plot
   type: Bool
+  default: false
   title: Expected vs. observed test score distribution
   hidden: true
 - name: itemfit
   type: NMXList
+  default: []
   title: Item fit indices
   options:
   - name: X2
@@ -357,6 +366,7 @@ options:
   hidden: true
 - name: item_fit_plot
   type: Bool
+  default: false
   title: Item fit plot
   hidden: true
 - name: cat_fit_plot
@@ -583,6 +593,7 @@ options:
   hidden: true
 - name: examinee_id
   type: Variable
+  default: null
   title: Examinee ID
   permitted:
   - numeric
@@ -610,7 +621,7 @@ options:
   hidden: true
 - name: plot_timer
   type: Number
-  title: Timer
+  title: Plot time limit (seconds)
   min: 1
   max: 3600
   default: 60
@@ -667,7 +678,7 @@ options:
     name: EH
   - title: Woods' empirical histograms
     name: EHW
-  - title: Davidian-
+  - title: Davidian curve
     name: Davidian
   default: Gaussian
 - name: davidian
@@ -717,13 +728,14 @@ options:
 - name: known_theta
   title: Fixed ability estimates
   type: Variable
+  default: null
   hidden: true
 - name: use_fixed
   title: Use fixed item parameters
   type: Bool
   default: false
 - name: fixed_mode
-  title: 'Use as:'
+  title: 'Use as'
   type: List
   options:
   - title: Fixed parameters for estimation
@@ -755,16 +767,17 @@ options:
   - name: free
     title: Estimated freely
   - name: fixed
-    title: 'Fixed to:'
+    title: 'Fixed to'
   default: fixed
 - name: latent_mean
   title: Mean
-  type: String
-  default: '0'
+  type: Number
+  default: 0
 - name: latent_var
   title: Variance
-  type: String
-  default: '1'
+  type: Number
+  default: 1
+  min: 0.0001
 - name: pars_ncat
   title: Response categories
   type: List
@@ -3024,6 +3037,7 @@ options:
   hidden: true
 - name: thr_items
   type: Variables
+  default: []
   title: Items to test
   hidden: true
 - name: gen_difficulty
@@ -3055,52 +3069,6 @@ options:
   type: Bool
   title: Guttman scalogram
   default: false
-  hidden: true
-- name: guttman_palette
-  title: Color palette
-  type: List
-  options:
-  - title: Yellow-green-blue
-    name: ylgnbu
-  - title: Orange-red
-    name: ylorrd
-  - title: Turbo
-    name: turbo
-  - title: Rainbow
-    name: rainbow
-  - title: Jet
-    name: jet
-  - title: Spectral
-    name: spectral
-  - title: Red-yellow-green
-    name: rdylgn
-  - title: Cool-warm
-    name: coolwarm
-  - title: Teal-yellow-red
-    name: tealyellowred
-  - title: Sunset
-    name: sunset
-  - title: Blues
-    name: blues
-  - title: Greens
-    name: greens
-  - title: Greys
-    name: greys
-  - title: Viridis
-    name: viridis
-  - title: Plasma
-    name: plasma
-  - title: Magma
-    name: magma
-  - title: Inferno
-    name: inferno
-  - title: Cividis
-    name: cividis
-  - title: Rocket
-    name: rocket
-  - title: Mako
-    name: mako
-  default: ylgnbu
   hidden: true
 - name: modal_plot
   type: Bool
@@ -3162,16 +3130,23 @@ options:
   hidden: true
 - name: exp_items
   type: Variables
+  default: []
   title: Items for expected scores
   hidden: true
 - name: aberrant_flag
   type: Output
   title: Save aberrant response flag
   hidden: true
+- name: bl_cutoff_on
+  type: Bool
+  title: Cutoff score
+  default: false
+  hidden: true
 - name: bl_cutoff
-  type: String
-  title: 'Cutoff score:'
-  default: ''
+  type: Number
+  title: Cutoff score
+  default: 0
+  min: 0
   hidden: true
 - name: borderline_flag
   type: Output
@@ -3182,9 +3157,10 @@ options:
   title: Save person fit statistic
   hidden: true
 - name: ota_length
-  type: String
+  type: Integer
   title: Target test length
-  default: ''
+  default: 0
+  min: 0
 - name: ota_method
   type: List
   title: Method
@@ -3217,21 +3193,19 @@ options:
     name: custom
   default: none
 - name: ota_peak
-  type: String
+  type: Number
   title: Peak at
-  default: ''
+  default: 0
 - name: ota_peak_sd
-  type: String
+  type: Number
   title: Standard deviation
-  default: ''
+  default: 1
+  min: 0
 - name: ota_peak_max
-  type: String
+  type: Number
   title: Information at the peak
-  default: ''
-- name: ota_ncp
-  type: String
-  title: Number of control points
-  default: ''
+  default: 0
+  min: 0
 - name: ota_ctrl
   type: Array
   title: Control points
@@ -3239,100 +3213,35 @@ options:
   template:
     type: Group
     elements:
-    - name: lab
-      type: String
-    - name: c1
-      type: String
-    - name: c2
-      type: String
-    - name: c3
-      type: String
-    - name: c4
-      type: String
-    - name: c5
-      type: String
-    - name: c6
-      type: String
-    - name: c7
-      type: String
-    - name: c8
-      type: String
-    - name: c9
-      type: String
-    - name: c10
-      type: String
+    - name: pos
+      type: Number
+    - name: info
+      type: Number
+      min: 0
 - name: ota_range
   type: Bool
-  title: Show test information for the range of
+  title: Test information for the range of
   default: true
 - name: ota_rfrom
-  type: String
+  type: Number
   title: From
-  default: '-3'
+  default: -3
 - name: ota_rto
-  type: String
+  type: Number
   title: To
-  default: '3'
+  default: 3
 - name: ota_rstep
-  type: String
+  type: Number
   title: Step
-  default: '0.5'
+  default: 0.5
+  min: 0
 - name: ota_levels
   type: Bool
-  title: 'At select levels:'
+  title: 'At select levels'
   default: false
-- name: ota_lev1
-  type: String
-  title: Level 1
-  default: ''
-- name: ota_lev2
-  type: String
-  title: Level 2
-  default: ''
-- name: ota_lev3
-  type: String
-  title: Level 3
-  default: ''
-- name: ota_lev4
-  type: String
-  title: Level 4
-  default: ''
-- name: ota_lev5
-  type: String
-  title: Level 5
-  default: ''
-- name: ota_lev6
-  type: String
-  title: Level 6
-  default: ''
-- name: ota_lev7
-  type: String
-  title: Level 7
-  default: ''
-- name: ota_lev8
-  type: String
-  title: Level 8
-  default: ''
-- name: ota_lev9
-  type: String
-  title: Level 9
-  default: ''
-- name: ota_lev10
-  type: String
-  title: Level 10
-  default: ''
-- name: ota_selected
-  type: Bool
-  title: Selected items
-  default: true
-  hidden: true
-- name: ota_tif
-  type: Bool
-  title: Test information
-  default: true
-  hidden: true
-- name: ota_plot_tif
-  type: Bool
-  title: Test information plot
-  default: true
-  hidden: true
+- name: ota_lev
+  type: Array
+  title: Select levels
+  default: []
+  template:
+    type: Number

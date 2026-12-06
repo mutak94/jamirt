@@ -2,12 +2,8 @@ name: IRTSEC
 title: Test Security
 jrs: '1.1'
 items:
-- name: message
-  title: ''
-  type: Html
-  visible: false
 - name: secSummary
-  title: Test security summary
+  title: Test Security Summary
   type: Table
   columns:
   - name: group
@@ -488,7 +484,7 @@ items:
   visible: (sec_plot_sim || sec_plot_hist || sec_plot_null)
   items:
   - name: sec_img_sim
-    title: Answer-similarity heat map
+    title: Answer-Similarity Heat Map
     type: Image
     width: 520
     height: 520
@@ -626,9 +622,8 @@ items:
     - sec_sim_womega
     - sec_sim_gbt
     - sec_sim_m4
-    - sec_palette_sim
   - name: sec_img_hist
-    title: Distribution of the similarity evidence
+    title: Distribution of the Similarity Evidence
     type: Image
     width: 520
     height: 450
@@ -636,7 +631,7 @@ items:
     visible: (sec_plot_hist)
     clearWith: *id001
   - name: sec_img_null
-    title: Observed and expected agreement
+    title: Observed and Expected Agreement
     type: Image
     width: 520
     height: 450
@@ -1244,7 +1239,6 @@ items:
   - sec_copy_excl
   - sec_copy_omega
   - sec_copy_gbt
-  - sec_palette_copy
 - name: sec_flag_copy
   title: Flag (suspected copying)
   type: Output
@@ -1697,7 +1691,7 @@ items:
   visible: (sec_plot_perf || sec_plot_pk)
   items:
   - name: sec_img_perf
-    title: Compromised items vs. rest - residuals
+    title: Compromised Items vs. Rest - Residuals
     type: Image
     width: 520
     height: 450
@@ -1705,7 +1699,7 @@ items:
     visible: (sec_plot_perf)
     clearWith: *id002
   - name: sec_img_pk
-    title: Preknowledge evidence
+    title: Preknowledge Evidence
     type: Image
     width: 520
     height: 450
