@@ -20,31 +20,34 @@ jamirtUpdateCandVar <- function(PAs, CTVs, target = 0.5) {
 }
 
 jamirtMirtPatch <- function() {
+  none <- function() invisible(NULL)
   tryCatch({
     ns <- asNamespace("mirt")
     if (!exists("update_cand.var", envir = ns, inherits = FALSE))
-      return(invisible(FALSE))
+      return(none)
     current <- get("update_cand.var", envir = ns)
     if (isTRUE(attr(current, "jamirt")))
-      return(invisible(TRUE))
+      return(none)
     if (!identical(names(formals(current)), c("PAs", "CTVs", "target")) ||
         !any(grepl("plogis(PAs) ~ CTVs", deparse(body(current)), fixed = TRUE)))
-      return(invisible(FALSE))
+      return(none)
     replacement <- jamirtUpdateCandVar
     environment(replacement) <- ns
     attr(replacement, "jamirt") <- TRUE
-    locked <- bindingIsLocked("update_cand.var", ns)
-    if (locked)
-      unlockBinding("update_cand.var", ns)
-    assign("update_cand.var", replacement, envir = ns)
-    if (locked)
-      lockBinding("update_cand.var", ns)
-    invisible(TRUE)
-  }, error = function(e) invisible(FALSE))
-}
-
-.onLoad <- function(libname, pkgname) {
-  jamirtMirtPatch()
+    put <- function(value) {
+      locked <- bindingIsLocked("update_cand.var", ns)
+      if (locked)
+        unlockBinding("update_cand.var", ns)
+      assign("update_cand.var", value, envir = ns)
+      if (locked)
+        lockBinding("update_cand.var", ns)
+    }
+    put(replacement)
+    function() {
+      try(put(current), silent = TRUE)
+      invisible(NULL)
+    }
+  }, error = function(e) none)
 }
 
 appItemProb <- function(item, theta, par = NULL) {
@@ -305,8 +308,6 @@ appPlan <- function(result, n = 1000, criterion = NULL) {
   data.frame(level = result$theta, optimal = design$weights, reference = result$reference, n = as.integer(counts))
 }
 
-
-
 appItemLocation <- function(fit, lower = -8, upper = 8) {
   grid <- seq(lower, upper, length.out = 1601)
   vapply(seq_len(mirt::extract.mirt(fit, "nitems")), function(i) {
@@ -402,8 +403,6 @@ appMultistage <- function(result, groups, n_single, ridge = 1e-8, location = NUL
   list(groups = groups, persons = persons, responses = responses, covered = length(covered) == nitems, per_item = item_re,
        overall = overall, n_single = n_single, weights_single = ws, weights_groups = wg, share = share, se = se)
 }
-
-
 
 appPlanEvaluate <- function(result, counts, ridge = 1e-8) {
   ev <- appEvaluateDesign(result$G, as.numeric(counts), ridge, result$ld, "D")
@@ -515,8 +514,6 @@ appRECurve <- function(result, ms, ranges, a, b) {
   ds <- diag(Ls$inverse); dm <- diag(Lm$inverse)
   c(D = exp((Ls$logdet - Lm$logdet) / 2), A = sum(dm) / sum(ds), a = dm[1] / ds[1], b = dm[2] / ds[2])
 }
-
-
 
 appCategoryProbs <- function(fit, i, theta) {
   as.matrix(mirt::probtrace(mirt::extract.item(fit, i), matrix(theta, ncol = 1)))
@@ -642,7 +639,6 @@ appAssemble <- function(information, length, objective = c("average", "maximin",
        value = switch(objective, average = sum(weights * tif), maximin = height, minimax = max(abs(tif - target))),
        height = height, weights = weights, target = target, shape = shape)
 }
-
 
 appScoreMap <- function(fit, length, lower = -8, upper = 8, points = 3201L) {
   grid <- seq(lower, upper, length.out = points)
@@ -949,7 +945,6 @@ secMatchTests <- function(tab, resp, probs, ids, directed) {
   tab
 }
 
-
 secPopMatrices <- function(idx, score_probs) {
   J <- length(score_probs); N <- nrow(idx)
   Ks <- vapply(score_probs, ncol, 1L); off <- c(0L, cumsum(Ks))
@@ -1072,7 +1067,6 @@ SEC_MAX_SCAN <- 12000L
 SEC_MAX_HEAT <- 400L
 SEC_MAX_FLAG_CAND <- 5000L
 
-
 secSelectPairs <- function(top, mode, n, value, exact = NULL, exclude = integer(), cap_rows = 500L, cap_cand = 1000L, keep = 50000L) {
   before <- nrow(top)
   if (length(exclude) && nrow(top)) top <- top[!(top$i %in% exclude | top$j %in% exclude), , drop = FALSE]
@@ -1129,7 +1123,6 @@ secHeatBlocks <- function(mats, ord, size, directed, chunk = 200L) {
   cell[!is.finite(cell)] <- NA_real_
   cell
 }
-
 
 desVarCol <- function(k) paste0("dv", k)
 
@@ -1525,7 +1518,6 @@ desFreeD <- function(lay, design, forms, items, itemtype = "2PL", lr = FALSE, gr
   as.numeric(cf[rownames(design), "d"])
 }
 
-
 desMGFreeCols <- function(forms, dj) {
   if (!length(forms$gint)) return(character())
   fb <- forms$base_fixed
@@ -1641,7 +1633,6 @@ desGroupModel <- function(lay, group, g, items, itemtype, a, d, mu) {
   sv$est <- sv$name == "a1"
   suppressWarnings(suppressMessages(mirt::mirt(dat, 1, itemtype = itemtype, pars = sv, TOL = NaN, verbose = FALSE, technical = list(warn = FALSE))))
 }
-
 
 desVcovRow <- function(V, name, parnum) {
   rn <- rownames(V)
@@ -1818,7 +1809,6 @@ desFitStats <- function(m, ex, design, forms) {
        r2_design = if (is.null(v) || !(v$total > 0)) NA_real_ else v$design / v$total)
 }
 
-
 desFixedTable <- function(ex, info, group_name, groups, level = 0.95, design = NULL, forms = NULL, df2 = NA_real_, r2 = NA_real_, mixed = TRUE) {
   q <- stats::qnorm(1 - (1 - level) / 2)
   joint <- !is.null(ex$vcov)
@@ -1918,7 +1908,6 @@ desRandomTable <- function(ex, info, rs_names) {
   }
   list(variances = out, correlations = cor)
 }
-
 
 desItemTotals <- function(m, ex, design, forms, mixed = TRUE, free = NULL) {
   X <- stats::model.matrix(forms$fixed, design)
